@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen · 0.5.0</title><style>
+<title>Kustrit — Scheveningen · 0.5.1</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -111,7 +111,7 @@ body.photo #game>#modelTag:not([hidden]){display:block!important}
 <section id="mapPage"><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Markeren</button><button id="unroute">Wis doel</button></div><p class="note">Speelkaart van Scheveningen met verbrede wegen. De kust loopt van links naar rechts. Tik op een punt of kies een plek uit de lijst.</p></div><div id="list"></div></div></section>
 <section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div class="actions"><button id="viewFleet" class="gold">360° showroom</button></div><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.5.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.5.1</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
 <section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen — demo 0.4.2 · Scheveningen Haven<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. Dit is een spelkaart, geen navigatiekaart.</p></section></div></section>
 </div></div></div>
 <div id="oops" hidden>Het 3D-spel kon niet starten. Open de pagina rechtstreeks in Safari of Chrome met WebGL ingeschakeld. <span id="error"></span></div>
@@ -1125,7 +1125,7 @@ const carShadow=mesh(()=>{oval(0,.099,0,2.84,1.295,'383a3b');oval(0,.102,0,2.6,1
 const places=[
  ['De Pier',0,-32,'pier'],['SkyView',-23,-154,'wheel'],['Bungytoren',29,-196,'tower'],
  ['Palace Promenade',-112,49,'mall'],['Kurhaus',-303,54,'hotel'],['Holland Casino',-365,194,'venue'],
- ['Circustheater',-454,281,'venue'],['SEA LIFE',-493,-37,'aqua'],['Beelden aan Zee',-681,49,'museum'],
+ ['Circustheater',-454,281,'venue'],['SEA LIFE',-493,-57,'aqua'],['Beelden aan Zee',-681,49,'museum'],
  ['Muzee Scheveningen',-735,412,'museum'],['De Vissersvrouw',-1208,-37,'statue'],['Oude Kerk',-1248,161,'church'],['Keizerstraat',-1126,341,'shops'],
  ['Vuurtoren',-1735,51,'light'],['De Waterreus',-1590,-46,'cafe'],['Hart Beach',-1794,-46,'surf'],
  ['Noordelijk Havenhoofd',-2130,-312,'jetty'],['Eerste Haven',-2240,223,'dock'],['Simonis aan de Haven',-2040,289,'fish'],
@@ -1330,7 +1330,7 @@ function hotelFront(){
  sign(4,0,18.59,s*19.49,23,2.94);
  box(0,21.95,s*19,31,.29,1.45,cream)
  }
- for(let i=0;i<4;i++)box(0,.01,-26.11-i*.41,34,.55-i*.126,.47,'ddc6ac')
+ // The terrace approach is integrated into the boulevard terrain.
 }
 function promenade(p){
  const palace=p.id===3,w=68;
@@ -1554,6 +1554,7 @@ function address(o){}
 const air={y:0,vy:0,angle:0,roll:0,free:false,span:0,settle:0,peak:0};
 function crown(r,u){return u>=1?0:r*.0675*(1+cos(pi*u))}
 function elevation(x,z){
+ if(z<33)return promenadeHeight(x,z);
  for(let c of circles){
   let R=c.r*.567;
   if(abs(x-c.x)<R&&abs(z-c.z)<R)return crown(c.r,hypot(x-c.x,z-c.z)/R)
@@ -1593,7 +1594,7 @@ function roadStep(dt,p){
  let g=suspension(p.x,p.z,actor.a,driving.type),k=air;
  let want=(g.y-k.y)/dt,gravity=20.8;
  k.settle=max(0,k.settle-dt);
- const release=!k.free&&abs(speed)>14&&k.vy>3.1&&want<k.vy-dt*gravity;
+ const release=p.z>33&&!k.free&&abs(speed)>14&&k.vy>3.1&&want<k.vy-dt*gravity;
  if(release){k.free=true;k.vy=min(14.62,k.vy);k.peak=k.y;k.span=0}
  if(k.free){
   k.y+=dt*(k.vy-.5*gravity*dt);k.vy-=dt*gravity;k.span+=dt;k.peak=max(k.peak,k.y);
@@ -1752,7 +1753,7 @@ function tree(x,z,s=1){
  })
 }
 function lamp(x,z,a,side){
- if(abs(x)<38&&z<0)return;
+ if(abs(x)<38&&z<0||x>-686&&x<51&&z<0)return;
  prop(x,z,()=>{
  local(x,z,a);rod([0,0,0],[0,7.44,0],.106,'535d63',0,6,.067);
  rod([0,7.34,0],[0,7.9,-side*1.88],.067,'444c56',0,5);
@@ -1772,7 +1773,7 @@ for(let p of parks.filter(p=>p.kind==='park'))for(let j=0;j<98;j++){
  if(noRoad({x,z},3)&&!inHarbor({x,z})&&!(abs(x+446)<104&&abs(z-972)<51))tree(x,z,1+rnd()*1.04)
 }
 for(let i=-1940;i<1000;i+=12){
- if(abs(i)<19)continue;
+ if(i>=-692&&i<=57)continue;
  prop(i,-20,()=>{box(0,.03,0,11.98,.49,.59,'cdc3ac');box(0,.48,0,12,.061,.79,'eee5d8');for(let x of [-5.9,0])box(x,.5,0,.084,.524,.078,steel);box(0,1.017,0,12,.072,.077,'62727a')})
 }
 function makeChunk(o,detail){
@@ -1881,7 +1882,7 @@ const umbrellas=mesh(()=>{
  }
 });
 function showShore(){
- draw(ground);draw(roadMesh);draw(umbrellas);
+ draw(ground);draw(roadMesh);if(eyeZ<710&&eyeX> -1390)draw(boulevardMesh);draw(umbrellas);
  if(eyeX< -1120)drawPort();
  if(hypot(eyeX,eyeZ+148)<1280)showPier();
  for(let p of places)if(!p.prop?.broken&&hypot(eyeX-p.x,eyeZ-p.z)<1030)draw(special[p.id])
@@ -1917,7 +1918,7 @@ function planter(x,z){
  box(x,0,z,2.14,.546,1.08,'b4a38d');box(x,.58,z,2.21,.083,1.12,'f1dfd1');
  for(let i=0;i<7;i++)ball(x+sin(i*4)*.677,.78+.066*(i%3),z+cos(i*13)*.35,.448,.42,.283,i%2?'72903c':'445527',12,6,3)
 }
-for(let j of [-436,-375,-341,-299,-262,-175,-118,-67,47,85,134,188,298,407,591]){
+for(let j of [-436,-375,-341,-262,-175,-118,-67,47,85,134,188,298,407,591]){
  let z=j>=-375&&j<=-242?23:20;
  part(j,z,0,()=>{
   planter(-10,0);planter(10,0);
@@ -1934,7 +1935,7 @@ for(let [x,z,c,label] of [[-428,-49,'dc7d50',34],[-320,-58,'e5dac0',32],[-157,-5
   for(let k=-3;k<=3;k++){cafeTable(k*5,9);sunshade(k*5,13,c)}
  },430)
 }
-for(let i=-545;i<810;i+=33)if(abs(i)>24){
+for(let i=-545;i<810;i+=33)if(i>55){
  part(i,-19.05,0,()=>{
   for(let s of [-1,1])box(s*.82,.05,0,.16,.52,.57,slate);
   for(let j=0;j<4;j++)box(0,.49,j*.168-.25,2.56,.092,.14,'b78252');
@@ -1954,12 +1955,12 @@ for(let i=-580;i<721;i+=44)if(abs(i)>30){
  })
 }
 for(let i of [-242,-217,-138,-44,27,73,176,246]){
- part(i,-23,0,()=>{
+ if(i<51)continue;part(i,-23,0,()=>{
   rod([0,0,0],[0,9,0],.059,steel);
   for(let j=0;j<5;j++)box(.63,4+j*.96,0,1.27,.964,.033,j===1||j===3?white:i%2?'e48b35':'268d9b')
  })
 }
-const pierSign=mesh(()=>{local(0,-29);for(let v of [-1,1]){box(v*8.75,0,0,.81,10.6,1.12,ivoryColor());box(v*8.75,.04,0,.31,10.26,1.17,'e6533c')}
+const pierSign=mesh(()=>{local(0,-29,0,1.94);for(let v of [-1,1]){box(v*8.75,0,0,.81,10.6,1.12,ivoryColor());box(v*8.75,.04,0,.31,10.26,1.17,'e6533c')}
  box(0,7,0,19.5,3.81,1.17,white);sign(0,0,7.36,.62,17.4,3);sign(0,0,7.36,-.62,17.4,3);
  function ivoryColor(){return 'fbf2da'}
 });
@@ -2024,6 +2025,116 @@ function drawWatercraft(){
   if(riding===v&&!v.t)draw(personMesh(0,0,1),v.x-.28*cos(v.a),v.z-.28*sin(v.a),v.a,.45,.69)
  }
  if(!casting)for(let f of splashes)draw(wakeMesh,f.x,f.z,f.s*.43,.08*sin(tm+f.x))
+}
+
+// The play surface, wheel contacts and camera sample the same promenade section.
+// z=0 is the Strandweg axis. Both ends taper back to the existing beach level.
+const accesses=[-551,-303,-227,0];
+const deckZ=[-45,-43,-41,-39,-37,-35,-33,-31,-28,-25,-23,-22,-21,-20,-19,-18,-17,-16,-15,-14.5];
+function zachteHelling(t){t=clamp(t);return t*t*(3-2*t)}
+function walkDeck(x,z){
+ if(x<-686||x>51||z< -45||z>-14.5)return 0;
+ let inland=z> -23?zachteHelling((-14.5-z)/8.5):1;
+ let sea=z< -33?zachteHelling((z+45)/12):1;
+ return 1.94*inland*sea*zachteHelling(min(x+686,51-x)/30)
+}
+function kurPlein(x,z){
+ if(z<16||z>32||abs(x+303)>29)return 0;
+ return .512*zachteHelling((z-16)/11)*zachteHelling((29-abs(x+303))/6)
+}
+function promenadeHeight(x,z){
+ return z<0?walkDeck(x,z):kurPlein(x,z)
+}
+function walkRoute(p){return p.x>=-686&&p.x<=51&&p.z>=-43&&p.z<=-16}
+function deckSheet(x1,x2,zList,col,offset=0){
+ const point=(x,z)=>[x,.069+promenadeHeight(x,z)+offset,z];
+ for(let i=1;i<zList.length;i++){
+  let a=zList[i-1],b=zList[i];
+  face(point(x1,a),point(x2,a),point(x2,b),point(x1,b),col,4)
+ }
+}
+function bankSteps(mid,w){
+ for(let f of [-1,1]){
+  const side=mid+f*(w/2+4.4);
+  for(let j=0;j<16;j++){
+   let z=-14.5-(j+1)*8.5/16,y=walkDeck(mid,z)+.086;
+   box(side,.03,z+.264,8.52,y,.548,'d8cfbe',4);
+   box(side,y+.027,z+.493,8.51,.021,.081,'fdf5db')
+  }
+  for(let g of [w/2+.24,w/2+8.54]){
+   let x=mid+f*g;
+   deckSheet(x-.139,x+.139,deckZ.slice(10),'fbf7e6',.121);
+   for(let j=0;j<8;j++){
+    let z=-14.5-j*8.5/8,y=walkDeck(x,z),b=z-8.5/8,t=walkDeck(x,b);
+    rod([x,y+.108,z],[x,y+1,z],.042,'6e7374',0,5);
+    rod([x,y+1,z],[x,t+1,b],.067,'827974',0,6);
+    rod([x,y+.89,z],[x,t+.89,b],.021,'ffedc5',10,4)
+   }
+  }
+  let x=mid+f*(w/2-.35);
+  deckSheet(x-.105,x+.105,deckZ.slice(10),'e9c27b',.028)
+ }
+ // Discrete brass chevrons in the granite at the foot of the ramp.
+ for(let z of [-16,-18.5,-21])for(let f of [-1,1]){
+  const P=(u,v)=>[mid+u*f,.113+walkDeck(mid,z+v),z+v];
+  face(P(0,-.55),P(1.74,.19),P(1.74,.48),P(0,-.26),'fff7d9')
+ }
+}
+const boulevardMesh=mesh(()=>{
+ let cuts=[-686,-681,-676,-671,-666,-661,-656];
+ for(let x=-646;x<21;x+=10)cuts.push(x);
+ cuts.push(21,26,31,36,41,46,51);
+ for(let i=1;i<cuts.length;i++){
+  let x=cuts[i-1],u=cuts[i];
+  deckSheet(x,u,deckZ,'d3cec3');
+  for(let z of [-32.71,-32.22,-23.48])deckSheet(x,u,[z,z+.17],'928a80',.024);
+ }
+ for(let x of accesses)bankSteps(x,x===-303?16:13);
+ for(let x=-332;x< -274;x++)deckSheet(x,x+1,[16,17,18,19,20,21,22,23,24,25,26,27,28],'e1d3bb');
+ // Projected granite wings frame a smooth central drive onto the hotel terrace.
+ for(let s of [-1,1]){
+  for(let i=0;i<5;i++)box(-303+s*14,.03,26.8-i*1.72,12,.55-i*.106,1.76,'dacbb4',4);
+  for(let i=0;i<4;i++)rod([-303+s*8.1,.16+i*.129,18.42+i*2],[-303+s*8.1,.84+i*.129,18.42+i*2],.067,steel)
+ }
+});
+function deckLamp(x,z){
+ const y=walkDeck(x,z)+.08;
+ part(x,z,0,()=>{
+  rod([0,y,0],[0,y+7.82,0],.145,'d7d4ca',0,8,.071);
+  rod([0,y,0],[0,y+.61,0],.217,'868983',0,9,.153);
+  for(let s of [-1,1]){
+   rod([0,y+7.7,0],[s*1.21,y+6.84,0],.046,white);
+   rod([0,y+6.7,0],[s*1.21,y+6.84,0],.055,white);
+   rod([1.13*s,y+6.58,0],[1.13*s,y+6.85,0],.32,'f6eee0',0,8,.167);
+   rod([1.13*s,y+6.54,0],[1.13*s,y+6.59,0],.278,'ffebb6',10,10)
+  }
+ },258)
+}
+for(let x=-640;x<=20;x+=26){
+ if(accesses.some(a=>abs(a-x)<18))continue;
+ deckLamp(x,-23.31);
+ part(x,-32.13,0,()=>{
+  let h=2.017;
+  // Tapered dune beds, low concrete seating edge, wind-leaning marram stems.
+  for(let s of [-1,1]){
+   const p=(j,z,y)=>[j*s,h+y,z];
+   face(p(0,-.94,.37),p(7,-.94,.37),p(5,.96,.37),p(0,.96,.37),'b9a784',3);
+   face(p(7,-.94,.37),p(5,.96,.37),p(5,.96,0),p(7,-.94,0),'f1ebdc');
+   rod(p(7,-.94,.36),p(5,.96,.36),.13,'f5eddf',0,5);
+   for(let z of [-.94,.96])box(s*(z<0?3.5:2.5),h-.05,z,z<0?7:5,.47,.27,'e2dacf')
+  }
+  for(let k=0;k<88;k++){
+   let dx=sin(x+k*62.87)*5.22,z=.68*sin(k*61.1),f=.44+.31*cos(k*17);
+   face([dx-.054,h+.36,z],[dx+.052,h+.36,z],[dx+.18,h+.79+f,z+.14],null,['847d48','9c984a','c8af68','94a066'][k%4],12)
+  }
+  for(let j=0;j<5;j++)box(0,h+.39,1.03+j*.081,6.6,.083,.073,'a1815e');
+  for(let j of [-3,3])box(j,h,1.31,.1,.4,.32,'606468')
+ },168)
+}
+function boulevardStart(along=false){
+ if(studio)endPhoto();setMenu('');if(!driving)enter(0);race=goal=null;
+ driveTo(along?{x:-322,z:-27.6,a:0}:{x:-303,z:11.5,a:-pi/2});
+ notice(along?'Boulevard  ·  Rechtdoor naar De Pier':'Kurhaus  ·  Rijd omhoog en sla rechtsaf naar De Pier',4)
 }
 
 // Scheveningen Haven. A compressed working port and marina linked by broad quays.
@@ -2600,7 +2711,11 @@ function camera(){
  if(!riding){
  let base=driving?air.y:elevation(actor.x,actor.z);
  eyeY+=base*(studio?1:.85)+(!studio&&driving?.12*sin(air.settle*18)*air.settle*3:0);
- if(!studio&&base>0){tilt+=min(.13,base*.021);eyeY=max(eyeY,elevation(eyeX,eyeZ)+.85)}
+ if(!studio&&walkRoute(actor)){
+   eyeY+=.15*base;
+   if(driving)tilt+=clamp(air.angle*.49,-.1,.12)
+ }else if(!studio&&base>0)tilt+=min(.13,base*.021);
+ if(!studio&&actor.z<42||!studio&&base>0)eyeY=max(eyeY,elevation(eyeX,eyeZ)+1.08);
  }
  if(cut>0){eyeY+=.59*cut;tilt+=.102*cut;viewAngle-=filmSide*.045*cut}
  if(!studio&&d<3.65&&driving){eyeY+=1.19;tilt-=.46}
@@ -2698,6 +2813,9 @@ for(let x=-1990;x<800;x+=110){
  for(let j=0;j<20;j++)pedestrian(x,-15.48-Math.random()*2.58,0,109);
  for(let j=0;j<13;j++)pedestrian(x,15.77+Math.random()*1.34,0,108);
  for(let j=0;j<7;j++)pedestrian(x,-89-Math.random()*4.71,0,103)
+}
+for(let x=-658;x<0;x+=90){
+ for(let j=0;j<17;j++)pedestrian(x,-24.23-Math.random()*5.91,0,85);
 }
 for(let j=0;j<34;j++)pedestrian((j%2?1:-1)*(2.64+Math.random()*1.47),-30,-pi/2,138);
 for(let r of roads){
@@ -2966,7 +3084,7 @@ function miniMap(big=false){
  ct.lineCap='round';ct.strokeStyle='#92a9b5';for(let r of roads){
  ct.lineWidth=r.width*(big?1.02:.68);ct.beginPath();ct.moveTo(r.x,r.z);ct.lineTo(r.x+r.u*r.len,r.z+r.v*r.len);ct.stroke()
  }
- ct.fillStyle='#cad6de';ct.fillRect(-7,-185,14,181);
+ ct.fillStyle='#cad6de';ct.fillRect(-7,-185,14,181);ct.fillStyle='#eee3c5';ct.fillRect(-686,-34,737,13);ct.fillStyle='#ffc554';for(let x of accesses)ct.fillRect(x-6,-24,12,11);
  for(let c of circles){circle(c.x,c.z,c.r,'#acc4ca');circle(c.x,c.z,c.r*.57,'#ffc554')}
  if(!big){for(let c of cars)if(c!==driving&&dist(actor,c)<290)circle(c.x,c.z,4.2/sc,'#ecf7f5')}
  let tg=target();
@@ -3093,7 +3211,7 @@ function hud(){
  $('verb').textContent=riding?'Zwemmen':driving?'Uitstappen':boat?'Opstappen':'Instappen';
  $('brand').textContent=riding?boatNames[riding.t]:driving?'':boat?boatNames[boat.t]:at?specs[n.type][0]:'';
  let v=round(abs(speed)*3.6);if(driving||riding){$('velocity').textContent=(speed<-.4?'R ':'')+v;$('fill').style.width=100*v/(driving?specs[driving.type][6]:[94,130,62][riding.t])+'%'}
- if(frameNo%5===0||frameNo<2){$('street').textContent=(riding||swimming())?'Noordzee':abs(actor.x)<8&&actor.z< -28?'De Pier':nearest(actor).r.name;$('zone').textContent=(riding||swimming())?'Scheveningen aan zee':area(actor);$('time').textContent=two(floor(clock))+':'+two(floor(clock*60)%60);$('fps').textContent=round(fps)+' fps';miniMap()}
+ if(frameNo%5===0||frameNo<2){$('street').textContent=(riding||swimming())?'Noordzee':abs(actor.x)<8&&actor.z< -28?'De Pier':walkRoute(actor)?'Boulevard':nearest(actor).r.name;$('zone').textContent=(riding||swimming())?'Scheveningen aan zee':area(actor);$('time').textContent=two(floor(clock))+':'+two(floor(clock*60)%60);$('fps').textContent=round(fps)+' fps';miniMap()}
  let t=target();$('next').hidden=!t;if(t){let z=ang(angleCam+look,atan2(t.z-actor.z,t.x-actor.x)),a=abs(z)>2.52?'Achter je':abs(z)<.31?'Voor je':z<0?'Links':'Rechts';$('next').textContent=(race?(race.start>0?'Start in '+Math.ceil(race.start):'Poort '+(race.next+1)+'/9 · '+race.elapsed.toFixed(1)+' s'):goal.name)+' · '+a+' · '+round(dist(actor,t))+' m'}
 }
 let frames=0,windowStart=0;
@@ -3232,6 +3350,9 @@ addEventListener('hashchange',()=>{if(window.location.hash==='#garage')showroomS
 set('tryJump',jumpStart);
 if(window.location?.hash==='#schans')jumpStart();
 addEventListener('hashchange',()=>{if(window.location.hash==='#schans'){if(studio)endPhoto();jumpStart()}});
+set('tryDeck',()=>boulevardStart());set('tryWalk',()=>boulevardStart(true));
+function openDeck(){const k=window.location?.hash;if(k==='#oprit'||k==='#boulevard')boulevardStart(k==='#boulevard')}
+openDeck();addEventListener('hashchange',openDeck);
 
 })();
 </script></body></html>
