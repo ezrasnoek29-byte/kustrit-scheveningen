@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen Haven · 0.4.0</title><style>
+<title>Kustrit — Scheveningen Haven · 0.4.1</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -90,8 +90,8 @@ body.photo #game>#replayBar:not([hidden]){display:block!important}
 <section id="mapPage"><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Markeren</button><button id="unroute">Wis doel</button></div><p class="note">Speelkaart van Scheveningen met verbrede wegen. De kust loopt van links naar rechts. Tik op een punt of kies een plek uit de lijst.</p></div><div id="list"></div></div></section>
 <section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen Haven · 0.4.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
-<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen — demo 0.4.0 · Scheveningen Haven<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. Dit is een spelkaart, geen navigatiekaart.</p></section></div></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen Haven · 0.4.1</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
+<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen — demo 0.4.1 · Scheveningen Haven<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. Dit is een spelkaart, geen navigatiekaart.</p></section></div></section>
 </div></div></div>
 <div id="oops" hidden>Het 3D-spel kon niet starten. Open de pagina rechtstreeks in Safari of Chrome met WebGL ingeschakeld. <span id="error"></span></div>
 <script>
@@ -248,9 +248,9 @@ void main(){
   if(mirror.z>.5&&wet>.12){
     float bumps=noise(P.xz*1.82)+.52*(hash(floor(P.xz*44.))-.5);
     float mask=smoothstep(.03,.91,noise(P.xz*.35)+.12);
-    vec2 shift=vec2(bumps-.5,noise(P.xz*4.44)-.5)*(.0055-.0049*mask);
+    vec2 shift=vec2(bumps-.5,noise(P.xz*4.44)-.5)*(.0055-.0052*mask);
     vec3 reflected=reflectWorld(shift);
-    float t=(.25+.48*mask+.21*fres)*wet*(m==1.?1.:.45);
+    float t=(.15+.54*mask+.15*fres)*wet*(m==1.?1.:.45);
     lit=mix(lit*(1.-.39*wet),reflected,t);
   }else lit=mix(lit,skyColor(R),gloss*(.3+.64*fres)*(.14+.86*day));
  }
@@ -488,7 +488,22 @@ function bindMirror(){
  gl.uniform1i(world.mirrorMap,2);
  gl.uniform3f(world.mirror,1/canvas.width,1/canvas.height,mirrorPass?-1:reflectionLive?1:0)
 }
-// Bloom extraction preserves the native antialiasing of the main framebuffer.
+// Render to a color texture to avoid driver-specific RGB-to-RGBA backbuffer copies.
+let finishing=false;
+function beginFrame(){
+ finishing=false;
+ if(pref.quality<2){
+  if(postImage){releaseSurface(postImage);postImage=null}
+  if(glowMap){releaseSurface(glowMap);glowMap=null}
+  return
+ }
+ const w=canvas.width,h=canvas.height;
+ postImage=surface(postImage,w,h,2);
+ glowMap=surface(glowMap,max(1,w>>2),max(1,h>>2),1);
+ if(!postImage||!glowMap)return;
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,postImage.fb);finishing=true
+}
 const screenVS='attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
 const bright=program(screenVS,`precision highp float;uniform sampler2D original;uniform vec2 pixel;varying vec2 uv;
 vec3 hot(vec2 v){
@@ -505,6 +520,8 @@ const grade=program(screenVS,`precision highp float;
 varying vec2 uv;uniform sampler2D original,bloom;uniform vec2 pixel;uniform vec4 film;
 void main(){
  vec2 v=uv-.5; vec3 c=texture2D(original,uv).rgb;
+ vec3 nearColor=(texture2D(original,uv+vec2(.55,.38)*pixel).rgb+texture2D(original,uv-vec2(.55,.38)*pixel).rgb+texture2D(original,uv+vec2(-.38,.55)*pixel).rgb+texture2D(original,uv-vec2(-.38,.55)*pixel).rgb)*.25;
+ c=mix(c,nearColor,smoothstep(.04,.31,length(c-nearColor))*.53);
  vec2 drift=v*film.w*max(0.,dot(v,v)-.028)*.024;
  c=mix(c,(texture2D(original,uv-drift).rgb+texture2D(original,uv-2.*drift).rgb)*.5,film.w*.54);
  vec3 halo=texture2D(bloom,uv).rgb*.18;
@@ -524,15 +541,13 @@ void main(){
 }`);
 const quadAttrs=[attrs(bright,'a')[0],attrs(grade,'a')[0]];
 function finishFrame(){
- if(pref.quality<2)return;
+ if(!finishing)return;
  const w=canvas.width,h=canvas.height;
- postImage=surface(postImage,w,h,0);
- glowMap=surface(glowMap,max(1,w>>2),max(1,h>>2),1);
- if(!postImage||!glowMap)return;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  for(let a of locations)gl.disableVertexAttribArray(a);
  gl.disable(gl.DEPTH_TEST);
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,postImage.tex);
- gl.copyTexSubImage2D(gl.TEXTURE_2D,0,0,0,0,0,w,h);
+
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,null);
  gl.bindBuffer(gl.ARRAY_BUFFER,screen.b);
  for(let i=0;i<2;i++){
@@ -2044,7 +2059,7 @@ function render(){
  }
 }
 function renderScene(){
- camera();shadows();mirrorScene();paintSky();showShore();drawSea();showCity();drawBeachLife();drawWatercraft();drawCrowd();rainView();
+ camera();shadows();mirrorScene();beginFrame();paintSky();showShore();drawSea();showCity();drawBeachLife();drawWatercraft();drawCrowd();rainView();
  const h=cos(viewAngle),s=sin(viewAngle);
  for(let c of cars){
  let a=c.x-eyeX,b=c.z-eyeZ,r=hypot(a,b);
