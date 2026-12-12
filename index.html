@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen Haven · 0.4.1</title><style>
+<title>Kustrit — Scheveningen Haven · 0.4.2</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -90,8 +90,8 @@ body.photo #game>#replayBar:not([hidden]){display:block!important}
 <section id="mapPage"><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Markeren</button><button id="unroute">Wis doel</button></div><p class="note">Speelkaart van Scheveningen met verbrede wegen. De kust loopt van links naar rechts. Tik op een punt of kies een plek uit de lijst.</p></div><div id="list"></div></div></section>
 <section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen Haven · 0.4.1</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
-<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen — demo 0.4.1 · Scheveningen Haven<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. Dit is een spelkaart, geen navigatiekaart.</p></section></div></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen Haven · 0.4.2</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd en alle wagens zijn onverwoestbaar. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button></div></section>
+<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen — demo 0.4.2 · Scheveningen Haven<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. Dit is een spelkaart, geen navigatiekaart.</p></section></div></section>
 </div></div></div>
 <div id="oops" hidden>Het 3D-spel kon niet starten. Open de pagina rechtstreeks in Safari of Chrome met WebGL ingeschakeld. <span id="error"></span></div>
 <script>
@@ -177,7 +177,7 @@ varying vec3 P,N,C,A;
 uniform vec3 eye;
 uniform vec4 beam;
 uniform float stopping;
-uniform sampler2D sMap,mirrorMap;
+uniform sampler2D sMap,mirrorMap,streetAtlas;
 uniform vec3 mirror;
 vec3 reflectWorld(vec2 jitter){
  vec2 p=gl_FragCoord.xy*mirror.xy;
@@ -240,6 +240,16 @@ void main(){
  }else if(m==3.){base*=.94+noise(P.xz*.19)*.12+(hash(floor(P.xz*12.))-.5)*.09;}
  else if(m==4.){ // sidewalk
  vec2 grid=abs(fract(P.xz*vec2(1.38,1.9))-.5);base*=1.-.15*smoothstep(.47,.5,max(grid.x,grid.y))*(1.-smoothstep(12.,60.,len));}
+ else if(m==15.){
+  vec4 leaf=texture2D(streetAtlas,A.yz);if(leaf.a<.42)discard;
+  base*=leaf.rgb;
+ }else if(m==16.){
+  vec2 q=vec2(dot(P.xz,vec2(-normal.z,normal.x))*.127,P.y*.37);
+  base*=texture2D(streetAtlas,vec2((fract(q.x)*.246+.002)+.25*A.y,.626+.245*fract(q.y))).rgb;
+ }else if(m==17.){
+  vec2 q=vec2(dot(P.xz,vec2(-normal.z,normal.x))*.082,P.y*.31);
+  base*=texture2D(streetAtlas,vec2(fract(q.x),.878+.119*fract(q.y))).rgb;
+ }
  else if(m==5.||m==6.){vec4 t=texture2D(atlas,A.yz);base*=t.rgb;light=1.-t.a; }
  vec3 amb=vec3(.663,.737,.844)*(.85+.15*normal.y);
  vec3 lit=base*mix(vec3(.18,.235,.355),amb+vec3(.52,.435,.301)*nl*direct,day);
@@ -267,10 +277,32 @@ void main(){
  if(m==8.)env*=vec3(.69,.81,.89);
  if(m==7.)env=mix(env,skyColor(R),.28);
  env+=vec3(.18,.16,.125)*smoothstep(.45,.7,noise(R.xz*4.))*(.2+.8*day);
- if(m==7.)lit=lit*(.83+.18*nl)+env*(.19+.57*fres)*(.2+.8*day)+vec3(.1)*pow(fres,.62);
+ if(m==7.){
+  float streak=pow(max(0.,1.-abs(R.y-.19)*4.3),7.);
+  float lightbar=pow(abs(sin(az*2.7+P.x*.17+P.z*.28)),12.)*streak;
+  lit=lit*(.97+.19*nl)+env*(.25+.68*fres)*(.35+.65*day)+vec3(.095)*pow(fres,.62);
+  lit+=vec3(1.,.772,.544)*lightbar*(.11+.22*(1.-day));
+  lit+=vec3(.8,.66,.5)*pow(sh,24.)*.25*day;
+ }
  if(m==8.)lit=mix(vec3(.011,.031,.053),env*(.28+day*.68),.48+.38*fres+.12*smoothstep(.18,.55,R.y));
  if(m==9.)lit=mix(lit,env*(.3+.82*day),.66);
  lit+=(pow(sh,68.)*.9+pow(sh,322.)*1.15)*day*direct;
+ }
+ if(m==14.){
+  vec2 cell=vec2(.25,.1875);
+  vec2 uv=fract(A.yz/cell);
+  vec2 slide=vec2(dot(d.xz,vec2(-normal.z,normal.x))*.18,d.y*.19);
+  vec3 room=texture2D(streetAtlas,A.yz+slide*uv*(1.-uv)*cell).rgb;
+  float sheen=pow(max(0.,dot(R,sun.xyz)),115.)*direct*day;
+  vec3 outside=skyColor(R)*vec3(.62,.67,.75);
+  float mask=step(.49,fract(atan(R.x,R.z)*3.15))*step(.32,fract(R.y*8.));
+  outside*=mix(.32,.68,mask);
+  lit=room*(1.17-.31*day)+outside*(.17+.54*fres)+.67*sheen;
+ }
+ if(m==6.){
+  vec3 print=texture2D(atlas,A.yz).rgb;
+  lit=mix(lit,print,vec3(.71,.64,.59)*(.53+.47*(1.-day)));
+  lit+=vec3(.55,.41,.19)*print.r*(1.-day);
  }
  if(m==10.)lit=base*(1.17+.17*(1.-day));
  if(m==11.)lit=base*(.4+day*.6);
@@ -349,7 +381,7 @@ function paintSky(width=canvas.width,height=canvas.height){
  gl.uniform4f(p.sun,sunState.x,sunState.y,sunState.z,day);gl.uniform3f(p.climate,...weather());gl.uniform1f(p.time,tm);
  }
  camera(sky,scale);gl.bindBuffer(gl.ARRAY_BUFFER,screen.b);gl.enableVertexAttribArray(sa);gl.vertexAttribPointer(sa,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(sa);
- camera(world,1/scale);sceneLight();bindMirror();gl.enable(gl.DEPTH_TEST);gl.uniform2f(world.spin,1,0);gl.uniform2f(world.rim,1,0);
+ camera(world,1/scale);sceneLight();bindMirror();gl.uniform1i(world.streetAtlas,4);gl.enable(gl.DEPTH_TEST);gl.uniform2f(world.spin,1,0);gl.uniform2f(world.rim,1,0);
  if(driving)gl.uniform4f(world.beam,actor.x,actor.z,cos(actor.a),sin(actor.a));
  else gl.uniform4f(world.beam,0,0,0,0);
  gl.uniform1f(world.stopping,driving&&(keys.brake||keys.KeyS||keys.ArrowDown||keys.Space||keys.hand)?1:0);
@@ -917,7 +949,9 @@ if(cars.length!==300)throw Error('Onvoldoende vrije parkeerplekken');
 function area(p){
  if(p.z>1150&&p.x>-1430)return p.x<0?'Scheveningse Bosjes':'Belgisch Park';
  if(p.x<-1830)return 'Scheveningen Haven';if(p.z>707&&p.x<-1198)return 'Statenkwartier';
- if(p.x<-876)return 'Scheveningen Dorp';if(p.z>690||p.x>390&&p.z>110)return 'Belgisch Park';return 'Scheveningen Bad'
+ if(p.x<-876)return 'Scheveningen Dorp';
+ if(hypot(p.x+427,p.z-977)<249)return 'Westbroekpark';
+ if(p.z>690||p.x>135&&p.z>296||p.x>390&&p.z>110)return 'Belgisch Park';return 'Scheveningen Bad'
 }
 let trees=[];
 for(let r of roads){
@@ -931,7 +965,7 @@ for(let r of roads){
   if(p.z<16||p.x<-2548||p.z>1760||p.x>912||inHarbor(p,20)||!noRoad(p,max(w,d)*.55,r))continue;
   if(parks.some(b=>dist(p,b)<b.rad+11)||obstacles.some(b=>dist(b,p)<100&&boxdist(p,b)<max(w,d)*.54))continue;
   let h=wideRoad?14+floor(rnd()*5)*3.1:7+floor(rnd()*3)*3.05;
-  let o=overlap(p,w,d,r.a);o.height=h;o.style=wideRoad?floor(rnd()*4):4+floor(rnd()*6);o.tint=pick(['fffdfa','f1eff2','f2f0e2','dacbc4','ece8e1']);houses.push(o)
+  let o=overlap(p,w,d,r.a);o.road=r.name;o.front=-side;o.height=h;o.style=wideRoad?floor(rnd()*4):4+floor(rnd()*6);o.tint=pick(['fffdfa','f1eff2','f2f0e2','dacbc4','ece8e1']);houses.push(o)
  }
  }
 }
@@ -1063,7 +1097,7 @@ function frontDetail(o){
    }
    for(let j=0;j<=n;j+=id%3?2:1)box((j/n-.5)*w,lo,f,.39,h-lo+.31,2.83,j===0||j===n?col:snow);
    for(let j=0;j<9;j++)box((j/8-.5)*w,.07,f,.09,3.21,.15,'b69261');
-   for(let j=0;j<4;j++)box((j/4-.375)*w,.24,f+.21*v,w/4-.36,2.12,.15,j%2?'415b62':'7a563e',8)
+
   }
  }else{
  for(let v of [-1,1]){
@@ -1079,10 +1113,167 @@ function frontDetail(o){
  }
 }
 
+// Independent shop windows, foliage and masonry atlas. Generated once on load.
+function generator(state){return ()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)}
+function streetsAtlas(){
+ const canvas=document.createElement('canvas'),s=2048;
+ canvas.width=canvas.height=s;
+ const ctx=canvas.getContext('2d'),rand=generator(740);
+ function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ function ellipse(x,y,w,h,c,angle=0){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,angle,0,TA);ctx.fill()}
+ function ray(x,y,x1,y1,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.stroke()}
+ function light(x,y,r,c){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'#ffb34100');fill(x-r,y-r,2*r,2*r,g)
+ }
+ for(let q=0;q<8;q++){
+  const store=q%4;
+  ctx.save();ctx.translate(q%4*512,floor(q/4)*384);
+  ctx.beginPath();ctx.rect(0,0,512,384);ctx.clip();
+  const back=ctx.createLinearGradient(0,0,0,384);
+  for(let [v,c] of [[0,'#2c201c'],[.24,'#836546'],[.27,'#482b24'],[.76,'#967453'],[1,'#28201d']])back.addColorStop(v,c);
+  fill(0,0,512,384,back);
+  for(let i=0;i<4;i++){ray(i*202-30,0,256+(i-1.5)*118,107,9,'#30171192');ray(i*180,384,256+(i-1.5)*106,289,2,'#38241d94')}
+  for(let x=45;x<492;x+=102){
+   ellipse(x,79,9,3,'#fff2c9');light(x,81,75,'#ffd191ac')
+  }
+  for(let n=0;n<3;n++){
+   const x=n*161+23;
+   fill(x,106,144,177,'#2f211c');
+   fill(x+6,115,131,155,'#79563a');
+   if(store===2){
+    fill(x+8,118,129,152,['#ecd6aa','#ae9875','#ffd690'][n]);light(x+78,144,69,'#fffbd3be');
+    for(let i=0;i<6;i++)ray(x+24,156+i*15,x+118,156+i*15,2,'#8e6241')
+   }else for(let j=0;j<4;j++){
+    const y=141+j*37;
+    fill(x,y,142,7,'#33201c');fill(x,y+7,142,2,'#efb371');
+    for(let i=0;i<12;i++){
+     let X=x+7+i*10.51,h=8+rand()*18;
+     fill(X,y-h,7.23,h,['#9d3625','#443222','#213526','#edb768','#ffe5b2','#8a633e'][floor(rand()*6)]);
+     fill(X+2,y-h-5,3.8,5,'#433722');fill(X,y-h+5,7,5,'#f1deb47d')
+    }
+   }
+  }
+  if(store===1){
+   fill(0,93,512,230,'#efdaba83');
+   for(let j=0;j<3;j++){
+    let x=j*139+118,c=['#211921','#edd7bb','#71362f'][j];
+    ellipse(x,134,13,17,'#e7c9a8');
+    for(let side of [-1,1]){
+     ray(x+side*9,217,x+side*11,321,11,'#443634');
+     ray(x+side*19,163,x+side*31,219,11,c)
+    }
+    ellipse(x,191,22,44,c);fill(x-20,216,40,25,c);ellipse(x,323,25,4,'#291d19')
+   }
+  }else{
+   fill(0,252,512,61,'#482821');
+   for(let i=0;i<24;i++)fill(1+i*22,259,16,52,'#965831');
+   fill(0,252,512,6,'#ffd795');fill(10,242,481,11,'#371d15');
+   for(let k=0;k<4;k++){
+    let x=54+k*126;ray(x,302,x,354,7,'#372720');ellipse(x,303,49,9,'#dfa462');
+    for(let s of [-1,1]){
+     let a=x+s*43;ellipse(a,321,19,6,'#3f2922');
+     fill(a-15,323,4,36,'#281517');fill(a+11,323,4,36,'#281517');fill(a-14,280,28,21,'#663721')
+    }
+    fill(x-7,286,9,15,'#fff3d4');light(x,282,24,'#ffc554bd')
+   }
+  }
+  for(let j=0;j<3;j++){
+   let x=81+j*175,y=97+rand()*68;ray(x,0,x,y,3,'#1f1b18');
+   ellipse(x,y+8,10,15,'#fff9c7');light(x,y+8,72,'#ffb345db');
+   ellipse(x,y,25,11,q<4?'#29231f':'#a0482a');ellipse(x,y+8,24,4,'#ffe5aa')
+  }
+  for(let side of [0,1]){
+   let x=side?472:37;
+   for(let k=0;k<55;k++){
+    let a=rand()*2.2-1.1,t=24+rand()*63;
+    ray(x,304,x+t*sin(a),304-t*cos(a),1.6,'#353620');
+    ellipse(x+t*sin(a),304-t*cos(a),5,16,['#33401c','#496031','#7b8b34'][k%3],a)
+   }
+   fill(x-19,304,38,47,'#382b26')
+  }
+  for(let f of [-1,1]){
+   const g=ctx.createLinearGradient(f<0?0:512,0,f<0?91:421,0);
+   g.addColorStop(0,'#120e0bf2');g.addColorStop(1,'#1a0d0700');fill(0,0,512,384,g)
+  }
+  for(let i=0;i<3;i++)fill(17+i*210,0,3,382,'#fff8e315');
+  ctx.restore()
+ }
+ // Leaf sprays break up the tree silhouettes, including small sky gaps.
+ for(let k=0;k<4;k++){
+  ctx.save();ctx.translate(k*512,768);
+  ctx.beginPath();ctx.rect(0,0,512,512);ctx.clip();
+  for(let i=0;i<26;i++){
+   let a=i*2.39,r=105+rand()*79,x=256+cos(a)*r,y=261+sin(a)*r;
+   ray(263,354,x,y,4,'#55432a');
+   for(let j=0;j<138;j++){
+    let t=j*2.39,u=Math.sqrt(rand())*75;
+    let v=floor(35+rand()*42+(1-y/512)*76);
+    ellipse(x+cos(t)*u,y+sin(t)*u,3+rand()*10,3+rand()*6,'rgb('+floor(v*.71)+','+v+','+floor(v*.41)+')',t)
+   }
+  }
+  ctx.restore()
+ }
+ for(let i=0;i<4;i++){
+  const dx=i*512;
+  fill(dx,1280,512,512,'#a69587');
+  for(let j=0;j<32;j++)for(let k=-1;k<16;k++){
+   let x=dx+k*32+j%2*16,y=1280+j*16;
+   let b=rand()*.36+.71;
+   const shade=(r,g,d)=>'rgb('+floor(r*b)+','+floor(g*b)+','+floor(d*b)+')';
+   let c=[shade(161,90,64),shade(182,119,88),shade(132,75,60),shade(199,180,158)][i];
+   fill(x,y,31.22,15.23,c);
+   fill(x,y+13,31.22,1.77,'#0000001c');
+   for(let m=0;m<17;m++)fill(x+rand()*29,y+rand()*12,1.62,1.83,'#f2dfbd18')
+  }
+ }
+ // Clay tile texture with scalloped roof courses.
+ for(let j=0;j<8;j++)for(let k=0;k<64;k++){
+  const x=k*32,y=1792+j*32;
+  let g=ctx.createLinearGradient(x,0,x+32,0);g.addColorStop(0,'#737173');g.addColorStop(.31,'#ebe5d7');g.addColorStop(.87,'#a99f99');g.addColorStop(1,'#847776');
+  fill(x,y,32,32,g);fill(x,y+29,32,3,'#454038bb')
+ }
+ const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0);
+ return tex
+}
+const streetArt=streetsAtlas();
+function litPane(id,x,y,z,w,h,side){
+ let k=abs(id)%8,r=w*.5*side;
+ face([x-r,y,z],[x+r,y,z],[x+r,y+h,z],[x-r,y+h,z],white,14,tile(k%4*512,floor(k/4)*384,512,384))
+}
+function arcade(w,d,i,y=0,height=3.63,front=0){
+ let count=max(1,round(w/5.3)),u=w/count;
+ let tint=['183634','973225','22252b','a37344','2d4341','583b32'][i%6];
+ let frame=['3c362d','74332a','293035','885433','244044','3b2a1e'][i%6];
+ for(let s of [-1,1]){
+  if(front&&s!==front)continue;
+  let f=s*d*.5;
+  for(let j=0;j<count;j++){
+   const x=-w*.5+(j+.5)*u;
+   litPane(i+j,x,y+.31,f+s*.036,u-.19,height-.45,s);
+   for(let v of [-1,1])box(x+v*u*.485,y,f+s*.096,.14,height,.22,frame);
+   if(j===0||count>3&&j%3===0){
+    box(x,y+.012,f+s*.095,.093,height,.21,frame);
+    for(let v of [-1,1])box(x+v*.143,y+.88,f+s*.239,.027,.47,.12,bronze)
+   }
+  }
+  box(0,y+.031,f+s*.113,w,.39,.39,tint);
+  box(0,y+height-.4,f+s*.128,w,.059,.42,bronze);
+  box(0,y+height-.11,f+s*.207,w,.71,.58,frame);
+  box(0,y+height+.59,f+s*.207,w,.091,.76,cream);
+  box(0,y+height-.117,f+s*.54,w-.14,.031,.072,i%2?'f5ce92':'ffa76d',10);
+  sign(32+i%10,0,y+height-.056,f+s*.531,min(w-.49,6.91),.625);
+ }
+}
+
+function openedSquare(o){return false}
+function address(o){}
+
 // Retain the original seeds and parking spaces outside the rebuilding zone.
 for(let j=houses.length-1;j>=0;j--){
  let o=houses[j];
- if(o.x< -2013&&o.x> -2495&&o.z>9&&o.z<863){
+ if(o.x< -2013&&o.x> -2495&&o.z>9&&o.z<863||openedSquare(o)){
   houses.splice(j,1);obstacles.splice(obstacles.indexOf(o),1)
  }
 }
@@ -1093,6 +1284,7 @@ street('Schokkerweg',18,-2425,435,-2425,30,-2510,30);
 for(let id of [17,18,19,20,21]){
  let p=places[id];p.stop={x:-2092,z:p.z,a:-pi/2}
 }
+for(const o of houses)address(o);
 const atlas=document.createElement('canvas');atlas.width=atlas.height=2048;
 const ac=atlas.getContext('2d'),brick=['#eee5d7','#dac4a5','#ebe8db','#c9baa9','#a96850','#d89a74','#8c5749','#c9ab93','#997068','#dec9b2'];
 const tex=[],signTex=[];
@@ -1114,9 +1306,9 @@ for(let j=0;j<10;j++){
  if(j<4){rect(X-11,T+H*.64,W+22,4,'#3b434b');for(let s=0;s<11;s++)rect(X-11+s*7.7,T+H*.64,2,H*.45,'#485662');rect(X-13,T+H+7,W+26,6,'#fff6e2')}
  }}
 }
-let labels=[...places.map(p=>p.name),'SCHEVENINGEN','VRIJ • 300','DE NOORDZEE','ZEEZICHT','KOFFIE','SURF CLUB','BAKKERIJ','HAVEN','BOUTIQUE','VISHANDEL','FIETSEN','BRASSERIE','VISAFSLAG','SCHEVENINGEN • SCH 28','JACHTHAVEN','SCHEVENINGEN • SCH 74'];
+let labels=[...places.map(p=>p.name),'SCHEVENINGEN','VRIJ • 300','DE NOORDZEE','ZEEZICHT','KOFFIE','SURF CLUB','BAKKERIJ','HAVEN','BOUTIQUE','VISHANDEL','FIETSEN','BRASSERIE','VISAFSLAG','SCHEVENINGEN • SCH 28','JACHTHAVEN','SCHEVENINGEN • SCH 74','KEIZERSTRAAT','BADHUISSTRAAT','ZWOLSESTRAAT','STRANDWEG','KURHAUSWEG','GENTSESTRAAT','WESTBROEKPARK','STATENLAAN','DR. LELYKADE','GEVERS DEYNOOTWEG'];
 for(let [j,t] of labels.entries()){
- let x=j%4*512,y=1440+floor(j/4)*54;rect(x,y,512,54,pick(['#143b47','#202938','#095f68','#813826']));ac.fillStyle='#fffae9';ac.font='bold 34px Arial';ac.textAlign='center';ac.textBaseline='middle';ac.fillText(t.toUpperCase(),x+256,y+28,484);signTex.push(tile(x,y,512,54))
+ let x=j%4*512,y=1440+floor(j/4)*42;rect(x,y,512,42,pick(['#143b47','#202938','#095f68','#813826']));ac.fillStyle='#fffae9';ac.font='bold 30px Arial';ac.textAlign='center';ac.textBaseline='middle';ac.fillText(t.toUpperCase(),x+256,y+21,484);signTex.push(tile(x,y,512,42))
 }
 const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
 function sign(i,x,y,z,w=11,h=1.5){
@@ -1128,6 +1320,7 @@ function facade(w,d,h,tint,style,base=0){
  wall(a,-b,-a,-b);wall(-a,b,a,b);wall(-a,-b,-a,b);wall(a,b,a,-b);quad(0,0,w,d,h,'635f60')
 }
 function building(o,detail){
+ if(o.type&&detail){districtHouse(o);return}
  let {style:i,tint:c,w,d,height:h}=o,lo=i<4?3.9:0;
  if(detail)quad(1,1,w+3,d+2,.017,'817976',1);
  facade(w,d,h,c,i,lo); if(detail)frontDetail(o);
@@ -1138,10 +1331,11 @@ function building(o,detail){
  }else{
  box(0,.01,0,w,lo,d,'344751',8);
  if(detail){
+ arcade(w,d+.36,abs(floor(o.x*13+o.z))%53,0,3.38);
  for(let f=0;f<=5;f++)box((f/5-.5)*w,0,0,.37,4.1,d+.32,c);
  box(0,h,0,w+.6,.63,d+.6,'ede9e2');box(0,h+.25,0,w*.66,1.92,d*.67,'838b8b');
  for(let f=0;f<5;f++)box(0,lo+(h-lo)*f/5,0,w+.72,.24,d+1.71,'dfded8');
- for(let s of [-1,1]){let color=['913c2f','1e565d','b78f56','294369'][i];box(0,3.06,s*(d/2+.47),w-.2,.54,1.98,color);sign(32+floor(o.x*o.x)%10,0,3.23,s*(d/2+1.5),12,1.42)}
+
  }}
 }
 const ground=mesh(()=>{
@@ -1654,6 +1848,7 @@ for(let id of [18,20,21]){
    for(let s of [-1,1]){
     let f=z*s;
     box(0,y+.34,f,w-.58,3.54,.32,navy,8);
+    for(let i=0;i<5;i++)litPane(id+i+n,(i-2)*w/5,y+.42,f+s*.198,w/5-.17,3.34,s);
     for(let i=-5;i<=5;i++){
      box(i*(w/10-.067),y,f,.156,4.36,.62,trim);
      box(i*(w/10-.067),y+3.46,f,.21,.091,.66,'ffda9d',10)
@@ -1706,7 +1901,7 @@ function wharfBlock(x,z,w,h,style,a=pi/2){
  quayModel(x,z,a,788,()=>{
   const col=['8e483d','ac6c48','dacbaf','984d32','a8a39b'][style];
   facade(w,24.99,h,'eaded6',style<2?style+4:style-2,4.36);
-  box(0,.01,0,w,4.4,25,navy,8);
+  box(0,.01,0,w,4.4,25,navy,8);arcade(w,25.17,abs(floor(z))%29,0,3.05);
   for(let s of [-1,1]){
    let f=s*12.58;
    for(let j=-4;j<=4;j++){
@@ -2240,14 +2435,19 @@ function flyPoint(e,t){
 }
 function launch(w,p,side,v,heading){
  let k=clamp((v-2.6)/29),power=sqrt(k),sign=abs(side)>.11?Math.sign(side):(w.id%2?1:-1);
- let a=heading+sign*(.09+.135*abs(side)+.055*sin(w.phase));
- let span=.60+power*.97,reach=1.28+power*min(27,v*.82),spin=sign*(.41+.38*k);
- let e={w,x:p.x,z:p.z,start:p.a,a,spin,k,span,age:0,dx:cos(a)*reach,dz:sin(a)*reach};
+ // World speed must also read as forward from a moving chase camera.
+ let deviation=sign*(.063+.099*abs(side)+.025*sin(w.phase))/(1+v*.028);
+ let a=heading+deviation;
+ const span=min(.61+power*.72,max(.72,65/v));
+ const accel=cos(heading-actor.a)<0?8:specs[driving.type][7]*[1.52,1.08,1.85][pref.mode]*(driving.tuned?1.18:1);
+ let reach=((v+2.7)*span+.5*accel*span*span+1.35)/cos(deviation),spin=sign*(.41+.38*k);
+ const height=.43+2.89*power;
+ let e={w,x:p.x,z:p.z,start:p.a,a,spin,k,span,height,age:0,dx:cos(a)*reach,dz:sin(a)*reach};
  // Test the whole arc against solid scenery, parked cars and quay edges.
- for(let f=.44;f<reach*1.052+.44;f+=.44){
+ for(let f=.77;f<reach*1.052+.77;f+=.77){
   let probe={x:e.x+cos(a)*f,z:e.z+sin(a)*f};
   if(collision(probe,.57)){
-   let room=max(0,f-.53)/1.052;
+   let room=max(0,f-.86)/1.052;
    e.dx=cos(a)*room;e.dz=sin(a)*room;break
   }
  }
@@ -2315,8 +2515,8 @@ function animateBody(e,t){
  let u=clamp(t/e.span),after=max(0,t-e.span),rise=curve01((after-.77)/.85);
  let fling=curve01(t/.175)*(1-curve01((u-.71)/.29)),brace=sin(pi*rise);
  let roll=e.spin*sin(u*pi)*(1+sin(u*TA)*.39),wobble=sin(t*12+id)*.14;
- let pitch=(e.k>.37?1.5*pi:-.5*pi)*(u+.094*sin(pi*u))-.19*sin(clamp(after/.41)*TA)*(1-clamp(after/.41));
- pitch=mix(pitch,e.k>.37?TA:0,rise);
+ let pitch=(e.k>.37?-2.5*pi:-.5*pi)*(u+.094*sin(pi*u))-.19*sin(clamp(after/.41)*TA)*(1-clamp(after/.41));
+ pitch=mix(pitch,e.k>.37?-TA:0,rise);
  const root=frame3(pitch,roll),bones=[];
  for(let s of [-1,1]){
   const thigh=frame3((.47+s*.73+wobble)*fling+brace*.91,s*fling*.36,[0,.928,.102*s],root);
@@ -2340,8 +2540,8 @@ function animateBody(e,t){
   }
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,body.gpu);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);
- let height=1.00*(1-u)+.245*u+4.905*t*max(0,e.span-t)+.205*sin(pi*clamp(after/.36));
- let swivel=ang(e.start,e.a)*curve01(u*2.5)+e.spin*sin(u*pi);
+ let height=1.00*(1-u)+.245*u+4*e.height*u*(1-u)+.205*sin(pi*clamp(after/.36));
+ let swivel=ang(e.start,e.a)*curve01(u*5.6)+e.spin*sin(u*pi);
  return {obj:{b:body.gpu,count:arr.length/12},y:max(.075-low*e.w.h,height),yaw:e.start+swivel}
 }
 function drawFlight(e,t){
@@ -2371,7 +2571,7 @@ function replayCamera(){
  const e=replay.event,t=replay.time,point=flyPoint(e,t),s=Math.sign(e.spin);
  const a=e.a-s*(1.35+.47*t/e.span),d=6.9+1.9*e.k;
  let x=point.x,z=point.z;
- let y=.88+4.905*t*max(0,e.span-t)*.77;
+ let u=clamp(t/e.span),y=.88+4*e.height*u*(1-u)*.77;
  let range=d;
  for(let i=1.4;i<d;i+=.55){
   let v={x:x-cos(a)*i,z:z-sin(a)*i};
