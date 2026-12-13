@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen · 0.11.1</title><style>
+<title>Kustrit — Scheveningen · 0.12.0</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -160,10 +160,64 @@ body.photo #game>#kustWissel:not([hidden]){display:block!important;position:abso
  #stapRad:not([hidden])~#toast{top:calc(var(--t) + 155px)}
 }
 @media(prefers-reduced-motion:reduce){#kustWissel{visibility:hidden}}
+/* Filmrit */
+body.photo #game>#filmKop:not([hidden]),body.photo #game>#filmBalk:not([hidden]){display:flex!important}
+#filmKop,#filmBalk{position:absolute;background:linear-gradient(117deg,#071924f5,#10222dec);border:1px solid #ffffff26;box-shadow:0 8px 26px #08213335;backdrop-filter:blur(12px);color:#f7f9fa;align-items:center}
+#filmKop{top:var(--t);left:var(--l);max-width:calc(100% - var(--l) - var(--r) - 215px);gap:13px;padding:7px 8px;border-radius:21px}
+#filmKop div{min-width:142px;line-height:1.23}
+#filmKop small{display:block;color:#a7eee4;letter-spacing:1.5px;font-size:10px;font-weight:800;white-space:pre;margin-bottom:3px}
+#filmStraat{font-size:19px;letter-spacing:-.35px;display:block}
+#filmBalk{width:max-content;max-width:calc(100vw - var(--l) - var(--r));bottom:var(--b);left:50%;transform:translateX(-50%);border-radius:23px;padding:6px 8px 9px;flex-direction:column;gap:4px}
+#filmBalk>div{display:flex;gap:6px;align-items:center;width:100%}
+#filmBalk button,#filmKop button,#filmBalk select{background:#ffffff10;color:#f2f6f8;font-size:14px;font-weight:650;padding:0 15px;min-height:44px;box-shadow:none;white-space:nowrap;border-radius:14px}
+#filmKop button{font:500 28px system-ui;padding:0;min-width:44px}
+#filmBalk select{border:0;max-width:206px;color:#b6f3ea;background:#204250;cursor:pointer;text-overflow:ellipsis}
+#filmBalk #filmRijden{background:var(--a);color:#112432;font-weight:800}
+#filmBalk button:hover,#filmKop button:hover{filter:brightness(1.22);background-color:#ffffff25}
+#filmBalk #filmPauze{background:none;min-width:43px;padding:0}
+#filmBalk #filmPos{appearance:none;-webkit-appearance:none;min-width:10px;width:70px;height:36px;flex:1;border:none;cursor:pointer;margin:0;padding:0;background:linear-gradient(90deg,#ffcb57 var(--rit,0%),#ccdeeb50 var(--rit,0%)) center/100% 3px no-repeat;touch-action:none}
+#filmPos::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:100%;background:#ffcf64;box-shadow:0 0 0 4px #ffce6120}
+#filmMeter{font-size:12px;font-weight:600;color:#d5e0e7;font-variant-numeric:tabular-nums;min-width:95px;text-align:center;white-space:nowrap}
+#filmBalk #filmKopie{background:transparent;color:#bcf4ef;font-size:13px;padding:0 8px}
+#filmUrl{position:absolute;bottom:105%;left:0;width:100%;font:16px system-ui;user-select:text;background:#142331;color:white;border:0;padding:14px;border-radius:14px}
+#vluchten #filmStart{background:#efc25c;color:#132938}
+@media(max-height:540px){
+ #filmBalk{bottom:max(env(safe-area-inset-bottom),6px);gap:0;padding:0 7px 6px}
+ #filmBalk #filmPauze,#filmBalk #filmKopie{min-height:36px}
+ #filmBalk #filmPos{height:33px}
+ #filmKop{padding:4px;gap:9px;border-radius:17px}
+ #filmStraat{font-size:16px}
+}
+@media(max-width:700px){
+ #filmKop{max-width:calc(100vw - var(--l) - var(--r) - 150px);gap:2px;padding:4px 2px;justify-content:space-between}
+ #filmKop div{min-width:0;width:129px}
+ #filmStraat{font-size:14px}
+ #filmKop small{letter-spacing:.4px;font-size:9px}
+ #filmKop button{font-size:21px;min-width:36px}
+ #filmBalk{width:480px}
+ #filmBalk>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+ #filmBalk button,#filmBalk select{font-size:13px;padding:0 6px;min-width:0}
+ #filmBalk select{max-width:100%}
+ #filmBalk #filmKopie{font-size:12px;padding:0 4px}
+ #filmMeter{min-width:78px}
+}
+body.schermvrij #game>:is(#filmKop,#filmBalk,#opname,#photoExit){opacity:0;pointer-events:none}
+#filmKop,#filmBalk{transition:opacity .18s}
+@media(prefers-reduced-motion:reduce){#filmKop,#filmBalk{transition:none}}
 </style></head>
 <body>
 <canvas id="scene"></canvas><canvas id="rain" hidden width="975" height="590"></canvas><div id="shade"></div>
 <div id="game">
+<section id="filmKop" hidden>
+ <button id="filmLinks" aria-label="Vorige filmrit">‹</button>
+ <div><small id="filmNummer"></small><strong id="filmStraat"></strong></div>
+ <button id="filmRechts" aria-label="Volgende filmrit">›</button>
+</section>
+<section id="filmBalk" hidden>
+ <input id="filmUrl" aria-label="Link naar dit beeld" readonly hidden>
+ <div><button id="filmPauze" aria-label="Rit pauzeren">Ⅱ</button><input type="range" min="0" max="1000" step="1" value="0" aria-label="Plek op de route" id="filmPos"><span id="filmMeter"></span><button id="filmKopie">Deel beeld</button></div>
+ <div><select id="filmAuto" aria-label="Auto in filmrit"></select><button id="filmLens" title="Camerastand"></button><button id="filmLicht" title="Tijd en weer"></button><button id="filmRijden">Rijd zelf →</button></div>
+</section>
 <button id="stapRad" hidden>Instappen · SkyView</button>
 <div id="kustWissel" aria-hidden="true" hidden></div>
 <section id="kustTitel" hidden>
@@ -196,13 +250,13 @@ body.photo #game>#kustWissel:not([hidden]){display:block!important;position:abso
 </div>
 <div id="overlay" hidden><div id="panel"><header><h1>Kust<i>rit</i></h1><div class="tabs"><button id="mapTab">Kaart</button><button id="fleetTab">Auto’s</button><button id="wheelTab">Actie</button><button id="helpTab">Spel</button></div><button id="close" aria-label="Verder spelen">Verder</button></header>
 <div id="content">
-<section id="mapPage"><div id="startStrip"><label for="ritselect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l6-2 6 2 6-2v14l-6 2-6-2zM9 3v14m6-12v14"/></svg>Snelle rit</label><select id="ritselect" aria-label="Kies een rit"></select><button id="ritStart">Start rit <span>→</span></button><button id="ritDeel" hidden>Deel rit</button></div><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><small style="display:block;text-align:center;text-transform:none;letter-spacing:0;font-size:11px;margin:4px">Spelkaart · <a style="color:#a7cedd" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a></small><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Route</button><button id="unroute">Wis doel</button></div><p class="note">Kies een plek en tik op Route om de gele lijn te volgen. Via Ga erheen sta je er meteen.</p><div id="vluchten"><button id="kustStart">Kustvlucht</button><button id="radStart">In het reuzenrad</button></div><button id="vergelijk">Vergelijk met de video's ↗</button></div><div id="list"></div></div></section>
+<section id="mapPage"><div id="startStrip"><label for="ritselect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l6-2 6 2 6-2v14l-6 2-6-2zM9 3v14m6-12v14"/></svg>Snelle rit</label><select id="ritselect" aria-label="Kies een rit"></select><button id="ritStart">Start rit <span>→</span></button><button id="ritDeel" hidden>Deel rit</button></div><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><small style="display:block;text-align:center;text-transform:none;letter-spacing:0;font-size:11px;margin:4px">Spelkaart · <a style="color:#a7cedd" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a></small><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Route</button><button id="unroute">Wis doel</button></div><p class="note">Kies een plek en tik op Route om de gele lijn te volgen. Via Ga erheen sta je er meteen.</p><div id="vluchten"><button id="filmStart">Filmrit</button><button id="kustStart">Kustvlucht</button><button id="radStart">In het reuzenrad</button></div><button id="vergelijk">Vergelijk met de video's ↗</button></div><div id="list"></div></div></section>
 <section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div class="actions"><button id="salonOpen" class="gold">Fotohal</button><button id="viewFleet">360° buiten</button></div><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.11.1</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
-<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.11.1<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.12.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
+<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.12.0<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
 <section class="config" id="beelden">
-<small>18 films · 68 startpunten</small><h2>Vergelijk met de video's</h2>
+<small>18 films · 74 startpunten</small><h2>Vergelijk met de video's</h2>
 <p>Kies een straat, auto of techniek en start de bijbehorende rit. De YouTube-link opent het gebruikte fragment. De straten zijn in de game breder en de afstanden aangepast.</p>
 <label>Film<select id="bronfilm"></select></label>
 <label>Fragment<select id="fragment"></select></label>
@@ -623,6 +677,19 @@ void main(){
   base*=.884+.15*noise(P.xz*.19)-.038*wheelmark;
   base*=1.+(.321*(hash(id)-.5)-.238*joint+.064*(hash(floor(q*11.))-.5))*fine;
  }
+ else if(m==36.){
+  // Vier tinten hardsteen in verspringende rijen. Voegen onderbreken
+  // het spiegelbeeld. De randen slijten het eerst.
+  vec2 as=vec2(cos(A.y),sin(A.y));
+  vec2 q=vec2(dot(P.xz,as),dot(P.xz,vec2(-as.y,as.x)))*vec2(5.1,2.91);
+  q.y+=.5*mod(floor(q.x),2.);
+  vec2 steen=floor(q),uv=fract(q)-.5;
+  float rand=max(abs(uv.x),abs(uv.y)),dicht=1.-smoothstep(8.,43.,len);
+  float naad=smoothstep(.417,.495,rand),korrel=hash(floor(P.xz*101.));
+  voeg=naad*dicht;relief=uv*(naad+.21)*dicht;
+  base*=.907+.15*noise(P.xz*.37)+dicht*(.24*(hash(steen)-.5)-.24*naad+.069*(korrel-.5)+.077*smoothstep(.354,.423,rand));
+  m=19.;
+ }
  else if(m==19.||m==20.){
   vec2 q=vec2(dot(P.xz,vec2(cos(A.y),sin(A.y))),dot(P.xz,vec2(-sin(A.y),cos(A.y))));
   q*=m==19.?vec2(4.4,8.5):vec2(1.09,2.18);
@@ -660,7 +727,7 @@ void main(){
     float polish=clamp((.22+.78*mask)*(1.-.88*voeg),0.,1.);
     vec2 shift=vec2(bumps-.5,noise(P.xz*4.44)-.5)*(.008-.007*polish)+relief*.0039;
     vec3 reflected=reflectWorld(shift);
-    float t=(.087+.588*polish+.225*fres)*wet*(m==1.?1.:(m==28.?.72:.45));
+    float t=(.087+.588*polish+.225*fres)*wet*(m==1.?1.:(m==28.?.72:m==19.?.73:.45));
     lit=mix(lit*(1.-.36*wet),reflected,t);
     float glint=pow(max(.0,dot(R,sun.xyz)),46.+96.*polish);
     lit+=vec3(1.,.76,.49)*(.11+.27*polish)*glint*wet*direct*day;
@@ -938,6 +1005,7 @@ function paintSky(width=canvas.width,height=canvas.height){
  let s=sin(viewAngle),c=cos(viewAngle),v=sin(tilt),h=cos(tilt),f=(clock-6)*TA/24,day=clamp(sin(f)*2.6+.44);
  wide=canvas.width/canvas.height;scale=(wide<1?.82:driving&&!studio?.475:.517)*(1+min(.19,abs(speed)*.0028));
  if(panorama)scale=panorama.hoek*max(1,1.35/wide);
+ if(filmrit)scale=filmrit.lens;
  if(omloopZijde>=0)scale=wide=1;
  function camera(p,inv){
  gl.useProgram(p.p);gl.uniform3f(p.fw,c*h,v,s*h);gl.uniform3f(p.up,-c*v*inv,h*inv,-s*v*inv);let q=p===sky?wide:1/wide;gl.uniform3f(p.rt,-s*q*inv,0,c*q*inv);
@@ -1210,8 +1278,8 @@ function lakOmgeving(){
 }
 function verversLak(){
  omloopActief=false;
- if(!pref.quality||!driving||pref.quality===1&&!studio)return;
- const side=studio?224:pref.quality===3?192:128;
+ if(!pref.quality||!driving||pref.quality===1&&(!studio||filmrit))return;
+ const side=studio&&!filmrit?224:pref.quality===3?192:128;
  const nieuw=!omloop||omloop.h!==side;
  omloop=surface(omloop,side*4,side,2);
  if(!omloop)return;
@@ -1692,7 +1760,7 @@ const coach=[
  [-.891,-.234,.163,.506,.651,.835,.362,.544,.663,1.03,.944],
  [-.746,-.239,.235,.645,.622,.757,.359,.593,.664,1.026,.918],
  [-.803,-.369,.112,.419,.709,.947,.391,.597,.811,.96,.966],
- [-.987,-.944,.281,.387,.874,1.21,.447,.657,.973,.983,.992],
+ [-.987,-.944,.281,.387,.874,1.21,.409,.597107,.973,.983,.992],
  [-.807,-.324,.084,.359,.66,.861,.379,.594,.746,.997,.923],
  [-.705,-.216,.209,.678,.634,.75,.376,.57,.642,1.05,.902],
  [-.94,-.734,.23,.514,.773,.967,.393,.592,.854,.962,.982],
@@ -2824,6 +2892,677 @@ function alsaceFront(L,w,paint,line){
 }
 
 
+// Porsche 911 Turbo S, 992.1. Deuren, motorkap, spatborden en dak worden
+// in meters opgebouwd. Ook de afstandsvariant houdt dezelfde contour.
+function stuttgart911(lak,ver,finish){
+ const [,,lengte]=specs[5],R=coach[5][6],as=lengte*.5*coach[5][7];
+ const donker='0a0e14',kunststof='20232a',rand='282e35',voering='101419';
+ const aantal=(n,k)=>ver?k:n;
+ const strook=(p,q,r,t,c=lak,m=7)=>face(p,q,r,t,c,m);
+ const lijn=(points,r,c=donker,m=0,n=4)=>{
+  for(let i=1;i<points.length;i++)rod(points[i-1],points[i],r,c,m,n)
+ };
+ const reeks=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
+ // Kubische interpolatie tussen opgemeten verhoudingen van zijaanzicht
+ // en kwartaanzicht. De breedte van een schouder varieert per doorsnede.
+ function profiel(rijen,x){
+  let i=1;while(i<rijen.length-1&&rijen[i][0]<x)i++;
+  const a=rijen[i-1],b=rijen[i],p=rijen[max(i-2,0)],q=rijen[min(i+1,rijen.length-1)];
+  const l=b[0]-a[0],t=clamp((x-a[0])/l);
+  return a.slice(1).map((v,k)=>{
+   const j=k+1;
+   const va=(b[j]-p[j])/(b[0]-p[0]),vb=(q[j]-v)/(q[0]-a[0]);
+   return mix(v,b[j],t*t*(3-2*t))+t*(1-t)*l*((1-t)*va-t*vb)
+  })
+ }
+ // Afgeronde vlakken delen normalen. Zo glijdt de reflectie van de
+ // fotohal, het asfalt en de lucht over de hele bolling van het scherm.
+ function vlak(p,c=lak,m=7){
+  const a=p.length-1,b=p[0].length-1;
+  const norm=ver?null:p.map((row,i)=>row.map((_,j)=>{
+   const v=p[min(a,i+1)][j].map((e,k)=>e-p[max(i-1,0)][j][k]);
+   const w=row[min(j+1,b)].map((e,k)=>e-row[max(0,j-1)][k]);
+   const n=[v[1]*w[2]-v[2]*w[1],v[2]*w[0]-v[0]*w[2],v[0]*w[1]-v[1]*w[0]];
+   const l=hypot(...n)||1;return n.map(t=>t/l)
+  }));
+  for(let i=0;i<a;i++)for(let j=0;j<b;j++){
+   const col=typeof c==='function'?c(i,j):c,mat=typeof m==='function'?m(i,j):m;
+   face(p[i][j],p[i][j+1],p[i+1][j+1],p[i+1][j],col,mat,null,
+    norm&&[norm[i][j],norm[i][j+1],norm[i+1][j+1],norm[i+1][j]])
+  }
+ }
+ const romp=[
+  // lengte, halve breedte, spatbord, hoogtelijn over het midden, dorpel
+  [-2.274,.852,.763,.792,.234],[-2.218,.908,.82,.841,.191],[-2.095,.954,.86,.876,.169],
+  [-1.82,.977,.887,.898,.157],[-1.54,.983,.916,.893,.144],[-1.22,.984,.925,.879,.142],
+  [-.902,.969,.912,.846,.14],[-.728,.942,.893,.834,.136],[-.39,.9,.856,.816,.134],
+  [0,.882,.834,.817,.133],[.35,.887,.827,.805,.137],[.676,.914,.835,.792,.141],
+  [.924,.943,.859,.782,.144],[1.24,.955,.862,.748,.149],[1.52,.949,.837,.692,.152],
+  [1.75,.937,.792,.643,.157],[1.92,.925,.746,.603,.163],[2.089,.89,.657,.565,.159],
+  [2.216,.848,.549,.525,.145],[2.275,.795,.476,.492,.142]
+ ];
+ const boog=R+.027;
+ // Aan elke as sluit de uitsparing aan op een halve cirkel. De normale
+ // detaillering gebruikt veel kortere stappen bij beide uiteinden.
+ const xwaarden=ver?[-2.274,-2.095,-1.69,-1.275,-.84,-.39,.35,.85,1.23,1.686,1.92,2.112,2.275]:
+  romp.flatMap(([x],i)=>i?[mix(romp[i-1][0],x,.5),x]:[x]);
+ {
+  for(const x of [-as,as])for(const k of reeks(aantal(18,6),t=>x+boog*cos(t*pi)))
+   if(!xwaarden.some(v=>abs(v-k)<.003))xwaarden.push(k);
+  xwaarden.sort((a,b)=>a-b)
+ }
+ const veeg=(x,z)=>x+.153*(z/.921)**3*clamp((-x-1.66)/.614)**2-.151*(z/.909)**3*clamp((x-1.628)/.647)**2;
+ const spanten=xwaarden.map(x=>[x,...profiel(romp,x)]);
+ const kap=[
+  // x, hoogte midden, breedte dakrand, onderkant zijglas, voetbreedte
+  [-1.78,.891,.547,.828,.763],[-1.56,.981,.553,.836,.766],[-1.343,1.061,.561,.855,.776],
+  [-1.08,1.159,.565,.868,.787],[-.807,1.237,.57,.857,.8],[-.592,1.284,.58,.845,.81],
+  [-.343,1.309,.59,.826,.821],[-.126,1.305,.593,.814,.821],[.047,1.273,.607,.809,.822],
+  [.16,1.218,.625,.799,.831],[.365,1.095,.644,.798,.832],[.59,.967,.669,.795,.831],
+  [.788,.87,.689,.781,.824],[.945,.777,.714,.739,.806]
+ ];
+ const punten=ver?[-1.78,-1.343,-.807,-.343,.047,.365,.788,.945]:
+   kap.flatMap(([x],i)=>i?[mix(kap[i-1][0],x,.5),x]:[x]);
+ const dakvorm=punten.map(x=>[x,...profiel(kap,x)]);
+ // De ligger volgt het dak maar heeft bij de achterruit meer carrosseriekleur.
+ for(const s of [-1,1]){
+  const at=(x,y,z)=>[x,y,s*z];
+  const huid=spanten.map(([x,w,h,k,b])=>{
+   const d=abs(abs(x)-as),uit=max(0,boog*boog-d*d);
+   const y=d<boog+.0001?R+sqrt(uit):b;
+   const hoog=max(y+.043,h-.109),lip=mix(y,hoog,.647);
+   const rond=clamp((abs(x)-1.74)*2.25);
+   const flank=clamp(1-max(0,d-boog)/.213),t=(1-flank)*(1-rond);
+   const pt=(hoogte,z)=>at(veeg(x,z),hoogte,z);
+   const v=clamp(1-(h-y)/.38);
+   let rijen=[pt(y,w-.029*t-.017*rond),pt(mix(y,hoog,.16),w-.017*t),
+    pt(lip,w-.011*t),pt(hoog,w),pt(mix(hoog,h,.485),w-.018+.01*v),pt(h-.013,w-.079+.032*v),
+    pt(h,w-.157+.041*v),pt(mix(h,k,.39),w*.746),pt(mix(h,k,.902),w*.62),
+    pt(k+.004,w*.534),pt(k+.003,w*.357),pt(k,0)];
+   if(ver)rijen=[rijen[0],rijen[3],rijen[5],rijen[8],rijen[11]];
+   return rijen
+  });
+  vlak(huid);
+  for(let k of [0,huid.length-1]){
+   const rij=huid[k];
+   const midden=at(xwaarden[k],.409,0);
+   for(let n=0;n<rij.length-1;n++)strook(midden,rij[n],rij[n+1],null);
+   strook(midden,rij[0],at(xwaarden[k],rij[0][1],0),null)
+  }
+  // Doorlopende koepel, met één breed gebogen voorruit en smalle C-stijlen.
+  const dak=dakvorm.map(([x,h,w,b,v])=>{
+   const t=(h-b),e=h-.06*clamp(t/.245);
+   const z=ver?[0,.9,1]:[0,.32,.645,.866,.947,1];
+   const rijen=z.map(u=>at(x,h-(h-e)*(.58*u*u+.42*u**8),w*u));
+   if(!ver)rijen.push(at(x,e-.069*clamp(t/.205),w+.048));
+   rijen.push(at(x,b,v),at(x,b-.082,v+.012));
+   return rijen
+  });
+  const glas=(i,j)=>{
+   const x=punten[i];
+   return (x>=-1.56&&x<-.592&&j<(ver?1:3)||x>=.047&&x<.945&&j<(ver?1:4))
+  };
+  vlak(dak,(i,j)=>glas(i,j)?glass:lak,(i,j)=>glas(i,j)?8:7);
+  // Het zijraam versmalt achter het portier en verdwijnt onder de dakrand.
+  const raam=[
+   [-1.114,.929,.925],[-1.082,.967,.896],[-.966,1.035,.89],[-.783,1.119,.88],
+   [-.569,1.18,.867],[-.346,1.211,.856],[-.12,1.211,.839],[.052,1.166,.838],
+   [.24,1.059,.834],[.465,.927,.83],[.633,.854,.837],[.656,.843,.84]
+  ];
+  const rijen=ver?[raam[0],raam[3],raam[5],raam[6],raam[7],raam.at(-1)]:raam;
+  const zij=rijen.map(([x,e,b])=>{
+   const [h,w,y,v]=profiel(kap,x);
+   const pt=t=>{
+    const u=mix(b,e,t),f=clamp((u-y)/(h-y-.128));
+    return at(x,u,mix(v,w+.048,f)+.011+.014*t*(1-t))
+   };
+   return ver?[pt(0),pt(1)]:[pt(0),pt(.5),pt(1)]
+  });
+  vlak(zij,glass,8);
+  if(!ver){
+   for(let i of [0,2])lijn(zij.map(row=>row[i]),.012,donker,7);
+   lijn([zij[4][0],zij[4][2]],.019,donker);
+   // De hoek van beide buitenspiegels volgt de A-stijl.
+   lijn([at(.513,.837,.82),at(.456,.889,.973)],.024,kunststof);
+   ball(.43,.912,.984*s,.109,.062,.127,lak,7,10,6);
+   ball(.43,.885,.987*s,.112,.038,.127,donker,7,10,4);
+   ball(.358,.914,.98*s,.033,.044,.103,steel,9,10,4)
+  }
+  for(const x of [-as,as]){
+   const w=x<0?.914:.889;
+   const pt=(dz,r=0,a=0)=>at(x+r*cos(a),R+r*sin(a),w+dz);
+   if(!ver){
+    const velg=reeks(24,(u)=>{
+     const a=pi*(u*1.016-.008);
+     const b=profiel(romp,x+boog*cos(a))[0];
+     const p=(off,z)=>at(x+(boog+off)*cos(a),R+(boog+off)*sin(a),z);
+     return [p(-.003,b-.215),p(-.004,b-.012),p(.001,b+.004),p(.014,b+.005),p(.028,b-.003)]
+    });
+    vlak(velg,(i,j)=>j<2?voering:lak,(i,j)=>j?7:0)
+   }
+   rollendWiel(5,finish,x,R,w,s,at,pt,ver?10:32,ver)
+  }
+  box(0,.117,.885*s,1.705,.063,.089,kunststof);
+  if(!ver){
+   lijn([at(-.864,.2,.951),at(-.531,.184,.914),at(.53,.178,.916),at(.854,.206,.941)],.016,lak,7);
+   // Zij-inlaat met terugliggende lamellen, afgeronde instroomrand en stijgende lijn.
+   const lijst=[at(-.809,.383,.961),at(-.816,.548,.968),at(-.774,.715,.97),
+    at(-.677,.751,.947),at(-.38,.741,.909),at(-.427,.678,.91),at(-.605,.483,.947),at(-.743,.358,.954)];
+   const midden=at(-.701,.611,.968);
+   for(let i=0;i<lijst.length;i++)strook(midden,lijst[i],lijst[(i+1)%lijst.length],null,donker);
+   lijn([...lijst,lijst[0]],.012,lak,7);
+   for(let k=0;k<3;k++)lijn([at(-.773,.555+.058*k,.973),at(-.665+.05*k,.555+.05*k,.964)],.007,rand);
+   lijn([at(-.336,.81,.912),at(-.396,.572,.912),at(-.587,.246,.927),
+    at(-.472,.211,.911),at(.535,.211,.908),at(.628,.252,.925),at(.671,.714,.932),at(.578,.812,.919)],.004,donker);
+   ball(-.201,.744,s*.895,.082,.019,.014,donker,7,8,4);
+   box(-.2,.741,.91*s,.141,.012,.01,lak,7)
+  }
+ }
+ box(0,.095,0,3.979,.067,1.655,donker);
+ // Gladde boegen en een lichtstrook die aan weerszijden de bocht omloopt.
+ const a=(y,z,u=0)=>[-2.274+.136*(abs(z)/.904)**3-u,y,z];
+ const f=(y,z,u=0)=>[2.275-.151*(abs(z)/.909)**3+u,y,z];
+ const invul=(fn,hoogtes,zs,col,mat=7)=>{
+  vlak(zs.map(z=>hoogtes.map(([y,u])=>fn(y,z,u))),col,mat)
+ };
+ const rechthoek=(fn,z0,z1,n,prof,c,m)=>invul(fn,prof,reeks(n,u=>mix(z0,z1,u)),c,m);
+ const basis=reeks(aantal(24,8),u=>1.662*u-.831);
+ invul(a,[[.214,-.004],[.263,.016],[.375,.024],[.474,.023],[.574,.02],[.631,.007],[.728,.009],[.753,.001]],basis,lak);
+ // Samen met de lichtstrook loopt ook de donkere lijst om de hoeken.
+ const staart=ver?[0,.504,.763,.848,.921]:[0,.185,.337,.48,.526,.549,.591,.676,.749,.775,.804,.832,.853,.882,.908,.923];
+ const licht=(q,h,s=1)=>{
+  const e=clamp((q-.495)/.071),r=clamp((q-.786)/.146);
+  const y=.746-.01*q*q-.023*r;
+  return a(y+h*(h>0?1:1+.61*e*(1-r)),(q+.047*r*r)*s,.024-.115*r*r)
+ };
+ const lichtPunt=(q,dy,d,s)=>{
+  const r=clamp((q-.786)/.146);
+  let p=licht(q,dy,s);
+  return [p[0]-d,p[1],p[2]+s*r*d]
+ };
+ for(const s of [-1,1]){
+  const band=(boven,onder,diepte,c,m)=>vlak(staart.map(z=>[lichtPunt(z,boven,diepte,s),lichtPunt(z,onder,diepte,s)]),c,m);
+  band(.033,-.079,.002,donker,7);band(.011,-.013,.008,'d20320',10);
+  if(!ver){
+   band(.013,.019,.005,'780518',11);band(.003,-.004,.009,'ff3646',10);
+   const bocht=staart.slice(4);
+   vlak(bocht.map(z=>[lichtPunt(z,-.017,.007,s),lichtPunt(z,-.035,.005,s)]),'9a0218',11);
+   for(let k=0;k<8;k++){
+    const u=.55+k*.024;
+    strook(lichtPunt(u,-.018,.01,s),lichtPunt(u+.019,-.018,.01,s),
+       lichtPunt(u+.016,-.026,.012,s),lichtPunt(u-.004,-.026,.012,s),'ff2839',10)
+   }
+   const v=(y,z)=>a(y,z*s,.035);
+   strook(v(.642,.787),v(.636,.885),v(.405,.832),v(.416,.742),donker);
+   for(let k=0;k<4;k++)lijn([v(.458+.045*k,.764+.01*k),v(.451+.045*k,.83+.012*k)],.009,rand);
+   lijn([v(.416,.742),v(.407,.839),v(.635,.889)],.013,lak,7);
+   lijn([v(.433,.725),v(.586,.748),v(.615,.721),v(.623,.38),v(.623,0)],.004,voering)
+  }
+ }
+ // Zwarte diffusor, twee brede ovale pijpen en terugliggende gele plaat.
+ invul(a,[[.151,-.052],[.17,.039],[.262,.045],[.348,.042],[.382,.02]],basis,kunststof,0);
+ box(-2.327,.203,0,.044,.166,.57,donker);
+ autoplaten(-2.351,.224,5,-1);
+ for(const s of [-1,1]){
+  rechthoek(a,s*.427,s*.785,aantal(7,1),[[.342,.051],[.361,.052]],'ba1627',11);
+  const x=-2.255,z=.655*s;
+  if(!ver){
+   for(let k=1;k<=3;k++)box(-2.189,.11,.13*k*s,.329,.096,.014,voering);
+   lens(x,.238,z,.092,.154,donker,0,24,.009,ink,7,.81);
+   lijn([a(.14,0,.049),a(.14,.422*s,.041),a(.17,.48*s,.042)],.017,kunststof);
+   // Gelaagde uitlaatmond met smalle gedraaide rand.
+   for(const u of [-.064,.064])lens(-2.32,.235,z+u,.056,.053,'050608',0,14,.006,'242832',9)
+  }
+  lens(-2.331,.235,z,.064,.127,donker,0,aantal(24,8),.012,'84868a',9,.84)
+ }
+ // Lamellen achter de ruit en de twee verticale remlichtstroken.
+ const dek=(x,z)=>[x,.918+.238*(x+1.873)-.026*(z/.523)**2,z];
+ vlak(reeks(aantal(14,4),u=>[dek(-1.966,1.035*(u-.5)),dek(-1.586,.916*(u-.5))]),donker,7);
+ if(!ver)for(let k=-10;k<=10;k++){
+  const z=k*.048;
+  lijn([dek(-1.969,z),dek(-1.58,z*.895)],.013,kunststof,7);
+  if(abs(k)===1)lijn([dek(-1.92,z*.49),dek(-1.589,z*.433)],.012,'fd1026',10)
+ }
+ for(const s of [-1,1]){
+  box(-2.02,.846,.513*s,.097,.146,.099,donker,7);
+  if(!ver)box(-1.997,.91,.513*s,.071,.068,.069,rand,9)
+ }
+ // De bovenzijde van de vleugel kromt in het midden naar de ruit.
+ const vleugel=reeks(aantal(18,6),t=>{
+  const q=t*2-1,z=q*.784,y=.991+.029*q*q,u=-2.178+.061*q*q;
+  return [[u,y,z],[u+.017,y+.022,z],[u+.144,y+.021,z],[u+.242,y-.007,z],[u+.222,y-.023,z],[u+.036,y-.026,z],[u,y,z]]
+ });
+ vlak(vleugel,(i,j)=>j<3?lak:donker,7);
+ for(const rij of [vleugel[0],vleugel.at(-1)])
+  for(let k=2;k<6;k++)strook(rij[0],rij[k-1],rij[k],null,lak);
+ if(!ver){
+  // Compacte letters op het middendeel van de lichtbalk.
+  const tekst=['111101111100100','111101101101111','111101111110101','111100111001111','111100100100111','101101111101101','111100111100111'];
+  for(const [k,b] of tekst.entries())for(let t=0;t<15;t++)if(b[t]==='1'){
+   const z=(k-3)*.084+(t%3-1)*.011,y=.72-floor(t/3)*.0081;
+   strook(a(y,z,.038),a(y,z+.011,.038),a(y-.0081,z+.011,.038),a(y-.0081,z,.038),'b4bbc4',9)
+  }
+  // Cursieve, terugliggende modelaanduiding.
+  for(let i=-5;i<=5;i++){
+   const z=i*.019;
+   lijn([a(.58,z,.029),a(.595+.013*cos(i*2),z+.012,.029)],.004,'252933',7)
+  }
+ }
+ // Drie luchtopeningen, smalle dagrijlichten en vlakke splitter.
+ invul(f,[[.141,-.025],[.176,.037],[.426,.042],[.48,.016]],basis,lak);
+ invul(f,[[.102,-.128],[.127,.069],[.173,.062],[.19,.043]],basis,donker,7);
+ rechthoek(f,-.411,.411,aantal(12,2),[[.182,.057],[.384,.056]],donker,0);
+ for(let k=0;k<(ver?0:4);k++)
+  rechthoek(f,-.407,.407,8,[[.21+k*.044,.062],[.219+k*.044,.066]],rand,7);
+ box(2.351,.244,0,.035,.147,.538,voering);autoplaten(2.371,.258,5,1,.96);
+ for(const s of [-1,1]){
+  const v=(y,z,u=.058)=>f(y,z*s,u);
+  const at=(x,y,z)=>[x,y,s*z];
+  const intake=[[.171,.495],[.19,.818],[.298,.869],[.405,.848],[.427,.811],[.413,.417],[.376,.408]];
+  const punten=intake.map(([y,z])=>v(y,z,.058));
+  for(let k=0;k<punten.length;k++)strook(punten[k],punten[(k+1)%punten.length],v(.328,.643,.069),null,donker,0);
+  if(!ver){
+   for(let k=0;k<3;k++)rechthoek(f,(.49-.023*k)*s,(.812+.012*k)*s,6,[[.238+k*.067,.082],[.251+k*.067,.078]],rand,7);
+   lijn([v(.189,.49,.073),v(.396,.397,.074),v(.421,.424,.072),v(.433,.797,.07)],.014,donker);
+   lijn([v(.209,.811,.066),v(.393,.855,.065),v(.428,.825,.059)],.017,lak,7);
+   // Naden volgen de bolling van de kofferklep.
+   lijn([at(.913,.784,.539),at(1.24,.76,.546),at(1.516,.707,.527),at(1.743,.666,.512),
+        at(1.93,.622,.492),at(2.104,.58,.46),at(2.169,.541,.391),at(2.189,.544,0)],.005,rand);
+   lijn([at(1.832,.357,.941),at(1.974,.383,.919)],.015,'ffa43d',11)
+  }
+  rechthoek(f,.481*s,.806*s,aantal(7,1),[[.423,.069],[.454,.068]],donker,0);
+  rechthoek(f,.496*s,.797*s,aantal(7,1),[[.432,.074],[.444,.074]],'d9f3ff',10);
+  // Losse ovale lichtbakken staan onder een hoek in de voorspatborden.
+  const projector=(u,v,d)=>at(2.061-.736*u+.665*d-.25*v,.684+.671*u+.735*d-.017*v,.708+v);
+  const n=aantal(30,10);
+  const kop=(u,w,d,t)=>projector(u*sin(t),w*cos(t),d);
+  const lijst=ver?[[.224,.166,-.048],[.19,.145,.018],[.181,.137,.022],[0,0,.03]]:
+    [[.231,.19,-.067],[.226,.181,-.016],[.217,.17,.006],[.203,.158,.02],
+     [.197,.153,.023],[.19,.147,.023],[.182,.139,.021],[.176,.134,.022],[.15,.117,.03],[.116,.087,.035],[0,0,.04]];
+  const afwerking=ver?[[lak,7],[kunststof,7],[donker,8]]:
+   [[lak,7],[lak,7],[lak,7],[ink,7],[rand,9],[donker,7],[steel,9],[donker,7],[glass,8],[donker,8]];
+  vlak(reeks(n,t=>lijst.map(([u,w,d])=>kop(u,w,d,t*TA))),(i,j)=>afwerking[j][0],(i,j)=>afwerking[j][1]);
+  if(!ver){
+   const halve=(u,w,r,d,N)=>reeks(N,t=>projector(u+r*sin(t*TA),w+r*cos(t*TA),d));
+   const schijf=(u,w,r,d,c,m,N=10)=>{
+    const rij=halve(u,w,r,d,N);
+    for(let k=0;k<N;k++)strook(rij[k],rij[k+1],projector(u,w,d+.001),null,c,m)
+   };
+   schijf(0,0,.072,.043,steel,9,16);schijf(0,0,.064,.044,'101b2b',8,16);
+   schijf(.009,-.007,.045,.046,'547798',8,14);schijf(.022,-.018,.012,.048,'8dbdeb',11,8);
+   for(let h of [-1,1])for(let j of [-1,1]){
+    const u=h*.084,v=j*.069;
+    schijf(u,v,.03,.042,'646f7f',9,8);schijf(u,v,.022,.043,'e0f6ff',10,8);
+    lijn([projector(u+.021*h,v-.022,.044),projector(u+.021*h,v+.022,.044)],.006,white,10)
+   }
+  }
+ }
+ if(!ver)strook([2.082,.582,-.033],[2.082,.582,.033],[2.146,.564,.019],[2.156,.563,0],'cf9c39',9);
+}
+
+// G 63. Het rechte passagiersdeel heeft zijn eigen raamopeningen,
+// regenlijsten en smalle scharnieren. X loopt van achterklep naar neus.
+// Beide detailniveaus delen dezelfde wielbasis en de contour van de kast.
+function bouwG63(lak,ver,finish){
+ const as=coach[8][7]*specs[8][2]*.5,R=coach[8][6];
+ const zwart='0d1116',naad='16191f',glans='c4c8cd',rvs='959fa8',donker='303338',led='d2efff';
+ const lint=(a,b,c,m=0)=>{
+  for(let j=1;j<a.length;j++)face(a[j-1],b[j-1],b[j],a[j],c,m)
+ };
+ const rand=(pts,r,c,m=0)=>{for(let j=1;j<pts.length;j++)rod(pts[j-1],pts[j],r,c,m,4)};
+ const teken=(punten,k,m=0,normaal=null)=>{
+  face(...punten,k,m,m===30?punten.map(v=>[v[2],v[1]]):null,normaal)
+ };
+ // Omlijsting, schaduwvoeg en paneel zitten elk op een eigen diepte.
+ function ruit(p,w,h,r,lagen,n=2){
+  let vorig;
+  for(let [d,e,c,m] of lagen){
+   let rij=[];
+   for(let j=0;j<4;j++)for(let k=0;k<=n;k++){
+    const a=(j+k/n)*pi*.5;
+    rij.push(p((j===0||j===3?w-r:r-w)+(r+e)*cos(a),(j<2?h-r:r-h)+(r+e)*sin(a),d))
+   }
+   rij.push(rij[0]);
+   if(vorig)lint(vorig,rij,c,m);
+   vorig=rij
+  }
+  const [d,,c,m]=lagen.at(-1);
+  if(c)for(let j=1;j<vorig.length;j++)face(vorig[j-1],vorig[j],p(0,0,d),null,c,m)
+ }
+ // concentrische oppervlakken rond een as, bijvoorbeeld het reservewiel
+ function draai(p,n,lagen){
+  const q=(u,t)=>p(u[0],u[1]*cos(t),u[1]*sin(t));
+  let a=lagen.map(u=>q(u,0));
+  for(let j=1;j<=n;j++){
+   let b=lagen.map(u=>q(u,TA*j/n));
+   for(let k=1;k<b.length;k++){
+    const [,r,c,m]=lagen[k];
+    face(a[k-1],b[k-1],b[k],r?a[k]:null,c,m)
+   }
+   a=b
+  }
+ }
+ function ster(x,y,r){
+  const p=(t,v,u=0,d=0)=>[x+Math.sign(x)*d,y+r*(v*cos(t)-u*sin(t)),r*(v*sin(t)+u*cos(t))];
+  for(let j=0;j<3;j++){
+   let a=TA*j/3;
+   for(let s of [-1,1])face(p(a,0,0,.008),p(a,.945,0,.008),p(a,.946,.033*s),p(a,.068,.119*s),s>0?'f2f3f5':'96989c',9)
+  }
+ }
+ // Elke boog loopt door tot de dorpel. Er zit geen lakvlak achter
+ // de band. De donkere binnenschaal ligt binnen de wielkasten.
+ const kap=ver?[[.48,.35],[.47,.718],[.31,.897],[0,.919]]:
+  [[.48,.345],[.474,.481],[.457,.66],[.429,.73],[.371,.804],[.301,.867],[.243,.892],[.165,.908],[0,.919]];
+ const opening=[...kap.slice(0,-1).map(([x,y])=>[-x,y]),...kap.slice().reverse()];
+ box(-.031,.279,0,4.29,.873,1.203,zwart);
+ box(-.037,.324,0,1.908,.776,1.68,naad);
+ box(-.456,.931,0,3.317,.314,1.724,lak,7);
+ box(1.409,.929,0,1.371,.213,1.702,lak,7);
+ box(-2.027,.346,0,.279,.59,1.59,zwart);
+ box(2.029,.354,0,.207,.605,1.59,zwart);
+ // Dakhuid vanaf de goot langs beide zijden naar de kroon.
+ const dak=(t,v)=>[-2.152+2.677*t,1.921+.041*(1-v*v)+.008*sin(pi*t),.849*v];
+ const delen=ver?2:10;
+ for(let j=0;j<delen;j++){
+  let a=2*j/delen-1,b=a+2/delen;
+  const n=v=>[0,1,.095*v];
+  teken([dak(0,a),dak(1,a),dak(1,b),dak(0,b)],lak,7,[n(a),n(a),n(b),n(b)])
+ }
+ if(!ver){
+  for(let j=-2;j<=2;j++){
+   let v=j*.278;
+   const p=(t,f,h)=>{const w=dak(t,v+f);w[1]+=h;return w};
+   for(let s of [-1,1]){
+    face(p(.033,0,.003),p(.056,s*.027,.002),p(.068,s*.014,.013),null,lak,7);
+    face(p(.068,s*.014,.013),p(.056,s*.027,.002),p(.546,s*.027,.002),p(.536,s*.014,.013),lak,7)
+   }
+   face(p(.068,-.014,.013),p(.068,.014,.013),p(.536,.014,.013),p(.536,-.014,.013),lak,7);
+   face(p(.536,-.014,.013),p(.536,.014,.013),p(.546,.027,.002),p(.546,-.027,.002),lak,7)
+  }
+  for(let k=-4;k<4;k++){
+   const p=(t,i)=>{const q=dak(t,i*.178);q[1]+=.006;return q};
+   face(p(.606,k),p(.915,k),p(.915,k+1),p(.606,k+1),glass,8)
+  }
+ }
+ for(let s of [-1,1]){
+  const v=(x,y,z)=>[x,y,s*z];
+  const b=(x,y,z,l,h,d,c,m=0)=>box(x,y,z*s,l,h,d,c,m);
+  const zijkant=(x,y,z)=>[x,y,s*(z+.015*(1-(x/2.24)**2))];
+  const huid=[[-2.146,.357],[-as-.48,.345],...opening.map(([x,y])=>[x-as,y]),[as-.48,.345],...opening.map(([x,y])=>[x+as,y]),[2.091,.402]];
+  const romp=huid.filter(([x],j)=>!j||abs(x-huid[j-1][0])>.001);
+  for(let j=1;j<romp.length;j++){
+   const voet=([x,y])=>zijkant(x,y,.856+.008*(y-.35));
+   const heup=([x])=>zijkant(x,1.091,.87);
+   const normaal=(x,h)=>[x*.034,h,s];
+   const x=romp[j-1][0],u=romp[j][0];
+   teken([voet(romp[j-1]),voet(romp[j]),heup(romp[j]),heup(romp[j-1])],lak,7,[normaal(x,-.135),normaal(u,-.135),normaal(u,.058),normaal(x,.058)])
+  }
+  // Doorlopende schouder onder de ruiten en de losse kap.
+  let schouder=ver?[[1.091,.87],[1.21,.86]]:[[1.091,.87],[1.156,.871],[1.189,.869],[1.208,.861],[1.213,.845]];
+  for(let k=0;k<2;k++){
+   const p=k?.88:-2.146,q=k?2.092:.88;
+   let snede=x=>schouder.map(([y,z])=>zijkant(x,y-(k?(x-p)*.045:0),z));
+   let eerste=snede(p);
+   for(let j=1;j<=(ver?1:4);j++){
+    let laatste=snede(mix(p,q,j/(ver?1:4)));
+    lint(eerste,laatste,lak,7);eerste=laatste
+   }
+  }
+  for(let a of [-as,as]){
+   let vorig,n0;
+   for(let t=0;t<opening.length;t++){
+    const [x,y]=opening[t];
+    const k=y<.4?0:min(1,(y-.361)/.44),punt=(d,z)=>v(a+x*(1+d*.47),y+d*.2*k,z);
+    const rij=ver?[punt(0,.82),punt(0,.996),punt(.24,.988),punt(.41,.854)]:
+     [punt(0,.578),punt(0,.947),punt(.014,.985),punt(.038,.998),punt(.138,.998),punt(.192,.98),punt(.295,.944),punt(.41,.894),punt(.44,.85)];
+    // Verbind de normaalvectoren langs de ronding. De smalle bovenrand
+    // blijft scherp en de glans loopt door over het gelakte buitenscherm.
+    const l=opening[max(0,t-1)],r=opening[min(t+1,opening.length-1)];
+    const du=r[0]-l[0],dv=r[1]-l[1],lengte=hypot(du,dv);
+    const n1=ver?null:[0,0,-.4,-.12,.33,.6,.85,.95,.96].map(q=>[-q*dv/lengte,q*du/lengte,s*Math.sqrt(1-q*q)]);
+    if(vorig)for(let j=1;j<rij.length;j++){
+     const rub=ver?j===1:j<3;
+     face(vorig[j-1],rij[j-1],rij[j],vorig[j],rub?'121418':lak,rub?0:7,null,ver||rub?null:[n0[j-1],n1[j-1],n1[j],n0[j]])
+    }
+    vorig=rij;n0=n1
+   }
+   const begin=verts.length,band=(d,r=0,t=0)=>v(a+r*cos(t),R+r*sin(t),.887+d);
+   const velg=finish===2?'b88c5a':finish===1?'161a21':'42464d';
+   if(ver){
+    rod(band(-.209),band(.071),R,'14171b',0,10);
+    rod(band(.071),band(.078),R*.715,velg,9,10)
+   }else{
+    for(let j=0;j<32;j++){
+     const l=j/32,r=(j+1)/32,P=(z,t)=>band(z,R,t*TA);
+     face(P(-.191,l),P(-.191,r),P(.028,r),P(.028,l),'181719',31,[[l,0],[r,0],[r,1],[l,1]]);
+     face(P(-.191,l),band(-.191),P(-.191,r),null,'141617')
+    }
+    draai((d,x,y)=>v(a+x,R+y,.887+d),32,[[.028,R],[.047,R*.971,'1d1d1f'],[.053,R*.921,'212327'],[.052,0,'121415']]);
+    sportvelg(8,finish,a,R,.887,s,v,band)
+   }
+   for(let j=begin+9;j<verts.length;j+=12)verts[j]+=a>0?64:128
+  }
+  // Bovenbouw. De losse sponningen volgen de inwaartse helling
+  // van de zijruit. De voorste sponning helt mee met de voorruit.
+  const zij=(x,y,d=0)=>v(x,y,.873-.068*(y-1.208)+d);
+  face(zij(-2.144,1.193),zij(.902,1.193),zij(.535,1.926),zij(-2.122,1.926),lak,7);
+  b(-.813,1.874,.839,2.69,.036,.039,lak,7);
+  b(-.813,1.916,.844,2.697,.022,.025,zwart);
+  const raam=(x,w,rake=0)=>{
+   const p=(u,v,d)=>zij(x+u-(u/w+1)*.5*rake*(.5+v/.577),1.536+v,d);
+   ruit(p,w,.28,.058,ver?[[.008,0,glass,8]]:
+    [[.004,.025],[.014,.014,naad],[.021,.009,'32383d',9],[.02,.003,zwart],[.012,0,glass,8]],ver?1:3)
+  };
+  raam(-1.625,.397);raam(-.719,.392);raam(.322,.488,.272);
+  if(!ver){
+   // Het vaste driehoekje en de verticale raamverdeling.
+   for(let [x,y,h,w] of [[-1.019,1.535,.556,.019],[-.247,1.55,.613,.059],[-.206,1.538,.661,.022],[-.301,1.527,.601,.043]]){
+    face(zij(x-w/2,y-h/2,.021),zij(x+w/2,y-h/2,.021),zij(x+w/2,y+h/2,.021),zij(x-w/2,y+h/2,.021),zwart)
+   }
+   // Twee deuren, externe scharnierhelften en horizontale stootlijst.
+   const kier=(x,y,z=.89)=>v(x,y,z);
+   for(let [x,a] of [[-.213,.84],[-1.167,-.219]]){
+    rand([kier(x,1.184),zij(x,1.216,.013),zij(x,1.863,.011),zij(a>.5?.522:a,1.863,.011),zij(a,1.22,.011),kier(a,1.184)],.005,naad);
+    const deur=a<0?[[x,1.198],[x,.955],[-1.079,.873],[-.967,.732],[-.907,.421],[a,.421],[a,1.188]]:
+     [[x,1.192],[x,.421],[a,.421],[a,1.192]];
+    rand(deur.map(([u,y])=>kier(u,y,.89-max(0,1-y)*.018)),.0054,naad);
+    for(let h of [.557,.974]){
+     b(a,h,.889,.084,.044,.028,lak,7);
+     rod(v(a+.007,h-.019,.906),v(a+.007,h+.061,.906),.015,lak,7,6);
+     b(a-.029,h+.013,.907,.031,.016,.009,lak,7)
+    }
+    const g=x+.193;
+    b(g,1.054,.888,.198,.054,.017,zwart);
+    b(g,1.06,.911,.175,.032,.036,ink,7);
+    for(let d of [-.078,.078])b(g+d,1.055,.906,.031,.045,.055,zwart);
+    b(g+.078,1.069,.935,.013,.014,.003,steel,9)
+   }
+   for(const [x,l] of [[-1.663,.941],[-.692,.922],[.315,1.001],[1.04,.346]]){
+    b(x,1.105,.888,l,.068,.021,zwart);
+    b(x,1.111,.898,l,.009,.009,rvs,9);
+    b(x,1.151,.899,l,.007,.003,'333941')
+   }
+   b(1.016,1.06,.889,.146,.024,.012,rvs,9);
+   b(.963,1.076,.896,.024,.007,.006,zwart);
+   const m=(x,y,z)=>v(x,y,z);
+   rod(m(.684,1.223,.824),m(.635,1.307,.983),.034,zwart,0,7,.041);
+   const spiegel=(u,v,d)=>m(.621+d,1.351+v,1.007+u);
+   ruit(spiegel,.121,.079,.048,[[.08,-.024],[.039,0,lak,7],[-.038,.01,lak,7],[-.061,.008,naad],[-.066,-.001,'17191c'],[-.063,-.009,rvs,9]],2);
+   ruit(spiegel,.096,.056,.024,[[.081,0,lak,7]],1);
+   b(.699,1.335,1.008,.013,.013,.204,led,10)
+  }
+  // Loopplanken met rubberstroken en gepolijste dubbele zijuitlaten.
+  b(0,.277,.879,1.91,.078,.225,naad);
+  b(0,.294,.983,1.89,.044,.023,rvs,9);
+  if(!ver){
+   for(let n=0;n<4;n++)b(0,.353,.883+n*.03,1.846,.007,.013,rvs,9);
+   for(let x of [-.767,-.625]){
+    rod(v(x+.043,.203,.768),v(x,.216,1.018),.061,'46484a',9,14,.056);
+    rod(v(x,.216,1.018),v(x-.005,.217,1.044),.056,glans,9,14,.061);
+    rod(v(x-.005,.217,1.044),v(x-.006,.217,1.049),.053,'090b0e',0,14)
+   }
+  }
+ }
+ // De afzonderlijke deur van de bagageruimte valt iets naar binnen.
+ const achter=(z,y,d=0)=>[-2.186+.033*(y-1.19)-d,y,z];
+ for(let s of [-1,1]){
+  const q=(x,y,z)=>[x,y,s*z];
+  const randje=(y,d)=>achter(.803*s,y,d);
+  let vorige;
+  for(let y of [.355,.69,1.093,1.202,1.872,1.92]){
+   const t=clamp((y-1.202)/.714);
+   let rij=[achter(0,y),randje(y,0),achter(s*(.841-.027*t),y,-.01),q(-2.146+.024*t,y,.859-t*.033)];
+   if(vorige)lint(vorige,rij,lak,7);
+   vorige=rij
+  }
+  if(!ver){
+   rand([achter(.659*s,.676,.007),achter(.688*s,.686,.007),achter(.688*s,1.8,.007),achter(.65*s,1.85,.007),achter(0,1.85,.007)],.005,naad);
+   // Donkere koelsleuven achter de derde zijruit.
+   const z=.858;
+   for(let j=0;j<5;j++){
+    const x=-2.112+j*.011;
+    face(q(x,1.232,z+.018),q(x+.009,1.232,z+.018),q(x+.009,1.806,z-.019),q(x,1.806,z-.019),zwart)
+   }
+   for(let j=0;j<5;j++)box(-2.114,1.305+j*.089,s*(.865-j*.006),.019,.018,.024,naad);
+   box(-2.073,1.111,s*.907,.086,.027,.006,'a5221c',11);
+   box(.989,1.111,s*.907,.073,.027,.006,'f7a827',11)
+  }
+ }
+ const achterruit=(u,v,d)=>achter(u,1.538+v,d);
+ ruit(achterruit,.594,.248,.064,ver?[[.011,0,glass,8]]:[[.003,.033],[.016,.019,lak,7],[.023,.012,zwart],[.022,.004,naad],[.016,0,glass,8]],ver?1:3);
+ if(!ver){
+  box(-2.192,1.86,0,.085,.047,.496,zwart);
+  box(-2.239,1.873,0,.013,.017,.421,'ed2231',10);
+  for(let j=0;j<2;j++){
+   const y=.786+.767*j;
+   box(-2.219+j*.024,y,.69,.052,.065,.115,lak,7);
+   rod([-2.235+j*.024,y-.013,.7],[-2.235+j*.024,y+.092,.7],.019,naad,0,6)
+  }
+  rod(achter(-.566,1.277,.033),achter(-.371,1.329,.037),.009,zwart,0,5);
+  rod(achter(-.473,1.326,.044),achter(.021,1.356,.052),.012,zwart,0,5);
+  box(-2.237,1.032,-.557,.041,.043,.151,zwart);
+  for(let s of [-1,1]){
+   const z=s*.559;
+   box(-2.202,1.14,z,.019,.033,.147,rvs,9);
+   for(let k=-2;k<3;k++)box(-2.214,1.151,z+.025*k,.007,.016,.006,'1a1e24');
+  }
+ }
+ // Gepolijste roestvaststalen band met ingeslagen kap en centrale ster.
+ const deksel=(d,u,v)=>[-2.194-d,1.069+v,u];
+ draai(deksel,ver?12:48,ver?[[0,.42],[.312,.42,rvs,9],[.337,.38,zwart],[.344,0,lak,7]]:
+  [[0,.389],[.055,.42,zwart],[.087,.424,glans,9],[.103,.428,'272a30'],
+   [.111,.424,rvs,9],[.278,.424,'848889',9],[.294,.426,glans,9],[.313,.419,rvs,9],
+   [.33,.412,naad],[.344,.399,glans,9],[.352,.389,lak,7],[.359,.374,lak,7],
+   [.359,.343,lak,7],[.355,.335,naad],[.354,.329,zwart,7],[.352,.301,'14171d',7],
+   [.356,.133,'0d1015',7],[.36,.106,zwart,7],[.362,.097,rvs,9],[.368,.093,glans,9],[.364,0,zwart,7]]);
+ if(!ver)ster(-2.565,1.069,.093);
+ // Achterbumper met smalle, liggende verlichting en donkere binnenkern.
+ box(-2.189,.291,0,.177,.284,1.737,lak,7);
+ box(-2.212,.271,0,.192,.104,1.489,zwart);
+ box(-2.226,.539,0,.148,.047,1.701,naad);
+ box(-2.293,.383,0,.031,.163,.558,zwart);
+ autoplaten(-2.312,.403,8,-1);
+ for(let s of [-1,1]){
+  const p=(u,v,d)=>[-2.273-d,.493+v,s*(.674+u)];
+  ruit(p,.162,.047,.027,ver?[[.013,0,red,10]]:
+   [[.009,.021],[.022,.014,naad],[.028,.001,'691427',7],[.03,-.008,'ff182b',10],[.03,-.012,'481721']],ver?1:2);
+  if(!ver){
+   box(-2.307,.485,s*.688,.012,.014,.19,'ee2937',10);
+   box(-2.312,.482,s*.557,.013,.018,.039,'e2d2c8',9);
+   box(-2.3,.327,s*.677,.023,.024,.185,'7e141e',11);
+   if(s>0)box(-2.315,.31,0,.019,.036,.86,'484a4c',9);
+   for(let i=0;i<3;i++)rod([-2.281,.405,s*(.418+.218*i)],[-2.29,.405,s*(.418+.218*i)],.014,zwart,0,8);
+  }
+  face([-2.27,.31,s*.866],[-2.27,.55,s*.866],[-2.15,.669,s*.856],[-1.965,.345,s*.876],lak,7)
+ }
+ // Rechtopstaande voorruit met rand van rubber en twee wissers.
+ const voor=(z,y,d=0)=>[.902-(y-1.193)*.499+d,y,z*(1-.055*(y-1.21))];
+ face(voor(-.877,1.193),voor(.877,1.193),voor(.877,1.926),voor(-.877,1.926),lak,7);
+ ruit((u,v,d)=>voor(u,1.561+v,d),.797,.273,.071,ver?[[.01,0,glass,8]]:
+ [[.004,.029],[.016,.017,lak,7],[.022,.011,zwart],[.019,0,glass,8]],ver?1:3);
+ if(!ver){
+  for(let s of [-1,1]){
+   const z=.389*s;
+   rod(voor(z+.033,1.235,.046),voor(z-.091,1.301,.043),.011,naad,0,4);
+   rod(voor(z-.319,1.348,.044),voor(z+.262,1.296,.041),.012,zwart,0,4);
+   rod(voor(.871*s,1.195,.001),voor(.871*s,1.912,.002),.023,lak,7,6)
+  }
+  box(.504,1.893,0,.113,.036,1.579,donker,7);
+  box(.56,1.908,0,.018,.019,1.546,rvs,9);
+  box(.87,1.214,0,.09,.028,.89,zwart)
+ }
+ // Motorkap rust tussen de hoge spatborden, met vouw in het midden.
+ for(let s of [-1,1]){
+  const profiel=ver?[[0,1.31],[.554,1.29],[.628,1.212],[.866,1.206]]:
+   [[0,1.305],[.279,1.302],[.331,1.299],[.349,1.291],[.379,1.283],[.545,1.277],[.574,1.265],[.593,1.236],
+    [.601,1.208],[.618,1.204],[.637,1.207],[.804,1.206],[.849,1.201],[.865,1.188]];
+  const kap=(x,t)=>profiel.map(([z,y])=>[x,y-.061*clamp((x-.86)/1.23)-.145*t*clamp((.651-z)*7.4),z*s]);
+  const rijen=ver?[kap(.82,0),kap(2.108,0),kap(2.12,1)]:[kap(.834,0),kap(.867,.036),kap(.885,0),kap(1.631,0),kap(2.014,.031),kap(2.075,.154),kap(2.111,.362),kap(2.125,.92)];
+  for(let j=1;j<rijen.length;j++)lint(rijen[j-1],rijen[j],lak,7);
+  if(!ver){
+   const lamp=(u,v,d)=>[1.94+u,1.165+d-u*.043,s*(.738+v)];
+   ruit(lamp,.101,.057,.038,[[0,.005],[.016,0,zwart],[.024,-.006,rvs,9],[.062,-.019,'b5c1c4',9],[.072,-.027,'f0edcf',8]]);
+   box(2.024,1.187,s*.738,.011,.021,.074,'e2be87',10)
+  }
+ }
+ // Lamellen en ronde projectorlampen delen een vlakke voorplaat.
+ box(2.096,.59,0,.109,.556,1.736,lak,7);
+ const rooster=(u,v,d)=>[2.15+d,.913+v,u*(1-v*.066)];
+ ruit(rooster,.536,.23,.071,ver?[[.012,0,zwart]]:
+  [[0,.035],[.008,.028,zwart],[.019,.019,rvs,9],[.023,.011,glans,9],[.019,0,naad],[.01,-.005,zwart]],2);
+ if(!ver){
+  for(let j=-7;j<=7;j++){
+   if(!j)continue;
+   const z=j*.07;
+   let y=abs(j)===7?.192:.219;
+   const vlak=(u,v,d)=>rooster(z+u,v,d+.026*(1-(v/.241)**2));
+   for(let k=-3;k<3;k++)for(let t of [-1,1]){
+    let a=y*k/3,b=a+y/3;
+    face(vlak(0,a,.033),vlak(t*.009,a,.022),vlak(t*.009,b,.022),vlak(0,b,.033),t>0?glans:rvs,9)
+   }
+  }
+  draai((d,u,v)=>[2.208+d,.921+v,u],32,[[0,.139],[.018,.14,naad],[.024,.127,glans,9],[.021,0,zwart]]);
+  ster(2.231,.921,.125)
+ }
+ for(let s of [-1,1]){
+  const lamp=(d,u,v)=>[2.15+d,.918+v,s*(.707+u)];
+  draai(lamp,ver?10:32,ver?[[.001,.144],[.008,.129,led,10],[.009,0,naad]]:
+   [[0,.146],[.019,.142,zwart],[.026,.137,rvs,9],[.028,.132,donker],[.028,.114,zwart],[.032,.109,led,10],[.033,.099,white,10],
+   [.028,.094,'646770',9],[.02,.089,zwart],[.021,.061,glass,8],[.026,.058,'727e87',9],[.03,.046,'162127',8],[.045,0,'284150',8]]);
+  if(!ver){
+   box(2.186,.896,s*.707,.014,.016,.149,led,10);
+   box(2.198,.931,s*.707,.007,.025,.078,'b3d0da',10);
+   rod([2.156,.669,s*.537],[2.156,1.154,s*.537],.006,zwart,0,4)
+  }
+ }
+ // Brede ondergrille en aparte luchtinlaten met schuin gesneden hoeken.
+ box(2.12,.321,0,.226,.356,1.766,lak,7);
+ box(2.189,.289,0,.132,.092,1.679,'171b20');
+ box(2.199,.306,0,.14,.058,.964,rvs,9);
+ for(let s of [-1,1]){
+  const v=(z,y,d=0)=>[2.236+d,y,z*s];
+  const inlaat=(profiel,c,open=false)=>{
+   const mid=v(profiel.reduce((a,p)=>a+p[0],0)/profiel.length,profiel.reduce((a,p)=>a+p[1],0)/profiel.length,.005);
+   const p=(j,d=0)=>v(profiel[j][0],profiel[j][1],d+.005);
+   for(let j=0;j<profiel.length;j++){
+    const i=(j+1)%profiel.length;
+    face(p(i),p(j),mid,null,c,ver?0:30,[p(i).slice(1),p(j).slice(1),mid.slice(1)]);
+    if(!ver&&(!open||j))rod(p(i,.008),p(j,.008),.013,naad,0,4)
+   }
+  };
+  inlaat([[0,.367],[0,.629],[.455,.622],[.385,.374]],'38434a',true);
+  inlaat([[.532,.398],[.586,.603],[.835,.611],[.837,.394]],'41474b');
+  if(!ver){
+   for(let z of [.603,.678,.753])box(2.262,.412,z*s,.017,.18,.011,rvs,9);
+   box(2.257,.612,.707*s,.024,.017,.272,naad);
+   box(2.24,.346,.703*s,.024,.024,.322,naad);
+   box(2.24,.385,.474*s,.021,.19,.029,lak,7)
+  }
+ }
+ box(2.26,.421,0,.031,.158,.564,naad);
+ autoplaten(2.279,.439,8,1)
+}
+
 // Body dimensions, cabin, lower sill, roof, finish, top speed and 0-100 response.
 const specs=[
  ['Lamborghini Urus','urus',5.11,2.07,1.66,'ff9700',305,8.2],
@@ -2846,6 +3585,8 @@ const tire='18191f',ink='10141d',glass='182939',steel='b8c2ca',red='ff1839',whit
 const paintOptions=['f1f0ee','242630','a2afbf','31518d','961a28','496158','f4aa16','7f7986','eb3720','272932'];
 const cache=new Map();
 function makeCar(i,paint,low,finish=0){
+ if(i===5)return stuttgart911(paint,low,finish);
+ if(i===8)return bouwG63(paint,low,finish);
  const [name,style,len,W,H,def]=specs[i],L=len/2,w=W/2,urus=i===0,ch=i===1,sf=i===3,boxy=i===8||i===4,wagon=i===11,rr=i===4||i===14,suv=H>=1.55&&!rr||i===4,sport=H<1.26;
  const [baseRear,roofRear,roofFront,screenFront,bw,top,wheelR,axle,nose,rump,pinch]=coach[i];
  const maatwerk=!low&&i<=4;
@@ -2894,7 +3635,7 @@ function makeCar(i,paint,low,finish=0){
   const U=w*(g-taper),x=f*L,lo=sill+abs(f)**6*.045,V=y*top,delta=abs(abs(x)-wheelX);
   const bult=clamp(1-delta/(wheelR+.155)),peak=maatwerk?bult*bult*(3-2*bult):bult;
   const brow=max(V-.022,wheelR*(1.71+.45*peak))*(delta<wheelR+.146?1:0);
-  const lip=max(V-.043,brow),bow=(sport||i===5?.079:.032)*peak;
+  const lip=max(V-.043,brow),bow=(sport?.079:.032)*peak;
   let half=[[lo,.802],[lo+.065,.952],[mix(lo,V,.319),.971],[mix(lo,V,.58),.996],[mix(lo,lip,.853),1.002],[lip-.029,.997],[lip+.011,.956],[V+bow,.847],[V+.012,.659],[V+.021,.398]];
   if(!low&&!boxy){
    let crest=clamp(1-abs(f-.794)*3.81);
@@ -2975,19 +3716,7 @@ function makeCar(i,paint,low,finish=0){
    face(tirePos(.029,r+.04,a),tirePos(.029,r+.04,b),tirePos(.018,r+.069,b),tirePos(.018,r+.069,a),suv&&!rr?ink:paint,7);
    face(tirePos(.018,r+.069,a),tirePos(.018,r+.069,b),tirePos(-.052,r+.08,b),tirePos(-.052,r+.08,a),paint,7)
   }
- const bandBegin=verts.length;
- if(low)rod(tirePos(-.25),tirePos(.013),wheelR,'111317',0,nr);
- else for(let j=0;j<nr;j++){
-  const a=j/nr,b=(j+1)/nr;
-  const v=(x,t)=>tirePos(x,wheelR,t*TA);
-  face(v(-.25,a),v(-.25,b),v(.013,b),v(.013,a),'111317',31,[[a,0],[b,0],[b,1],[a,1]]);
-  face(v(-.25,a),tirePos(-.25),v(-.25,b),null,'121315')
- }
- rod(tirePos(.013),tirePos(.047),wheelR,'202125',0,nr,wheelR*.927);
- if(low)rod(tirePos(.048),tirePos(.059),wheelR*.792,i===4||i===7?steel:'373d48',9,nr);
- else sportvelg(i,finish,x,wheelR,w,s,at,tirePos);
- // Separate both axles from the arch for independent spring travel.
- for(let j=bandBegin+9;j<verts.length;j+=12)verts[j]+=x>0?64:128
+ rollendWiel(i,finish,x,wheelR,w,s,at,tirePos,nr,low);
  }
  }
  const tail=top*(sport?.755:.78);
@@ -2999,11 +3728,10 @@ function makeCar(i,paint,low,finish=0){
  if(!maatwerk)lowerValance(i,L,w,sill,paint,rr,low);
  tailFinish(i,L,w,sill,top,tail,paint,line,low);
  if(!maatwerk||sf||urus){
- const plateY=i===8?.251:i===1?.362:i===3?.142:sport||i===5?.241:max(barH+.044,tail-.284),plateX=sf&&!low?-L-.198:urus&&!low?-L-.151:sport||i===5||i===8?-L-.172:-L-.082;
+ const plateY=i===8?.251:i===1?.362:i===3?.142:sport?.241:max(barH+.044,tail-.284),plateX=sf&&!low?-L-.198:urus&&!low?-L-.151:sport||i===8?-L-.172:-L-.082;
  box(plateX,plateY,0,.039,.159,.568,'181c23');
  autoplaten(plateX-.023,plateY+.019,i,-1);
  }
- if(!low&&i===5)for(let t=-5;t<=5;t++)box(-L-.075,tail+.004,t*.026,.013,.024+abs(cos(t*2.7))*.014,.016,steel,9);
  if((i===2&&low)||i===11||i===12)box(-L-.07,top*.907,0,.161,.038,zz*1.97,ink,7);
  if(!urus||low)bonnet(i,L,w,sill,top,nose,paint,low,line);
  for(let s of [-1,1]){
@@ -3064,7 +3792,7 @@ function makeCar(i,paint,low,finish=0){
  }
  if(i===4&&!low)luxeSUV(L,w,paint,line);
 
- if(ch&&low||i===6||i===10||i===5){
+ if(ch&&low||i===6||i===10){
  let ht=top+(urus?.066:.118);
  for(let s of [-1,1])box(-L*.897,top-.105,s*.493,.103,ht-top+.15,.042,ink);
  box(-L*.919,ht,0,.253,.046,w*1.766,ink,7);
@@ -3080,6 +3808,24 @@ function getCar(car,low=false){
  return cache.get(k)
 }
 const carShadow=mesh(()=>{oval(0,.099,0,2.84,1.295,'383a3b');oval(0,.102,0,2.6,1.126,'24262a')});
+
+
+// Eén opbouw voor het loopvlak, de draaibare velg en onderstelmarkeringen.
+function rollendWiel(i,finish,x,wheelR,w,s,at,tirePos,nr,low){
+ const bandBegin=verts.length;
+ if(low)rod(tirePos(-.25),tirePos(.013),wheelR,'111317',0,nr);
+ else for(let j=0;j<nr;j++){
+  const a=j/nr,b=(j+1)/nr;
+  const v=(x,t)=>tirePos(x,wheelR,t*TA);
+  face(v(-.25,a),v(-.25,b),v(.013,b),v(.013,a),'111317',31,[[a,0],[b,0],[b,1],[a,1]]);
+  face(v(-.25,a),tirePos(-.25),v(-.25,b),null,'121315')
+ }
+ rod(tirePos(.013),tirePos(.047),wheelR,'202125',0,nr,wheelR*.927);
+ if(low)rod(tirePos(.048),tirePos(.059),wheelR*.792,i===4||i===7?steel:'373d48',9,nr);
+ else sportvelg(i,finish,x,wheelR,w,s,at,tirePos);
+ // Separate both axles from the arch for independent spring travel.
+ for(let j=bandBegin+9;j<verts.length;j+=12)verts[j]+=x>0?64:128
+}
 
 // Spelcoördinaten in meters, gedraaid langs een vereenvoudigde kustlijn.
 // x loopt vanaf de haven in de richting van het Zwarte Pad. De zee ligt bij z < -90.
@@ -3792,6 +4538,8 @@ function gallery(o){
  box(w*.12,h+.27,.22,w*.63,1.66,d*.68,'989691')
 }
 function districtHouse(o){
+ if(o.road==='Keizerstraat'&&o.type==='shops')return keizerWinkel(o);
+ if(o.road==='Gevers Deynootplein')return pleinGalerij(o);
  let {w,d,height:h,serial:i,front:s,type:k}=o;
  let f=s*(d/2+.065),trim=[snow,cream,'f4f2dc','dbd9d4'][i%4];
  let wood=['204437','204253','75372e','1e4641','573f31','325372','247170'][i%7];
@@ -4826,7 +5574,7 @@ function carView(c,low){
   gl.uniform2f(pass.spin,cos(angle),sin(angle));gl.uniform2f(pass.bank,cos(roll),sin(roll));
   if(!casting){
    const type=c.type;
-   const delta=studio?.127:onderstel.stuur;
+   const delta=filmrit?filmrit.stuur:studio?.127:onderstel.stuur;
    gl.uniform4f(world.steer,cos(delta),sin(delta),specs[type][2]*.5*coach[type][7],specs[type][3]*.5-.105);
    gl.uniform2f(world.rim,cos(wheelAngle),sin(wheelAngle))
   }
@@ -5032,7 +5780,7 @@ for(let n=0;n<6;n++){
 for(const o of houses)address(o);
 for(let s of [-1,1]){
  let o=overlap({x:-305+32*s,z:98},24,19,pi/2);
- o.road='Gevers Deynootplein';o.front=s;o.tint='e9deca';address(o);houses.push(o)
+ o.road='Gevers Deynootplein';o.front=s;o.tint='e9deca';address(o);o.tint='bf886f';houses.push(o)
 }
 markeerKoppen();
 const atlas=document.createElement('canvas');atlas.width=atlas.height=2048;
@@ -5230,10 +5978,16 @@ const roadMesh=lagen(()=>{
   for(let f=start;f<a;f+=9){
    const l=min(9,a-f),cx=f+.5*(l-a);
    for(let s of [-1,1])paving(cx,s*(w*.41875+1.955),l+.013,w*.1625+3.91,.094,'9d6257',r.a);
-   paving(cx,0,l+.012,w*.675+.009,.104,'bfbab0',r.a)
+   paving(cx,0,l+.012,w*.675+.009,.104,'bcb6a9',r.a,36)
   }
   for(let s of [-1,1]){
-   quad(start*.5,s*w*.345,a-start,.21,.115,'806d60');
+   quad(start*.5,s*w*.345,a-start,.21,.115,'71533f');
+   quad(start*.5,s*(w*.345-.131),a-start,.042,.115,'ded3b5');
+   for(let t=start+9;t<a-1;t+=19){
+    const q=t-a*.5,u=s*w*.345;
+    quad(q,u,.78,.27,.12,'3c3b3c');
+    for(let j=-4;j<=4;j++)quad(q+j*.081,u,.028,.16,.126,'838283')
+   }
    quad(start*.5,s*w*.466,a-start,.18,.115,'b9aba1')
   }
   continue
@@ -5413,94 +6167,537 @@ function straatOndergrond(){
 }
 
 
-// Old village. Tower towards the sea, nave and chapel along the shopping street.
-function oudeKerk(){
- const stone='b59578',tracer='d3c4ae',roof='404957',walls='cfae98';
- box(0,.01,2.1,17,13.55,29.8,walls,16);
- for(let s of [-1,1]){
-  const x=s*8.6;
-  face([x,13.46,-13],[x,13.46,17.4],[0,21,17.4],[0,21,-13],roof,17);
-  face([-8.6,13.42,2+15*s],[8.6,13.42,2+15*s],[0,21,2+15*s],null,walls,16);
-  box(x,13.17,2,.61,.41,30.77,tracer);
-  // Gothic windows with splayed reveals and pointed heads.
-  for(let n=0;n<6;n++){
-   let z=-10.64+n*5;
-   let line=(y,q,h,v,c,w=.078)=>rod([x+s*.11,y,z+q],[x+s*.11,h,z+v],w,c,0,4);
-   let a=[x,8.52,z-1.42],b=[x,8.52,z+1.42];
-   face([x,3.04,z-1.42],[x,3.04,z+1.42],b,a,'293941',8);
-   for(let q of [-1,1]){
-    let pos=(t)=>[x,8.52+3.09*t,z+q*1.42*(1-t*t)];
-    for(let i=0;i<6;i++){
-     let u=pos(i/6),v=pos((i+1)/6);
-     face([x,8.52,z],u,v,null,'384a51',8);
-     line(u[1],u[2]-z,v[1],v[2]-z,tracer,.099)
+// Vanaf de Strandweg zie je de klokkentoren in de opening tussen deze
+// gevels. De terrassen volgen de bocht, het laatste deel is lager.
+function bouwZeehoek(){
+ const krom=[[-1175.1,19.4],[-1193.7,19.4],[-1200.1,20.8],[-1204.5,25.1],
+  [-1206.2,31.3],[-1206.2,43.8],[-1205.3,56.1],[-1175.1,56.1]];
+ const band=[[-1240.55,19.3],[-1236.1,19.3],[-1233.5,21.9],[-1233.5,35.8],[-1240.55,35.8]];
+ const messing='a88e62',zink='53606a',ivoor='ebe2cd',hout='232e33';
+ // De twee gebouwen houden de parkeervakken en het kruispunt vrij.
+ // Gebruik per bocht de ingeschreven rechthoek, zodat de hoeken kloppen.
+ overlap({x:-1187.6,z:37.75},25,36.7);
+ overlap({x:-1202.31,z:40.61},4.5,30.98);
+ overlap({x:-1205.16,z:43.7},1.34,24.8);
+ overlap({x:-1201.13,z:24.18},6.08,3.65,-.774);
+ overlap({x:-1237.15,z:27.55},6.78,16.5);
+ overlap({x:-1237.34,z:39.99},6.26,8.38);
+ // Één plaatselijk assenstelsel per gevelvlak. De positieve z-as is
+ // telkens de buitenkant. Hierdoor draaien ook de neggen met de hoek mee.
+ function gevel(p,q,fn){
+  const x=q[0]-p[0],z=q[1]-p[1],L=hypot(x,z);
+  local((p[0]+q[0])*.5,(p[1]+q[1])*.5,atan2(z,x));
+  fn(L)
+ }
+ function dakrand(P,y,c){
+  local();
+  const p=i=>[P[i][0],y,P[i][1]];
+  for(let j=1;j<P.length-1;j++)face(p(0),p(j),p(j+1),null,c)
+ }
+ function steen(x,y,b,h,c,i){
+  face([x-b*.5,y,0],[x+b*.5,y,0],[x+b*.5,y+h,0],[x-b*.5,y+h,0],
+   c,16,Array(4).fill([i,0]))
+ }
+ function rand(x,y,w,h,d,c=ivoor){
+  const a=x-w/2,b=x+w/2;
+  panel(x,y,d,w,h,c);
+  face([a,y,0],[b,y,0],[b,y,d],[a,y,d],'aa957d');
+  face([a,y+h,d],[b,y+h,d],[b,y+h,0],[a,y+h,0],c);
+  for(let u of [a,b])face([u,y,0],[u,y+h,0],[u,y+h,d],[u,y,d],c)
+ }
+ function venster(x,y,w,h,n,oud=false,diepte=0){
+  const k=oud?ivoor:'cec9b9',z=diepte;
+  panel(x,y-.03,z+.022,w+.14,h+.15,'443b34');
+  panel(x,y,z+.067,w,h,k);
+  ruit(x,y+.089,z+.092,w-.166,h-.161,n);
+  panel(x+(oud?0:.162*w),y+.04,z+.117,.058,h-.08,oud?hout:k);
+  if(oud)panel(x,y+h*.735,z+.12,w-.09,.085,hout);
+  else if(w>3.4)panel(x-.209*w,y+.05,z+.117,.06,h-.09,k);
+  if(diepte===0)rand(x,y-.123,w+.239,.117,.2,oud?ivoor:'7c7569')
+ }
+ function boog(x,y,r,n){
+  panel(x,y,.018,2*r+.27,1.96,ivoor);
+  ruit(x,y+.035,.09,r*2,1.895,n);
+  arch(x,y+1.93,.111,r,.142,ivoor,1,8);
+  panel(x,y+1.886,.159,2*r+.05,.102,hout);
+  panel(x,y,.153,.066,1.91,hout);
+  panel(x,y+1.89+r,.177,.174,.24,snow)
+ }
+ // Gele baksteen en doorlopende aluminium raambanden. De zes traveeën
+ // aan zee gaan via drie schuine vlakken over in de straatgevel.
+ part(-1190,37.7,0,()=>{
+  const B=krom.map(([x,z])=>[mix(x,-1191,.096),mix(z,34,.096)]);
+  const travee=[4,2,1,2,3,3,6,7];
+  for(let j=0;j<krom.length;j++){
+   const k=(j+1)%krom.length,a=krom[j],b=krom[k],tr=travee[j];
+   const ver=j>=6;
+   gevel(a,b,W=>{
+    steen(0,.04,W,16.55,'ffe6b4',3);
+    rand(0,.02,W,.38,.061,'685c54');
+    rand(0,3.583,W,.196,.239,'e1ceaf');
+    rand(0,16.58,W,.195,.14,'a8a18f');
+    const w=W/tr;
+    for(let i=0;i<tr;i++){
+     let x=(i+.5)*w-W/2,n=i+17*j;
+     panel(x,.38,.041,w-.31,3.187,'54483e');
+     if(!ver){
+      panel(x,.505,.059,w-.69,2.82,'24313b',8);
+      panel(x+w*.194,.52,.09,.096,2.82,'101b1f');
+      panel(x,2.79,.094,w-.53,.091,'272728');
+      panel(x,3.353,.081,w-.74,.038,'f9d28e',35);
+      if((i+j)%3===1){
+       const r=w*.146;
+       for(let s of [-1,1])panel(x+r*s,1.595,.126,.037,.45,'c3beb3',9)
+      }
+     }
+     for(let t=0;t<4;t++){
+      let y=4.43+3.189*t;
+      if(!ver)venster(x,y,w*(j===2?.825:.761),2.137,17*n+t);
+      else{
+       panel(x,y,.039,w*.747,2.2,ivoor);
+       ruit(x,y+.1,.074,w*.711,2.02,n+t)
+      }
+     }
     }
-    line(3.02,1.42*q,8.52,1.42*q,tracer,.105);
-    line(3.04,.47*q,10.12,.47*q,tracer);
-    line(10.12,.47*q,10.74,0,tracer)
+   });
+   if(j===5||j===6||j===7)continue;
+   gevel(B[j],B[k],W=>{
+    panel(0,16.71,0,W+.003,2.82,'e0e0d9');
+    const w=W/tr;
+    for(let i=0;i<tr;i++){
+     const x=w*(i+.5)-W/2;
+     panel(x,16.95,.053,w*.839,2.23,'3f5259',8);
+     panel(x,16.95,.102,.061,2.23,cream);
+     panel(x,17.02,.316,w*.94,.891,'62777b',8);
+     panel(x,17.93,.321,w,.067,steel)
+    }
+    rand(0,19.49,W+.047,.16,.314,'e2ded1')
+   })
+  }
+  dakrand(krom,16.707,'938c80');
+  const kap=[...B.slice(0,6),[-1176.63,B[5][1]]];
+  for(let j of [5,6])gevel(kap[j],kap[(j+1)%7],W=>{
+   panel(0,16.689,0,W,2.91,'dedad0');
+   for(let i=-2;i<=2;i++)ruit(i*W*.19,17.22,.05,W*.157,1.64,i+18)
+  });
+  dakrand(kap,19.615,'a3a3a4');
+  local(-1187,32);
+  box(0,19.605,0,8,.656,5.26,'958f89',0,'cdc7bf');
+  for(const s of [-1,1]){
+   box(2.89*s,19.61,-1,.52,1.321,.629,'b4b9bb');
+   box(2.89*s,20.91,-1,.674,.13,.751,zink)
+  }
+ },449);
+ // Hoekhuis aan de westzijde. De frontgevel en de erker van de toren
+ // staan onder 45 graden ten opzichte van de twee straatwanden.
+ part(-1237.5,31,0,()=>{
+  const P=[band[1],band[0],band[4],band[3],band[2]];
+  for(let j=0;j<P.length;j++){
+   gevel(P[j],P[(j+1)%P.length],w=>{
+    if(j===1||j===2){steen(0,.016,w,14.519,'c7aaa3',2);return}
+    const hoek=j===4,n=hoek?1:j===0?2:6,u=w/n;
+    steen(0,.016,w,14.52,'b7a8a3',2);
+    rand(0,.05,w,.384,.109,'766960');
+    rand(0,.435,w,3.023,.059,ivoor);
+    for(let k=0;k<6;k++)panel(0,.543+k*.49,.081,w,.028,'af9c8c');
+    for(let h of [3.466,3.885,6.279,7.353,9.723,10.801,13.225])
+     rand(0,h,w,h===3.466?.241:.163,h===3.466?.234:.092,ivoor);
+    for(const s of [-1,1])rand((w*.5-.133)*s,3.55,.258,10.83,.112,ivoor);
+    for(let i=0;i<n;i++){
+     const x=(i+.5)*u-w/2;
+     const J=j*12+i;
+     panel(x,.562,.108,1.52,2.521,'afa393');
+     if(hoek){
+      boog(x,.337,1.094,J);
+      panel(x,.111,.164,1.442,2.425,'1c292c');
+      for(let s of [-1,1])panel(x+s*.358,.494,.199,.53,1.861,'415563',8);
+      rand(x,.16,2.89,.134,.436,'978577')
+     }else{
+      panel(x,.619,.127,1.35,2.437,hout);
+      ruit(x,.708,.162,1.222,2.277,J);
+      panel(x,.682,.184,.071,2.34,hout);
+      panel(x,2.416,.183,1.304,.085,hout);
+      rand(x,.519,1.676,.117,.253)
+     }
+     for(let l=0;l<3;l++){
+      const y=4.131+3.454*l;
+      if(hoek&&l===2)for(let s of [-1,1])boog(.727*s,11.012,.585,92+s);
+      else{
+       venster(x,y,hoek?2.396:1.42,2.39,J+l*27,true);
+       rand(x,y+2.392,hoek?2.604:1.812,.178,.197)
+      }
+      if(l===0||hoek&&l===1){
+       const b=hoek?2.96:1.71;
+       rand(x,y-.169,b,.143,hoek?.67:.286);
+       for(let k=-4;k<=4;k++)panel(x+k*b*.114,y,.26+Number(hoek)*.401,.024,.669,hout);
+       panel(x,y+.677,.265+Number(hoek)*.401,b,.048,hout)
+      }
+     }
+    }
+    for(let i=0;i<n*3;i++)panel((i+.5)*u/3-w/2,13.715,.166,.123,.429,ivoor);
+    rand(0,14.06,w+.087,.239,.231);
+    rand(0,14.299,w+.19,.243,.353,snow);
+    rand(0,14.544,w+.17,.072,.422,zink)
+   })
+  }
+  dakrand(P,14.542,'594e47');
+  // Het dak stopt exact bij de schuine erker, ook van onderaf gezien.
+  const M=[[-1235.47,20.91],[-1239.07,20.91],[-1239.07,34.18],
+   [-1234.96,34.18],[-1234.96,21.42]];
+  const punt=(q,j,h)=>[q[j][0],h,q[j][1]];
+  for(let j=0;j<P.length;j++){
+   const k=(j+1)%P.length;
+   face(punt(P,j,14.53),punt(P,k,14.53),punt(M,k,17.26),punt(M,j,17.26),zink,17)
+  }
+  dakrand(M,17.26,'6b7479');
+  for(let j=0;j<3;j++){
+   local(-1233.934,25.75+j*3.79,-pi/2);
+   box(0,14.59,-.61,1.731,1.919,1.31,'e7ddcc');
+   panel(0,14.782,.083,1.464,1.51,hout);
+   ruit(0,14.84,.121,1.33,1.352,j+8);
+   panel(0,14.84,.157,.05,1.36,cream);
+   box(0,16.461,-.664,1.959,.174,1.73,zink)
+  }
+  local(-1235.84,21.59);
+  rod([0,14.45,0],[0,14.93,0],2.363,ivoor,0,8,2.403);
+  rod([0,14.92,0],[0,18.273,0],2.464,'34414a',17,8,1.167);
+  rod([0,18.262,0],[0,19.426,0],1.186,'435364',17,8,.082);
+  rod([0,19.189,0],[0,19.821,0],.059,messing,0,6,.03);
+  ball(0,19.781,0,.119,.151,.119,messing,9,7,4);
+  for(let i=0;i<8;i++){
+   const a=TA*i/8;
+   rod([2.47*cos(a),14.924,2.47*sin(a)],[1.166*cos(a),18.273,1.166*sin(a)],.033,'687787',0,4)
+  }
+  // Het witte pand vormt de overgang naar de kleine winkels.
+  local(-1234.21,40.058,-pi/2);
+  box(0,.017,-3.13,8.361,7.539,6.26,'eee4d2');
+  for(let s of [-1,1]){
+   const b=s*3.196-3.13;
+   face([-4.21,7.412,b],[4.21,7.412,b],[4.21,10.91,-3.13],[-4.21,10.91,-3.13],'b05535',17);
+   face([s*4.19,7.47,-6.26],[s*4.19,7.47,-.01],[s*4.19,10.91,-3.13],null,ivoor)
+  }
+  for(let i=-1;i<=1;i++){
+   venster(i*2.567,4.289,1.654,2.181,234+i,true);
+   if(i)venster(i*2.567,.946,1.634,2.28,244+i,true);
+   else{
+    panel(0,.032,.098,1.366,3.272,hout);
+    ruit(0,2.601,.112,1.114,.574,260)
    }
-   for(let h of [4,5.5,7,8.5])line(h,-1.4,h,1.4,steel,.033);
-   box(x,2.85,z,.37,.22,3.2,tracer);
-   box(x,0,z-2.37,1.86,8.35,.76,walls,16);
-   box(x,8.23,z-2.37,1.2,3.51,.64,walls,16);
-   for(let h of [3.03,8.3,11.67])box(x,h,z-2.37,h<9?2:1.45,.22,.85,tracer)
   }
-  rod([0,20.78,2+15*s],[0,22.94,2+15*s],.078,bronze);
-  rod([-.58,22.31,2+15*s],[.58,22.31,2+15*s],.079,bronze)
- }
- box(0,.02,-14.5,8,24.3,8,'d4b8aa',16);
- for(let s of [-1,1]){
-  for(let t of [-1,1]){
-   box(3.86*s,0,-14.5+3.86*t,.84,23.96,.84,'b39a8b',16);
-   for(let j of [4.1,9.43,17.4,22.8])box(3.86*s,j,-14.5+3.86*t,.97,.16,.97,tracer)
-  }
-  let f=-14.5+4.08*s;
-  panel(0,.05,f,3.21,2.48,'242530');arch(0,2.51,f,1.61,.3,stone,s);
-  sash(0,5.68,f,3.02,4.52,s,stone);arch(0,10.13,f,1.45,.228,stone,s);
-  panel(0,18.75,f,2.61,2.93,ink);arch(0,21.64,f,1.31,.24,stone,s);
-  for(let i=0;i<6;i++)box(0,18.82+i*.47,f,2.61,.106,.23,slate);
-  box(s*4.046,18.64,-14.5,.13,3.79,2.5,'1c2026');
-  for(let i=0;i<6;i++)box(s*4.093,18.81+i*.58,-14.5,.14,.12,2.56,slate)
- }
- box(0,24,-14.5,8.72,.44,8.72,'797879');
- rod([0,24.4,-14.5],[0,29.3,-14.5],4.22,'9a7a6a',16,8);
- for(let j=0;j<4;j++){
-  let h=cos(j*pi/2),s=sin(j*pi/2);
-  const at=(u,v,d)=>[h*d-s*u,26.83+v,-14.5+s*d+h*u];
-  rod(at(0,0,4.13),at(0,0,4.27),1.68,bronze,0,24);
-  rod(at(0,0,4.27),at(0,0,4.34),1.57,'202b32',0,24);
-  for(let k=0;k<12;k++){
-   let a=k*pi/6;
-   rod(at(cos(a)*1.13,sin(a)*1.13,4.36),at(cos(a)*1.43,sin(a)*1.43,4.36),.058,'eed086',0,4)
-  }
-  rod(at(0,0,4.37),at(-.59,.48,4.37),.091,'f7dc91');rod(at(0,0,4.39),at(.91,.42,4.39),.057,'f7dc91')
- }
- rod([0,29.2,-14.5],[0,30.7,-14.5],4.71,roof,17,8,3.43);
- rod([0,30.65,-14.5],[0,45,-14.5],3.47,roof,17,8,.13);
- rod([0,45,-14.5],[0,46.6,-14.5],.097,bronze);
- ball(0,45.21,-14.5,.32,.36,.32,bronze);box(0,46.07,-14.5,1.3,.12,.09,bronze)
+  rand(0,7.279,8.422,.184,.339);
+  box(0,8.216,-1.445,3.019,1.43,1.674,slate);
+  panel(0,8.251,-.54,2.93,1.351,cream);
+  ruit(0,8.352,-.508,2.742,1.119,36);
+  panel(0,8.362,-.465,.058,1.11,cream);
+  box(0,9.602,-1.36,3.297,.176,2.06,zink)
+ },391)
 }
+
+// Oude Kerk. De zee ligt aan de kant van de vierkante onderbouw.
+// De klok en de wijzers delen de maatvoering van de achthoekige lantaarn.
+const kerktijd={z:-13.61,h:26.36,r:4.23,goud:'f3c469'};
+function kerkKlok(u){
+ const {z,h,r,goud}=kerktijd;
+ const s=sin(u),c=cos(u),p=(x,y,d=0)=>[c*x-s*(r+d),h+y,z+c*(r+d)+s*x];
+ rod(p(0,0,-.14),p(0,0,.04),1.722,'544636',0,36);
+ rod(p(0,0,.04),p(0,0,.085),1.646,goud,35,36);
+ rod(p(0,0,.089),p(0,0,.117),1.565,'141e28',0,36);
+ // De cijfers en minutenstreepjes draaien radiaal mee met de rand.
+ for(let [i,n] of ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].entries()){
+  let a=TA*i/12;
+  const q=(x,y,d=.139)=>p(x*cos(a)+y*sin(a),y*cos(a)-x*sin(a),d);
+  const pennestreek=(x,u)=>{
+   face(q(x-.029,1.13),q(x+.029,1.13),q(u+.029,1.461),q(u-.029,1.461),goud,35)
+  };
+  let breedte=k=>k==='I'?.128:.206;
+  let x=-[...n].reduce((sum,k)=>sum+breedte(k),0)*.5;
+  for(const k of n){
+   let t=x+breedte(k)*.5;
+   if(k==='I')pennestreek(t,t);
+   else for(const j of [-1,1])pennestreek(t-(k==='V'?0:.069*j),t+.079*j);
+   x+=breedte(k)
+  }
+  const f=(x,y)=>q(x,y,.137);
+  face(f(-.057,.995),f(0,.932),f(.057,.995),f(0,1.079),goud,35)
+ }
+ rod(p(0,0,.135),p(0,0,.262),.153,goud,35,10);
+}
+function kerkwijzer(l,b,z){
+ return mesh(()=>{
+  const lijn=(x,y)=>[x,y,z];
+  for(let s of [-1,1]){
+   face(lijn(0,-.314),lijn(s*b*.48,-.192),lijn(s*b*.31,l*.6),lijn(0,l*.6),kerktijd.goud,35);
+   face(lijn(0,l*.45),lijn(s*b,l*.68),lijn(s*.59*b,l*.83),lijn(0,l),kerktijd.goud,35)
+  }
+ })
+}
+const kerkUur=kerkwijzer(.91,.169,.202),kerkMinuut=kerkwijzer(1.39,.104,.231);
+let kransenKust;
+function tekenKerk(){
+ const vrouw=places[10];
+ if(!casting&&!vrouw.prop.broken&&hypot(eyeX-vrouw.x,eyeZ-vrouw.z)<91&&inBeeld(vrouw.x,vrouw.z,5)){
+  kransenKust??=mesh(bloemenVissersvrouw);
+  draw(kransenKust,vrouw.x,vrouw.z)
+ }
+ const kerk=places[11],{h,z,r}=kerktijd;
+ const dx=kerk.x-eyeX,dz=kerk.z+z-eyeZ;
+ if(casting||kerk.prop.broken||hypot(dx,dz)>470||!inBeeld(kerk.x,kerk.z+z,9))return;
+ const hand=(m,a,x,b,v)=>{
+  gl.uniform2f(world.spin,cos(a),-sin(a));
+  draw(m,x,b,v,h)
+ };
+ for(let k=0;k<4;k++){
+  const a=k*pi/2,s=sin(a),c=cos(a);
+  if(s*dx-c*dz<r)continue;
+  const x=kerk.x-s*r,b=kerk.z+z+c*r;
+  hand(kerkUur,clock*TA/12,x,b,a);hand(kerkMinuut,clock*TA,x,b,a)
+ }
+ gl.uniform2f(world.spin,1,0)
+}
+// Spitsbogen met diepe dagkanten. Een vlakke strook per zijde houdt ook
+// de dunne roeden in het loodglas zichtbaar vanaf de overkant.
+function kerkRaam(p,w,voet,schouder,hoog,glas=true){
+ const steen='baa384',grijs='b8b09a';
+ const rand=(a,z,b,h,c,d=0,m=0)=>face(p(a,z,d),p(b,z,d),p(b,h,d),p(a,h,d),c,m);
+ const r=w*.5,top=hoog-schouder;
+ const vlak=glas?'24313b':'8e6450';
+ rand(-r,voet,r,schouder,vlak,0,glas?0:16);
+ for(let t of [-1,1]){
+  let x=t*r;
+  face(p(x,voet,0),p(x,schouder,0),p(x+t*.146,schouder,.139),p(x+t*.146,voet,.139),steen);
+  rand(x+t*.145,voet,x+t*.234,schouder,'ae947d',.143);
+  for(let i=0;i<7;i++){
+   const q=(j,d)=>p(t*(r*(1-(j/7)**2)+d),schouder+top*j/7,d);
+   face(p(0,schouder),q(i,0),q(i+1,0),null,vlak,glas?0:16);
+   face(q(i,0),q(i+1,0),q(i+1,.158),q(i,.158),i%3===0?'c8ae89':steen)
+  }
+ }
+ if(!glas)return;
+ for(let j=0;j<3;j++){
+  let x=w*(j-1)/3;
+  const k=w/6;
+  for(let s of [-1,1]){
+   let b=x+s*(k-.056);
+   face(p(b,voet,.017),p(b,schouder,.017),p(x,schouder+.46*top,.017),p(x,voet,.017),j%2?'30424e':'324953',8);
+   face(p(b,schouder,.074),p(b+s*.071,schouder,.074),p(x,schouder+.5*top,.074),p(x,schouder+.416*top,.074),grijs)
+  }
+  if(j<2)rand(x+k-.051,voet,x+k+.051,schouder,grijs,.077)
+ }
+ const h=schouder+top*.594;
+ for(let j=0;j<12;j++){
+  const a=(f,r)=>p(cos(f*pi/6)*r,h+sin(f*pi/6)*r,.06);
+  face(a(j,w*.1),a(j+1,w*.1),a(j+1,w*.121),a(j,w*.121),grijs)
+ }
+ for(let h=voet+.61;h<schouder+.1;h+=.683)rand(-r,h,r,h+.041,'303536',.086);
+ rand(-r-.27,voet-.152,r+.27,voet,grijs,.16)
+}
+function oudeKerk(){
+ const kalk='cbb99e',lood='545b64',bak='c8a678',dak='48515b',z=kerktijd.z;
+ // Brede zijbeuk aan de Keizerstraat en verhoogde hoofdkap met noklood.
+ box(0,.014,3,19,12.54,29.8,bak,16);
+ for(let s of [-1,1]){
+  let x=9.56*s;
+  face([x,12.46,-12],[x,12.46,18],[0,21.07,18],[0,21.07,-12],dak,17);
+  face([-9.56,12.47,3+15*s],[9.56,12.47,3+15*s],[0,21.07,3+15*s],null,bak,16);
+  for(let [h,w,k] of [[.35,.4,'857665'],[1.52,.186,kalk],[2.24,.21,'7b6250'],[5.23,.16,kalk],[9.09,.125,kalk],[11.54,.14,kalk],[12.28,.311,lood]]){
+   box(s*9.49,h,3,.302,w,29.84,k)
+  }
+  box(x,12.49,3,.42,.213,30.37,kalk);
+  for(let i=0;i<6;i++){
+   const b=-9.45+4.98*i;
+   // Achter de spitse vensters blijft het metselwerk in de neggen te zien.
+   kerkRaam((u,y,d=0)=>[x+s*(.137+d),y,b+u],3.02,2.53,8.59,11.53);
+   if(i%2===1){
+    const X=s*5.68;
+    box(X,15.35,b,1.08,1.44,1.189,'5c6165');
+    box(X+s*.588,15.94,b,.081,.799,.753,'26303b');
+    for(let k of [-1,1])face([X+.63*s,16.76,b+.71*k],[X-.85*s,16.76,b+.71*k],[X-.85*s,17.44,b],[X+.63*s,17.44,b],dak,17)
+   }
+  }
+  for(let i=0;i<7;i++){
+   let c=-11.68+i*4.89;
+   for(let [y,h,b,d] of [[0,2.38,1.556,.89],[2.38,6.57,1.218,.754],[8.95,2.83,.787,.661]]){
+    box(s*(9.36+b*.5),y,c,b,h,d,bak,16);
+    box(s*(9.36+b*.5),y+h-.12,c,b+.13,.19,d+.09,kalk)
+   }
+   for(let y of [.47,1.47,3.93,5.23,6.58,7.88,10.22]){
+    let w=y<2.38?1.56:y<9?1.22:.79;
+    box(s*(9.38+w*.5),y,c,w+.06,.128,y<2.38?.96:y<9?.82:.72,kalk)
+   }
+  }
+  // Twee lagere zijkapellen aan de zeegevel.
+  const X=s*6.42;
+  box(X,.02,-13.74,5.12,9.31,5.52,bak,16);
+  for(let j of [-1,1]){
+   face([X+j*2.67,9.19,-16.65],[X+j*2.67,9.19,-10.96],[X,13.4,-10.96],[X,13.4,-16.65],dak,17);
+   rod([X+j*2.67,9.28,-16.64],[X,13.47,-16.64],.137,kalk,0,4)
+  }
+  face([X-2.57,9.26,-16.51],[X+2.57,9.26,-16.51],[X,13.37,-16.51],null,bak,16);
+  for(let y of [1.53,2.71,4.01,5.29,6.58,7.87,9.18])box(X,y,-16.51,5.137,.163,.126,kalk);
+  kerkRaam((x,h,d=0)=>[X+x,h,-16.61-d],2.73,2.12,6.76,9.31);
+  kerkRaam((x,h,d=0)=>[X+x,h,18.07+d],3.17,2.46,8.33,11.73);
+  rod([s*10.21,.07,-12],[s*10.21,12.57,-12],.084,lood)
+ }
+ kerkRaam((x,h,d=0)=>[x,h,18.07+d],5.25,2.46,10.93,16.12);
+ box(0,20.99,3,.22,.176,30.18,lood);
+ // Lage tuinmuur met hardstenen afdekking en wit geschilderde masten.
+ for(let [m,d] of [[-11.69,11.2],[8.3,19.73]]){
+  box(-11.17,.01,m,.384,.697,d,'af8767',16);
+  box(-11.17,.708,m,.502,.117,d+.126,'8d8277');
+  for(let s of [-1,1]){
+   box(-11.17,.01,m+s*d*.5,.552,1.036,.612,'b79074',16);
+   box(-11.17,1.044,m+s*d*.5,.634,.134,.683,'8f8171')
+  }
+ }
+ for(let u of [-16.9,16.4]){
+  rod([-10.64,.12,u],[-10.64,10.6,u],.073,'efe7d3',0,6,.042);
+  ball(-10.64,10.69,u,.109,.109,.109,'dbbe63',0,6,3)
+ }
+ // Vierkante toren met ondiepe gekoppelde blindnissen en speklagen.
+ box(0,.03,z,9.46,22.48,9.46,'bc966c',16);
+ for(let k=0;k<4;k++){
+  const a=k*pi/2,c=cos(a),s=sin(a);
+  const at=(u,h,t=0)=>[u*c-(4.802+t)*s,h,z+u*s+(4.802+t)*c];
+  const vlak=(l,y,r,h,d,col,m=0)=>face(at(l,y,d),at(r,y,d),at(r,h,d),at(l,h,d),col,m);
+  if(k!==0){
+   for(let t of [-1,1]){
+    for(let [y,h] of [[10.3,14.56],[16.28,20.46]]){
+     kerkRaam((x,H,d=0)=>at(x+1.83*t,H,.09+d),2.57,y,h,h+1.54,false)
+    }
+   }
+   if(k===2){
+    kerkRaam((x,h,d=0)=>at(x,h,.026+d),3.11,.27,6.59,9.29);
+    vlak(-1.63,.211,1.63,3.37,.24,'224036');
+    for(let n=-7;n<=7;n++)vlak(n*.212-.016,.222,n*.212+.018,3.32,.26,'152722');
+    for(let t of [-1,1]){
+     vlak(t*1.623,.246,t*1.93,3.67,.28,kalk);
+     for(let y of [.76,2.77])vlak(t*.433,y,t*1.63,y+.09,.299,'a68553')
+    }
+    vlak(-2.05,3.36,2.05,3.81,.292,kalk);
+    for(let n=0;n<3;n++)box(0,n*.094,z-5.46+n*.257,4.29,.11,.866,'897969')
+   }else kerkRaam((x,h,d=0)=>at(x,h,.061+d),2.54,1.73,6.58,9.19,false);
+   for(let u of [-4.13,0,4.13])for(let y of [3.55,7.14,11.66,13.75,17.72,19.74])vlak(u-.17,y,u+.17,y+.21,.13,'774c3a')
+  }
+  // Vier wijzerplaten met aangrenzende galmgaten.
+  kerkKlok(a);
+  const f=a+pi/4,g=cos(f),q=sin(f);
+  const gat=(x,h,d=0)=>[g*x-(4.146+d)*q,h,z+x*q+(4.146+d)*g];
+  kerkRaam(gat,1.86,23.94,27.53,28.81,false);
+  for(let n=0;n<13;n++){
+   let y=23.94+.295*n;
+   face(gat(-.902,y,.042),gat(.902,y,.042),gat(.902,y+.304,.042),gat(-.902,y+.304,.042),'222528');
+   face(gat(-.93,y,.135),gat(.93,y,.135),gat(.93,y+.098,.054),gat(-.93,y+.098,.054),'4b4b43')
+  }
+ }
+ for(let j=0;j<16;j++){
+  const h=1.632+j*1.333;
+  for(let s of [-1,1]){
+   if(h>9.6){
+    for(let t of [-1,1])box(t*4.22,h,z+4.738*s,1.018,.14,.108,kalk);
+    box(0,h,z+4.738*s,.621,.14,.108,kalk)
+   }else for(let t of [-1,1])box(t*3.28,h,z+4.741*s,2.91,.15,.118,kalk);
+   for(let t of [-1,1])box(4.742*s,h,z+t*3.353,.122,.15,2.79,kalk)
+  }
+ }
+ for(let [y,w,h,c] of [[.1,9.7,.78,'817566'],[9.81,9.74,.303,kalk],[15.63,9.77,.33,kalk],[22.17,9.87,.526,kalk],[22.69,9.61,.29,'857462']])box(0,y,z,w,h,w,c);
+ rod([0,22.74,z],[0,23.49,z],5.16,'857264',16,16,4.39);
+ // Een halve hoek plaatst een vlak van de lantaarn onder iedere klok.
+ const sp=(j,y,r)=>[cos((j+.5)*pi/4)*r,y,z+sin((j+.5)*pi/4)*r];
+ for(let k=0;k<8;k++){
+  for(let [y,r,h,w,c,m] of [[23.28,4.432,29.31,4.432,'a8785b',16],[23.24,4.56,23.55,4.56,kalk,0],[29.21,4.582,29.55,4.582,kalk,0],[29.49,4.75,30.81,3.83,dak,17],[30.81,3.83,45.11,.124,dak,17]]){
+   face(sp(k,y,r),sp(k+1,y,r),sp(k+1,h,w),sp(k,h,w),c,m)
+  }
+  rod(sp(k,30.8,3.843),sp(k,45.11,.127),.048,'85888a',0,4)
+ }
+ rod([0,44.98,z],[0,47.03,z],.08,'56402b');
+ ball(0,45.36,z,.298,.319,.298,'dab04f',35,7,4);
+ box(0,46.327,z,1.28,.075,.079,'563b29');
+ face([-.127,46.91,z],[-1.527,46.96,z],[-1.312,46.47,z],[-.127,46.58,z],'d2a453',35)
+}
+// Het gedenkteken kijkt naar de Noordzee. De wind trekt de zoom
+// en de punt van de omslagdoek iets naar de landzijde (+z).
 function vissersvrouw(){
- const patina='455a4d',coat='384e47';
- oval(0,.12,0,7.6,5.1,'b6b1aa',4,32);
- rod([0,.09,0],[0,.57,0],4.53,'bcb8b1',0,24);
- rod([0,.53,0],[0,.67,0],4.68,'d8d2c2',0,24);
- box(0,.66,0,2.91,1.47,2.21,'a6a4a0');box(0,2.1,0,3.01,.231,2.32,'9f9e96');
- rod([0,2.29,0],[.09,4,0],.93,coat,0,12,.48);
- for(let j=0;j<13;j++){
-  let a=j*TA/13;rod([cos(a)*.87,2.36,sin(a)*.87],[cos(a)*.42,4.06,sin(a)*.42],.105,j%2?patina:coat,0,4,.038)
- }
- ball(.07,4.23,0,.62,.763,.45,patina,0,10,6);
- ball(.08,5.08,-.13,.345,.46,.39,'647260',0,10,6);
- ball(.079,5.24,.037,.39,.39,.36,coat);
+ const donker='293331',patina='4c594e',licht='726e52',brons='3e473d';
+ const voet='9c9690',steen='b4b0aa';
+ quad(0,0,13.6,8.54,.099,'c6beb1',20);
  for(let s of [-1,1]){
-  let u=s*.56;rod([.04+u,4.57,0],[u*1.16,4.05,-.27],.21,coat,0,7,.16);
-  rod([u*1.16,4.05,-.27],[.02,4.18,-.457],.16,patina,0,6,.108);
-  ball(.057+s*.32,5.17,-.014,.14,.228,.296,coat);
-  for(let j=0;j<19;j++)ball(s*(1.9+.097*j),.88,.9*sin(j*9),.29,.223,.275,['e0ba42','98465c','ee8867','637834'][j%4],12,5,3)
+  box(0,.081,s*2.23,5.64,.117,.57,voet,20);
+  box(s*2.55,.081,0,.56,.117,4.09,voet,20)
  }
- sign(10,0,.99,1.137,2.7,.58)
+ box(0,.098,0,4.578,.174,3.99,steen,20);
+ box(0,.269,0,3.81,.144,3.31,voet,20);
+ box(0,.401,0,2.364,1.45,1.952,'a29f98',20);
+ box(0,1.853,0,2.357,.088,1.95,steen,20);
+ box(0,1.941,0,1.715,.069,1.53,donker);
+ for(let s of [-1,1]){
+  // Donkere plaquettes en de korte regels van de inscriptie.
+  box(0,.678,s*.982,1.36,.93,.035,'65655d');
+  for(let j=0;j<6;j++){
+   let breed=[.89,.841,.937,1.039,.747,.914][j],h=1.399-j*.103;
+   for(let k=-1;k<=1;k++)box(k*breed*.335,h,s*1.005,breed*.305,.014,.014,'cbc0a8')
+  }
+ }
+ // De plooien ontstaan uit de golvende omtrek van elk profiel.
+ function drapeer(profiel,n,kleur){
+  const p=(f,i)=>{
+   const [y,w,d,z,r,dx=0]=profiel[i],q=f*TA/n;
+   const v=r*(.83*cos(q*13+i*.14)+.44*cos(q*5.0-.81));
+   return [dx+cos(q)*(w+v),y+(i===0?.029*sin(q*7):0),z+sin(q)*(d+v)]
+  };
+  for(let i=1;i<profiel.length;i++)for(let f=0;f<n;f++)
+   face(p(f,i-1),p(f+1,i-1),p(f+1,i),p(f,i),kleur[(f+floor(f/8))%kleur.length])
+ }
+ drapeer([[2.12,.564,.65,.113,.077,-.054],[2.37,.604,.653,.129,.069,-.034],[2.86,.579,.519,.081,.051],[3.34,.499,.416,.025,.039],[3.52,.4,.31,.024,.019]],40,[donker,brons,patina,brons]);
+ drapeer([[3.366,.417,.325,.01,.025],[3.546,.38,.288,.005,.02],[3.906,.464,.364,-.043,.015],[4.161,.482,.293,.023,.018],[4.269,.198,.188,.021,.013],[4.372,.168,.157,.018,.009]],17,[brons,patina,brons]);
+ // De naar achteren hangende punt en de brede band om de schouders.
+ for(let s of [-1,1]){
+  const a=[s*.151,4.312,.016],b=[s*.546,4.121,.024],c=[s*.467,3.91,.211],d=[0,3.354,.412];
+  face(a,b,c,[0,4.193,.287],patina);
+  face([0,4.193,.287],c,[s*.201,3.55,.36],d,'414d41');
+  rod(c,d,.047,'62634c',0,4,.023);
+  rod(a,[s*.346,4.113,-.257],.109,patina,0,6,.119);
+  rod([s*.346,4.113,-.257],[0,3.658,-.376],.116,brons,0,6,.069);
+  // Mouwen, gevouwen handen en schoenen onder de rok.
+  let e=[s*.531,3.61,-.055],v=[s*.124,3.48,-.396];
+  rod([s*.427,4.041,.021],e,.186,brons,0,8,.158);
+  ball(s*.412,4.026,.015,.196,.174,.191,patina,0,7,4);
+  ball(...e,.162,.175,.152,brons,0,6,4);
+  rod(e,v,.151,brons,0,7,.087);
+  ball(.029*s,3.495+s*.039,-.428,.152,.063,.069,licht,0,8,4);
+  ball(s*.225,2.074,-.284,.159,.1,.271,donker,0,7,4)
+ }
+ // Kop, kapje met zijkleppen en oorijzers.
+ ball(0,4.497,-.058,.192,.247,.2,licht,0,10,7);
+ ball(.025,4.557,.057,.229,.223,.238,brons,0,8,5);
+ ball(0,4.609,.008,.229,.156,.221,patina,0,8,4);
+ for(let s of [-1,1]){
+  let u=s*.214;
+  face([s*.127,4.69,-.165],[u,4.49,-.121],[s*.287,4.381,.11],[s*.142,4.655,.196],patina);
+  rod([u,4.506,-.116],[u,4.356,-.052],.023,'a4834f',0,5);
+  rod([s*.026,4.552,-.251],[s*.129,4.557,-.199],.026,patina,0,4);
+  ball(s*.076,4.519,-.232,.031,.016,.019,donker,0,5,3);
+  face([0,4.543,-.257],[0,4.421,-.289],[s*.049,4.437,-.241],null,licht)
+ }
+ rod([-.045,4.387,-.237],[.049,4.387,-.237],.012,donker,0,4)
 }
+function bloemenVissersvrouw(){
+ // Kransen staan tegen de sokkel. Losse boeketten liggen op de onderste trede.
+ for(let s of [-1,1]){
+  for(let i=0;i<24;i++){
+   let a=i*TA/24,c=s>0?'713540':'c39d4e';
+   const p=(r,h)=>[s*(.784+.144*s)+r*cos(a),.793+r*sin(a),s*(1.265-.237*r*sin(a)+h)];
+   face(p(.312,0),p(.503,0),p(.49,.157),p(.38,.139),'43593d');
+   ball(...p(.408,.078),.103,.109,.106,i%3===0?c:i%2?'395b39':'637238',0,5,3);
+   if(i%3===0)ball(...p(.413,.173),.077,.07,.066,i%2?'faf1d6':'d86663',0,5,3)
+  }
+  for(let i=0;i<18;i++){
+   const a=i*TA/18,x=s*(1.18+.519*sin(a)),z=.731*cos(a);
+   rod([x*.81,.433,z*.47],[x,.543+.164*cos(i*2.81),z],.032,'475a33',0,4);
+   ball(x,.543+.164*cos(i*2.81),z,.097,.082,.087,['f0ba74','eadfc5','ac4160','e4544d','465935'][i%5],0,5,3)
+  }
+ }
+}
+
 function muzee(){
  const c='eac7b7';
  box(0,.025,0,30.7,10.61,20.8,c,16);
@@ -5569,39 +6766,56 @@ function villageLight(x,z){
  rod([x,5.07,z],[x,5.37,z],.43,'213731',0,6,.074)
 }
 function dorpsVlag(x,z,s){
- let A=[x,4.34,z],B=[x,5.39,z-1.76*s],C=[x,3.54,z-1.76*s],D=[x,3.31,z];
- rod(A,B,.048,cream);face(A,B,C,D,'224b9f');
- for(let h of [3.73,3.986,4.254]){
-  ball(x,h,z-.96*s,.042,.063,.382,white,0,6,3);
-  face([x-.03,h,z-1.23*s],[x-.03,h-.089,z-1.43*s],[x-.03,h+.091,z-1.43*s],null,white)
+ // Schevenings blauw met drie gekroonde haringen. De rand en het
+ // borduursel volgen dezelfde vouw, ook vanaf de andere kant te zien.
+ const punt=(u,h)=>[x+.231*sin(4.74*u)*u,3.48+.567*u+h,z-2.08*s*u];
+ rod(punt(0,.91),punt(1,1.67),.046,'f2e4c5',0,6);
+ for(let n=0;n<8;n++){
+  const u=n/8,v=(n+1)/8;
+  face(punt(u,0),punt(u,.94+.69*u),punt(v,.94+.69*v),punt(v,0),n<5?'163681':'193e96');
+  face(punt(u,.008),punt(u,.039),punt(v,.039),punt(v,.008),'dbb973')
+ }
+ for(let t=0;t<3;t++)for(let j of [-1,1]){
+  const q=(u,v)=>{let p=punt(u,.252+.363*t+v+.14*u*t);p[0]+=.026*j;return p};
+  for(let n=0;n<6;n++){
+   let u=n/6,v=(n+1)/6;
+   const p=(e,f)=>q(.31+e*.439,f*(.029+.049*sin(e*pi)));
+   face(p(u,-1),p(u,1),p(v,1),p(v,-1),'f3f3e5')
+  }
+  face(q(.75,0),q(.839,.081),q(.824,-.081),null,white);
+  face(q(.32,-.059),q(.27,.061),q(.21,.012),q(.246,-.095),'ffd450',35)
  }
 }
 function suspended(special){
- let gold='f1b945',dark='393c3e';
+ const gold='dbad54',dark='313633';
  for(let q of [-1,1]){
-  rod([q*14,8.48,0],[q*3.57,7.15,0],.025,dark,0,4);
-  if(!special){
-   for(let j=0;j<12;j++){
-    let f=j*pi/6,g=f+pi/6;
-    rod([q*3.64+.57*cos(f),6.53+.587*sin(f),0],[q*3.64+.57*cos(g),6.53+.587*sin(g),0],.027,bronze,0,4)
-   }
-   for(let j of [-.333,0,.333])box(q*3.64+j,6.073,0,.041,.927,.045,'ffe3b1',10)
+  rod([q*13.3,7.98,0],[q*3.57,7.11,0],.019,dark,0,4);
+  if(special)continue;
+  for(let j=0;j<12;j++){
+   let f=j*pi/6,g=f+pi/6;
+   rod([q*3.64+.524*cos(f),6.51+.591*sin(f),0],[q*3.64+.524*cos(g),6.51+.591*sin(g),0],.022,'9b845a',0,4)
   }
+  for(let j of [-.326,0,.326])box(q*3.64+j,6.073,0,.031,.898,.044,'ffe5ad',35)
  }
- box(0,7.146,0,7.22,.044,.042,dark);
+ box(0,7.111,0,7.22,.031,.033,dark);
  if(special){
-  box(0,5.959,0,12.37,.056,.053,dark);
-  for(let q of [-6.19,-3.04,0,3.04,6.19])box(q,5.957,0,.037,1.28,.054,dark);
-  for(let s of [-1,1])sign(80,0,5.982,s*.054,12.32,1.17)
- }else{
-  box(0,5.92,0,1.654,.23,.124,gold);
-  box(0,6.177,0,1.79,.187,.134,bronze,10);
-  for(let i=-1;i<=1;i++){
-   let x=i*.623;
-   face([x-.32,6.36,0],[x+.32,6.36,0],[x*1.72,7.03,0],null,gold);
-   ball(x*1.72,7,0,.113,.113,.113,'ffda7d',10,6,4)
-  }
+  box(0,5.793,0,12.37,.047,.053,dark);
+  for(let q of [-6.19,-2.94,0,2.94,6.19])box(q,5.793,0,.026,1.311,.031,dark);
+  for(let s of [-1,1])sign(80,0,5.732,s*.055,12.28,1.53);
+  for(let j=-13;j<=13;j++)box(j*.451,7.041,0,.046,.052,.064,'ffedbc',35);
+  return
  }
+ // Opengewerkte kroon met vijf punten en een rij lampjes in de band.
+ for(let n=0;n<5;n++){
+  let x=(n-2)*.528,y=n%2?6.846:n===2?7.042:6.976;
+  const p=[x,y,0];
+  rod([x*.68-.17,6.29,0],p,.037,gold,35,5);
+  rod([x*.68+.17,6.29,0],p,.037,gold,35,5);
+  ball(x,y,0,.079,.086,.08,'ffdd8d',35,6,3)
+ }
+ box(0,6.051,0,1.734,.248,.071,'996828');
+ for(let u of [6.053,6.292])box(0,u,0,1.834,.052,.12,'ffdf92',35);
+ for(let i=-5;i<=5;i++)box(i*.151,6.138,0,.053,.078,.122,'fff6ca',10)
 }
 function dressTown(){
  for(let r of roads){
@@ -5609,8 +6823,8 @@ function dressTown(){
   if(!historicStreets.has(r.name))continue;
   for(let t=13;t<r.len-4;t+=23){
    let p=sample(r,t),i=floor(t/23)+floor(abs(r.x));
-   if(main&&p.z>=164&&p.z<469&&(i%2===0||abs(p.z-453)<15||abs(p.z-186)<13)){
-    part(p.x,p.z,r.a-pi/2,()=>suspended(abs(p.z-187)<18||abs(p.z-453)<15),225)
+   if(main&&p.z>=164&&p.z<462){
+    part(p.x,p.z,r.a-pi/2,()=>suspended(abs(p.z-174)<5||abs(p.z-454)<10),225)
    }
    for(let s of [-1,1]){
     let v=sample(r,t+(s>0?6:1),s*(r.width*.5+1.29));
@@ -5630,40 +6844,313 @@ function dressTown(){
    }
   }
  }
- // The curved pale block and shop corner frame the view down to the tower.
- for(let k=0;k<6;k++){
-  let a=(k-2.5)*.091,x=-1180+.089*(k-2.5)**2,z=18+k*6.4;
-  overlap({x,z},6.7,25,pi/2-a);
-  part(x,z,pi/2-a,()=>{
-   let w=6.7;box(0,0,0,w,18.3,25,'f3d9a1');
-   box(0,.046,12.6,w,3.54,.34,'63594e');
-   for(let t=0;t<4;t++)sash(0,4.27+t*3.51,12.61,4.73,2.63,1,cream);
-   box(0,18.18,0,w+.12,.37,25.86,cream);
-   box(0,18.51,0,w,2.98,22,'bbbbaf');sash(0,18.84,11.06,4.83,2.07);
-   sash(0,18.84,-11.06,4.83,2.07,-1);
-   box(0,.1,-12.56,w-.54,3.54,.21,'325465',8);
-   box(0,3.47,-12.89,w+.08,.43,1.08,'e6dfce');
-   for(let j=0;j<4;j++){
-    let h=4.2+j*3.5;
-    sash(0,h,-12.6,4.56,2.45,-1,cream);
-    box(0,h-.23,-12.93,w+.08,.21,1.61,cream);
-    panel(0,h,-13.68,w-.23,.88,'6c8083',8)
+ bouwZeehoek()
+}
+
+// Keizerstraat. De rijpanden zijn gekoppeld aan de bestaande kavels. Zo
+// volgen kozijnen, uitkragers en daken de straatbocht en het gevelbeheer.
+// Namen zijn bedacht voor het spel. Dezelfde zaak heeft aan de pui,
+// aan het haakse uithangbord en in de zonwering één herkenbare kleur.
+const keizerRij=houses.filter(o=>o.road==='Keizerstraat').sort((a,b)=>a.z-b.z);
+const keizerZaken=[
+ // opschrift, pui, doek, interieur, vorm van de kap voor het raam
+ ['HET ANKER','16392e','1c513e',0,1],['NOORD','274657','bd9168',1,0],
+ ['BAKKER','854027','a43723',2,2],['IJS AAN ZEE','1a7377','6bafa2',4,3],
+ ['BOEKEN','792e37','793e3a',5,0],['DE REDE','262727','1c2a2c',7,1],
+ ['LEKKERBEK','123d5b','275886',3,2],['PIZZERIA','8b2720','b8372b',4,1],
+ ['BOETIEK','4a2926','d7ba92',5,3],['ESPRESSO','263539','263539',0,2],
+ ['DE KROON','344336','3b5d44',7,0],['BLOEMEN','315146','617e56',1,2],
+ ['VISMARKT','1d4751','265472',2,1],['DE KAAP','454039','a38459',1,0],
+ ['BRASSERIE','421f23','822b32',3,2],['HET ZEIL','173f46','efdea7',5,1],
+ ['MOKKA','453d39','ad5e34',0,3],['RESTAURANT','22292c','323636',7,1],
+ ['BIJ ONS','723c22','ab7957',2,2],['KOFFIE','2e4543','476963',0,1],
+ ['FIETSEN','233040','333b4f',5,0],['DE GOUDVIS','265268','507a92',7,2],
+ ['BROOD','643321','9a5733',2,3]
+];
+// Letters van metalen strip. Ook een tekst haaks op een pand blijft
+// op beide zijden van het bord leesbaar. Geen afzonderlijke lettertextures.
+// Op een raster van 4 bij 6 loopt elk getallenpaar naar het volgende punt.
+const keizerLetter={
+ A:'002640 1333',B:'00063645443303 3342413000',C:'4536160501103041',
+ D:'00062644422000',E:'46060040 0333',F:'000646 0333',G:'45361605011030414323',
+ H:'0006 0343 4046',I:'1636 2620 1030',J:'164641301001',K:'0006 0146 1340',
+ L:'060040',M:'0006234640',N:'00064046',O:'103041453616050110',P:'00063645443303',
+ R:'00063645443303 2340',S:'453616050413334241301001',T:'0646 2620',U:'060110304146',
+ V:'062046',W:'0610233046',Z:'06460040'
+};
+function keizerLetters(tekst,P,hoogte,breedte,kleur){
+ const stap=min(hoogte*.992,breedte/tekst.length),u=stap*.148,v=hoogte/6;
+ for(let i=0;i<tekst.length;i++){
+  const item=keizerLetter[tekst[i]];if(!item)continue;
+  const basis=stap*(i-(tekst.length-1)/2)-2*u;
+  for(const paar of item.split(' ')){
+   for(let k=2;k<paar.length;k+=2){
+    const x=basis+u*paar[k-2],y=v*paar[k-1],X=basis+u*paar[k],Y=v*paar[k+1];
+    const dx=X-x,dy=Y-y,g=hoogte*.052/(hypot(dx,dy)||1);
+    if(dx===0&&dy===0)continue;
+    const a=(s,t)=>P((s?X:x)+((s?1:-1)*dx-t*dy)*g,(s?Y:y)+((s?1:-1)*dy+t*dx)*g);
+    face(a(0,-1),a(0,1),a(1,1),a(1,-1),kleur,35)
    }
-   if(k===0||k===5){
-    let u=k===0?-3.41:3.41;
-    for(let i=0;i<5;i++){
-     let z=i*4.74-9.48;
-     for(let j=0;j<5;j++){
-      let h=.48+j*3.59;
-      box(u,h,z,.089,2.79,3.81,cream);
-      box(u*1.024,h+.13,z,.096,2.55,3.53,'4b5e66',8);
-      box(u*1.042,h,z,.15,2.78,.089,cream);
-      box(u*1.042,h+1.81,z,.15,.07,3.76,cream)
-     }
+  }
+ }
+}
+function keizerKap(w,f,s,c,soort){
+ if(!soort)return;
+ const rond=soort===3||soort===4,n=soort===2||soort===4?17:soort===5?3:1,z=t=>f+s*t,voor=rond?1.33:1.86;
+ const punt=(x,t)=>[x,3.061-(rond?.684*(1-sqrt(1-t*t)):.541*t),z(.163+t*voor)];
+ for(let i=0;i<n;i++){
+  const x=(i/n-.5)*w,r=x+w/n,doek=soort===5?['1d6840','f9f4de','b83a29'][s>0?i:2-i]:i%2?'f6e7ca':c,N=rond?5:1;
+  for(let j=0;j<N;j++){
+   face(punt(x,j/N),punt(r,j/N),punt(r,(j+1)/N),punt(x,(j+1)/N),doek);
+   if(i===0||i===n-1){
+    for(let u of (n===1?[x,r]:i===0?[x]:[r])){
+     const a=punt(u,j/N),b=punt(u,(j+1)/N);
+     face(a,b,[u,2.273,b[2]],[u,2.273,a[2]],doek)
     }
    }
-  },339);
+  }
+  const a=punt(x,1),b=punt(r,1),y=b[1]-.202;
+  face(a,b,[r,y,b[2]],[x,y,b[2]],doek);
+  if(n>1)face([x,y,b[2]],[r,y,b[2]],[r-.069,y-.079,b[2]],[x+.069,y-.079,b[2]],doek);
+  else panel(0,y+.036,z(voor+.175),w,.022,'f0e0bb')
  }
+}
+function keizerWinkel(o){
+ const {w,d,front:s,height:h,layers:n}=o,j=keizerRij.indexOf(o);
+ const [titel,hout,doek,etalage,kap]=j===5?['VISMARKT','194067','285882',2,0]:
+  j===8?['TRATTORIA','723426','1a4634',4,5]:j===9?['ESPRESSO','292728','181c21',3,1]:
+  j===15?['HET ZEIL','404749','606366',1,4]:j===30?['DE KAAP','629f94','427c6e',2,1]:
+  keizerZaken[j%keizerZaken.length];
+ const wit=['fbf5e6','e2d9c3','fbf4db','f6efe8'][j%4],goud='f9d89a';
+ const f=s*d*.5,diepte=t=>f+t*s;
+ const lijn=(x,y,z,W,H,c,m=0)=>panel(x,y,diepte(z),W,H,c,m);
+ // Een paar grotere panden hebben twee bovenwoningen achter één pui.
+ const travee=w>10.4&&j%4!==0?2:1,lengte=w/travee,laag=(h-3.86)/(n-1);
+ quad(0,0,w+.14,d+1.59,.025,'877e73',4);
+ box(0,.023,0,w,3.87,d,hout);
+ facade(w,d,h,o.tint,o.style,3.86,n-1);
+ kopgevels(o,wit,hout);
+ for(let a of o.kop){
+  for(let i=0;i<3;i++){
+   const X=a*(w*.5+.038),u=d*((i+.5)/3-.5);
+   const P=(v,y)=>[X,y,u+v*d*.151];
+   face(P(-1,.461),P(1,.461),P(1,2.98),P(-1,2.98),white,14,tile(etalage%4*512,floor(etalage/4)*384,512,384));
+  }
+  box(a*(w*.5+.07),3.64,0,.25,.209,d,wit)
+ }
+ for(let t=0;t<travee;t++){
+  const x=lengte*(t-(travee-1)/2),k=j+t*3,bak=k%3;
+  const kalk=j<5||j!==5&&(k%5===1||k%7===3);
+  const steen=kalk?(k%2?'e3d6b5':'f0ece0'):k%4===1?'e0c2ac':'fff9f0';
+  function muur(l,r,b,T,z=.115){
+   face([l,b,diepte(z)],[r,b,diepte(z)],[r,T,diepte(z)],[l,T,diepte(z)],steen,kalk?0:16,Array(4).fill([bak,0]))
+  }
+  const links=x-lengte*.5,rechts=x+lengte*.5;
+  muur(links,rechts,3.842,h);
+  const aantal=max(2,round(lengte/(k%2?2.8:2.53))),stap=lengte/aantal;
+  for(let v=0;v<n-1;v++){
+   const y=3.86+v*laag;
+   if(!kalk&&k%4!==2){
+    lijn(x,y+.284,.134,lengte,.106,wit);
+    lijn(x,y+laag-.53,.134,lengte,.073,wit)
+   }
+   for(let m=0;m<aantal;m++){
+    const b=links+stap*(m+.5),W=min(stap*.67,k%3===2?2.15:1.486),H=laag-.978;
+    lijn(b,y+.303,.162,W+.168,H+.165,'725242');
+    lijn(b,y+.363,.184,W,H,wit);
+    ruit(b,y+.455,diepte(.208),W-.192,H-.187,k*27+m*5+v);
+    lijn(b,y+.369+H*.702,.23,W,.091,wit);
+    if(k%3!==1)lijn(b,y+.418,.225,.064,H-.12,wit);
+    lijn(b,y+.301,.242,W+.207,.115,'cbc4af');
+    if(k%3===0){
+     const z=diepte(.205),a=y+.462+H;
+     face([b-W*.58,a,z],[b+W*.58,a,z],[b,a+.28,z],null,wit);
+     lijn(b,a-.073,.209,W+.363,.083,wit)
+    }
+    if(!v&&(j===3||j%5===0)&&m%2===0){
+     lijn(b,y+.451,.388,W+.14,.213,'3b592f',12);
+     lijn(b,y+.227,.431,W+.173,.218,'87482e');
+     for(let l=-2;l<=2;l++)lijn(b+l*W*.198,y+.509+.048*(l%2),.459,.145,.123,m%2?'fff2ac':'c24555')
+    }
+   }
+  }
+  // Verhoogde lijst, klokkende topjes en enkele tuitgevels zorgen voor
+  // afwisseling in de lage rij. De doorsnede van het eigenlijke dak blijft.
+  if(j>5&&(k%6===0||k%7===4)){
+   const doos=k%6===0,N=doos?4:2;
+   for(let b=0;b<N;b++){
+    const W=lengte*(doos?.78-.159*b:.635-.32*b),y=h-.024+b*(doos?.53:1.066);
+    muur(x-W/2,x+W/2,y,y+(doos?.53:1.066),.37);
+    lijn(x,y+(doos?.487:1.02),.388,W+.211,.123,wit)
+   }
+   lijn(x,h+.204,.406,1.128,1.195,wit);
+   ruit(x,h+.293,diepte(.429),.925,1.011,k);
+   lijn(x,h+.274,.456,.057,1.077,wit)
+  }
+  lijn(x,h-.39,.233,lengte,.119,'bfb39c');
+  lijn(x,h-.269,.262,lengte,.147,wit);
+  if(!kalk)for(let i=1;i<2*aantal;i++)lijn(links+i*stap*.5,h-.41,.278,.119,.27,wit);
+  lijn(links+.082,3.83,.283,.092,h-3.98,'4c5253');
+ }
+ // Het stukje tegenover de kerk heeft lichte erkers en lage smeedijzeren
+ // hekjes. De laatste zaak op de hoek krijgt juist een blauwe plint.
+ if(j<5){
+  lijn(0,.017,.073,w,3.83,j%2?'dfd1b6':'f5ecdc');
+  lijn(0,.021,.088,w,.57,'83786c');
+  const rand='29312d';
+  for(let q of [-1,1]){
+   const x=q*w*.272;
+   const punt=(u,z,y)=>[x+u,y,diepte(z)];
+   const doorsnede=[[-1.86,.085],[-1.148,1.146],[1.148,1.146],[1.86,.085]];
+   for(let a=0;a<3;a++){
+    const [l,z]=doorsnede[a],[r,Z]=doorsnede[a+1];
+    const raam=(b,t,speling,c,m,uv)=>face(punt(l,z+speling,b),punt(r,Z+speling,b),punt(r,Z+speling,t),punt(l,z+speling,t),c,m,uv);
+    raam(.139,3.312,0,'e8e2d5');
+    raam(.772,3.048,.021,[.26,.74,.45],29,ruitUV);
+    raam(2.426,2.514,.044,wit);
+    raam(3.113,3.329,.065,wit);
+    raam(.454,.61,.041,'a49d8c')
+   }
+   for(const [u,z] of doorsnede)box(x+u,.586,diepte(z+.025),.106,2.61,.145,wit);
+   box(x,3.283,diepte(.689),3.378,.166,1.464,'f1ebde');
+   box(x,3.443,diepte(1.292),3.269,.053,.086,rand);
+   box(x,4.282,diepte(1.292),3.269,.063,.086,rand);
+   for(let b=-7;b<=7;b++)lijn(x+b*.223,3.431,1.319,.043,.876,rand);
+   for(let u of [-1,1])box(x+u*1.6,4.282,diepte(.78),.058,.063,1.16,rand)
+  }
+  lijn(0,.08,.134,2.175,3.616,wit);
+  lijn(0,.144,.168,1.828,3.218,rand);
+  ruit(0,1.375,diepte(.196),1.294,1.55,j);
+  lijn(0,1.375,.218,.076,1.559,wit);
+  lijn(0,2.311,.237,1.357,.067,wit);
+  lijn(0,.922,.193,.565,.065,'b59862');
+  box(0,.042,diepte(.321),2.206,.163,.829,'999486');
+  box(0,3.71,diepte(.326),w,.166,.681,wit);
+  tiledRoof(o,'595451');return
+ }
+ // Winkelpui met een terugliggende entree en schuine etalagewangen.
+ const deur=j%3===0?.21*w:j%3===1?0:-.213*w;
+ const rand=w*.5-.233;
+ for(let q of [-1,1]){
+  const buiten=q*rand,binnen=deur+q*1.092,breed=abs(buiten-binnen),x=(buiten+binnen)*.5;
+  const kleur=j%4===2?wit:hout;
+  litPane(etalage,x,.437,diepte(.334),breed,2.539,s);
+  const P=(v,y)=>[deur+(1.092-v*.39)*q,y,diepte(.334-v*.284)];
+  face(P(0,.417),P(1,.417),P(1,2.95),P(0,2.95),white,14,tile(etalage%4*512,384*floor(etalage/4),246,380));
+  lijn(x,2.433,.371,breed,.071,kleur);
+  for(let i=1;i<breed/1.88;i++)lijn(binnen+(buiten-binnen)*i/Math.ceil(breed/1.88),.387,.368,.071,2.61,kleur);
+  box(x,.06,diepte(.19),breed,.377,.432,hout);
+  lijn(x,.375,.418,breed,.04,'bea482');
+  box(binnen,.085,diepte(.323),.107,2.96,.16,kleur);
+  box(buiten+q*.08,.076,diepte(.147),.296,3.75,.504,j%3===1?wit:hout);
+  lijn(buiten+q*.084,.343,.419,.086,2.653,'b3a28c');
+  lijn(deur+q*.594,.151,.119,.089,2.667,wit)
+ }
+ litPane(etalage,deur,.26,diepte(.049),1.11,2.479,s);
+ lijn(deur,.156,.126,1.19,.341,hout);
+ lijn(deur,2.373,.123,1.19,.103,hout);
+ lijn(deur+.426,1.04,.158,.05,.512,goud,9);
+ box(deur,.05,diepte(.306),2.17,.098,.689,'887c75');
+ box(0,3.016,diepte(.159),w,.748,.536,hout);
+ lijn(0,3.061,.456,w-.138,.032,goud);
+ lijn(0,3.696,.456,w-.138,.033,goud);
+ box(0,3.768,diepte(.194),w,.108,.717,wit);
+ keizerLetters(titel,(x,y)=>[x*s,3.188+y,diepte(.474)],.414,w*.78,'ffeabe');
+ keizerKap(w-.631,f,s,doek,kap);
+ // Haaks uithangbord aan een stalen drager.
+ if(j%4!==3){
+  const x=-.364*w,Z=diepte(1.531);
+  box(x,4.047,diepte(.977),.069,.083,1.87,'2d3534');
+  box(x,2.996,Z,.157,1.016,.977,hout);
+  for(let q of [-1,1]){
+   const P=(u,v)=>[x+q*.104,v,Z-q*u];
+   for(let y of [3.058,3.904])face(P(-.426,y),P(.426,y),P(.426,y+.021),P(-.426,y+.021),goud);
+   keizerLetters(titel[0],(u,v)=>P(u,3.204+v),.553,.608,'ffe2a1')
+  }
+ }
+ tiledRoof(o,dakKleur(o));
+}
+
+
+// De meubeltjes en scooters zijn uitsluitend van dichtbij nodig.
+// Ze staan tussen etalage en verkeersvrije strook. Groepeer per pui.
+const keizerStoepen=[6,8,9,12,13,14,15,17,18,21,22,23,26,30,33,40,44,51,57,61]
+ .map(j=>({j,o:keizerRij[j],model:null})).filter(v=>v.o);
+function tekenKeizer(){
+ if(casting||eyeX> -875||eyeX< -1395||eyeZ>733||eyeZ< -14)return;
+ const grens=mirrorPass?63:touch?86:114;
+ for(const v of keizerStoepen){
+  const o=v.o;
+  if(o.broken||hypot(o.x-eyeX,o.z-eyeZ)>grens||!inBeeld(o.x,o.z,13))continue;
+  if(!v.model)v.model=mesh(()=>keizerStoep(o,v.j));
+  draw(v.model,o.x,o.z,o.a)
+ }
+}
+function keizerStoep(o,j){
+ const s=o.front,f=s*o.d/2,D=h=>f+s*h;
+ function tafeltje(x){
+  const z=D(1.465),staal='353531',hout='af7d4b';
+  box(x,.739,z,.859,.072,.861,hout);
+  box(x,.075,z,.096,.68,.096,staal);
+  box(x,.071,z,.447,.056,.445,staal);
+  box(x+.215,.817,z,.134,.153,.134,'faebc2',35);
+  box(x-.189,.816,z+.107,.132,.227,.126,'395255',8);
+  for(let q of [-1,1]){
+   const X=x+q*.725,c=j%2?'8a603f':'a87b41';
+   box(X,.441,z,.494,.073,.511,c);
+   box(X+q*.221,.72,z,.068,.205,.51,c);
+   for(let t of [-1,1]){
+    const u=z+.202*t;
+    rod([X+q*.262,.06,u],[X+q*.218,.96,u],.026,staal,0,4);
+    rod([X-q*.237,.073,u],[X-q*.18,.48,u],.027,staal,0,4)
+   }
+  }
+ }
+ function kruin(x){
+  const z=D(1.178),c=j%2?'844b38':'4b4944';
+  rod([x,.071,z],[x,.69,z],.249,c,0,7,.371);
+  rod([x,.663,z],[x,.744,z],.396,c,0,7);
+  for(let m=0;m<23;m++){
+   const a=m*2.376,v=.622-.019*m,u=x+v*cos(a),w=z+v*sin(a),y=1+.038*m;
+   const t=[u,y,w],r=[u+.133*cos(a),y+.242,w+.122*sin(a)];
+   face([x,.714,z],[u+.11*sin(a),y,w-.11*cos(a)],r,[u-.115*sin(a),y,w+.115*cos(a)],['576b2d','324b28','7f813a','395232'][m%4],12)
+  }
+ }
+ function scooter(x,k){
+  const Z=D(1.269),c=k?'23272b':'35383e';
+  for(let q of [-1,1]){
+   const X=x+q*.655;
+   rod([X,.306,Z-.076],[X,.306,Z+.076],.239,'161515',0,10);
+   rod([X,.306,Z-.091],[X,.306,Z+.091],.151,'8f969c',9,9);
+   rod([X,.307,Z-.112],[X,.307,Z+.112],.083,'27292b',0,6)
+  }
+  box(x,.285,Z,1.202,.137,.442,'2e2c2d');
+  ball(x-.424,.61,Z,.517,.279,.262,c,7,8,5);
+  ball(x-.435,.837,Z,.458,.114,.243,'4c372d',0,8,4);
+  rod([x+.367,.31,Z],[x+.532,1.038,Z],.245,c,7,7,.156);
+  rod([x+.471,1.124,Z-.342],[x+.471,1.124,Z+.342],.047,steel,9,5);
+  rod([x+.462,1.092,Z],[x+.646,1.092,Z],.136,c,7,8);
+  rod([x+.636,1.092,Z],[x+.672,1.092,Z],.117,'f3e4c0',8,8);
+  for(let q of [-1,1]){
+   rod([x+.5,1.116,Z+.212*q],[x+.593,1.322,Z+.331*q],.014,steel,9,4);
+   box(x+.589,1.29,Z+.331*q,.065,.119,.173,c)
+  }
+  box(x-.936,.587,Z,.044,.091,.205,'9f271d')
+ }
+ if(j===13||j===30||j===51){scooter(-1.29,0);scooter(1.067,1);return}
+ if(j===9||j===26||j===40){
+  marketBoard(-o.w*.296,D(1.223));kruin(o.w*.388);return
+ }
+ if(j===14||j===18){
+  sunshade(-2.27,D(1.776),'dd6a29',1.409);
+  tafeltje(-2.22);tafeltje(2.31);return
+ }
+ const x=o.w*.292;
+ if(j===8||j===12||j===17||j===22||j===33||j===44)tafeltje(-x);
+ else kruin(-x);
+ if(j===8||j===6||j===17||j===23)tafeltje(x);
+ else kruin(x);
+ if(j===8||j===17)kruin(o.w*.467)
 }
 
 // The shore is local -z. Looking out from the city, the wheel is on the right.
@@ -6747,6 +8234,7 @@ for(let i of [-242,-217,-138,-44,27,73,176,246]){
  })
 }
 function drawBeachLife(){
+ if(!casting){tekenKeizer();tekenKerk()}
  toonStrand();
  drawTrams();
  // Bij een luchtbeeld blijft de geparkeerde auto soms buiten het beeld.
@@ -6868,6 +8356,119 @@ function drawWatercraft(){
  if(gekanteld)gl.uniform2f(shader.spin,1,0);
  tekenKielspoor()
 }
+
+// Vanaf zee kijk je over de oversteek de Keizerstraat in. De vier
+// witte paaltjes staan buiten de vrije rijstrook van de spelwereld.
+part(-1220,0,0,()=>{
+ for(let i=-12;i<=11;i++)quad(-1.97,1.155*i+.57,5.26,.614,.104,'e7e2d6');
+ for(let s of [-1,1]){
+  for(let k=0;k<3;k++){
+   const x=s*(6.31+k*1.41),z=-14.026;
+   rod([x,.08,z],[x,.89,z],.135,'efeeea',0,7,.126);
+   rod([x,.67,z],[x,.738,z],.142,'b3bac0',9,7);
+   ball(x,.89,z,.125,.154,.125,'faf9eb',0,6,3)
+  }
+  quad(4.52*s,.31+s*7.18,.265,13.32,.124,'e8e5d9');
+  for(let j=0;j<6;j++)quad(5.66*s,.291+2.187*s*j,.76,1.386,.123,'e0ded0');
+  for(let j=0;j<12;j++)quad(s*(7.2+j*1.14),-10.72,.775,.19,.112,'e9e5da')
+ }
+ const x=7.41,z=-14.46;
+ rod([x,.016,z],[x,3.42,z],.046,'77868a',0,5);
+ rod([x,3,z],[x,3,z+.067],.48,'f3eee0',0,18);
+ rod([x,3,z+.067],[x,3,z+.102],.427,'1668ac',0,18);
+ for(let j of [-1,1]){
+  const u=x+.149*j;
+  ball(u,3.152,z+.119,.063,.065,.027,white,0,6,3);
+  rod([u,2.974,z+.113],[u,3.062,z+.113],.061,white,0,4);
+  for(let q of [-1,1]){
+   rod([u,3.057,z+.113],[u+.091*q,2.972,z+.117],.021,white,0,4);
+   rod([u,2.971,z+.113],[u+.06*q,2.82,z+.12],.024,white,0,4)
+  }
+ }
+},193);
+// Witte bogen, rood metselwerk en terugspringende terrassen rond het
+// Gevers Deynootplein. De lokale x-as loopt langs de zijkant naar de tram.
+function pleinGalerij(o){
+ const {w,d,height:h,front:s}=o;
+ const steen='bb7961',kalk='eadfc8',staal='6a6660';
+ const rand=w/2,diep=d/2,laag=(h-4.8)/5;
+ box(0,.01,0,w,4.78,d,steen,16);
+ function bogen(breed,z){
+  const n=round(breed/4),l=breed/n;
+  for(let j=0;j<n;j++){
+   const x=(j-(n-1)*.5)*l,r=l*.416;
+   panel(x,.093,z,2*r,2.55,'334151',8);
+   for(let k=0;k<12;k++){
+    const p=(v,R)=>[x+R*cos(v*pi/12),2.634+R*sin(v*pi/12),z];
+    face([x,2.63,z],p(k,r),p(k+1,r),null,'3d4752',8);
+    face(p(k,r),p(k+1,r),p(k+1,r+.24),p(k,r+.24),kalk)
+   }
+   for(let t of [-1,1])box(x+t*(r+.123),.09,z,.24,2.56,.11,kalk);
+   box(x,.13,z,.072,3.87,.094,staal);
+   box(x,2.517,z,2*r,.099,.108,kalk);
+   box(x,2.67,z,2*r-.1,.067,.124,'ffebb7',35)
+  }
+ }
+ bogen(w,s*(diep+.084));
+ for(let i=0;i<5;i++){
+  const y=4.8+i*laag,u=i>1?(i-1)*1.83:0,len=w-u,mid=-u/2;
+  box(mid,y,0,len,laag+.01,d,'b6755e',16);
+  box(mid,y-.051,0,len+.26,.17,d+.38,kalk);
+  for(let j=0;j<5;j++){
+   const x=mid+(j-2)*len*.19;let f=s*(diep+.067);
+   sash(x,y+.41,f,j===2?1.3:2.41,laag-.8,s,kalk)
+  }
+  if(u){
+   box(rand-u+.88,y-.182,0,2.03,.237,d+.17,kalk);
+   box(rand-u+1.83,y,-.056,.092,.8,d,'929286',8);
+   box(rand-u+1.83,y+.819,0,.097,.059,d+.15,'d2cfc3')
+  }
+ }
+ // Front langs het spoor. De gevel blijft aan de binnenzijde van de kavel.
+ local(o.x,o.z+rand,0);
+ bogen(d,.053);
+ for(let i=0;i<5;i++){
+  const y=4.8+i*laag,v=i>1?(i-1)*-1.83:0;
+  for(let j=0;j<5;j++)sash((j-2)*d*.183,y+.42,v+.077,2.39,laag-.8,1,kalk);
+  box(0,y+laag-.16,v,d+.21,.158,.35,kalk)
+ }
+ local(o.x,o.z,o.a);
+ box(-2.62,h-.08,0,w-5.18,.29,d+.16,'c1baa6')
+}
+// Doorkijk over het plein, glazen kap met een vrijgehouden doorsteek.
+part(-304.13,110.413,0,()=>{
+ const frame='424d52',rand='d5cbbb';
+ for(let s of [-1,1]){
+  const a=s*9.34;
+  for(let k of [-3.47,3.47]){
+   box(a,.136,k,.256,3.99,.265,frame);
+   rod([a,4.046,k],[0,6.762,k],.162,rand,0,5);
+   box(a*.5,3.88,k,9.55,.202,.19,frame);
+   box(a*.5,3.817,k,8.911,.053,.159,'ffe8b2',35);
+   for(let i=1;i<6;i++){
+    const q=i/6;
+    rod([a*q,3.92,k],[a*q,6.71-2.697*q,k],.055,frame,0,4)
+   }
+  }
+  for(let j=0;j<7;j++){
+   const t=j/7,u=(j+1)/7;
+   const p=(v,z)=>[a*v,6.706-2.731*v,z];
+   face(p(t,-3.47),p(t,3.47),p(u,3.47),p(u,-3.47),'8396a3',8);
+   rod(p(t,-3.51),p(t,3.51),.081,frame,0,4)
+  }
+  for(let i=-2;i<=2;i++)box(a,.19,i*1.29,.09,3.74,.075,frame)
+ }
+},326);
+part(-313.3,147.11,0,()=>{
+ for(let i=-10;i<10;i++)quad(i*1.13+.56,.21,.545,3.42,.127,'e2e1d5');
+ for(let i=-9;i<=9;i++)quad(i*1.16,2.89,.614,.62,.123,'f0eada');
+ for(let x of [-10.94,10.94]){
+  rod([x,.02,4.04],[x,1.07,4.04],.191,'efb335',0,7);
+  rod([x,1.422,4.02],[x,1.422,4.14],.466,'175297',0,16);
+  rod([x-.14,1.6,4.149],[x+.17,1.24,4.149],.053,'fefefe',0,4);
+  face([x+.198,1.183,4.153],[x+.243,1.39,4.153],[x+.032,1.196,4.153],null,white)
+ }
+},151);
 
 // Double-track coastal line. Blend tangents with quadratic bends and
 // sample by actual arc length so articulated sections always follow the rails.
@@ -9424,6 +11025,7 @@ function teleport(i){setMenu('');race=null;goal=null;let p=places[i];if(driveTo(
 function update(dt){
  if(replay){playback(dt);return}
  dt=timeStep(dt);
+ if(filmrit){filmStap(dt);return}
  if(panorama){stapKust(dt);return}
  if(studio){
   tm+=dt;
@@ -9490,6 +11092,7 @@ function update(dt){
  if(frameNo%20===0){for(let p of places)if(!state.visited.includes(p.id)&&dist(actor,p.stop)<32){state.visited.push(p.id);save()}}
 }
 function camera(){
+ if(filmrit){filmCamera();return}
  if(replay){replayCamera();return}
  let theta=angleCam+look,d=riding?[7,12.5,23][riding.t]:driving?7.45+min(.96,abs(speed)*.021):moved?4.7:6.16;
  let portrait=canvas.width<canvas.height;
@@ -9533,6 +11136,7 @@ const ringGate=mesh(()=>{for(let s of [-1,1]){rod([0,0,s*7],[0,9,s*7],.316,'ffbc
 const waypoint=mesh(()=>rod([0,3,0],[0,27,0],.49,'ffc040',10,9));
 const ghost=mesh(()=>{box(0,.34,0,4.27,.39,1.75,'55eee0',10);box(0,.72,0,2.28,.6,1.5,'51bdc5',8)});
 function render(){
+ if(filmrit){tekenFilm();return}
  if(panorama){tekenKust();return}
  if(!replay){renderScene();return}
  // Keep the real driver and all parked cars untouched during playback.
@@ -10208,6 +11812,14 @@ for(let z of [57,216,319,506,600,712,767]){
 for(let x of [-1718,-1241,-816,-572,-248,-22,235,526,823]){
  for(let j=0;j<3;j++)pedestrian(x+Math.random()*2-1,-16,pi/2,32)
 }
+// De voetgangers van het Dorp lopen in losse groepjes parallel met de
+// gevels. Houd in het midden plaats voor de bredere speelroute.
+for(const r of roads)if(r.name==='Keizerstraat'){
+ for(let t=20;t<r.len-35;t+=57)for(let s of [-1,1])for(let i=0;i<4;i++){
+  const p=sample(r,t+Math.random()*3,s*(5.7+Math.random()*2.95));
+  pedestrian(p.x,p.z,r.a,min(r.len-t-6,54))
+ }
+}
 function visibleWalker(i){return pref.crowd===3||pref.crowd===2&&i%3!==2||pref.crowd===1&&i%3===0}
 function walkPosition(w,t){
  let d=(t*w.v+w.phase)%(2*w.L),f=d>w.L?2*w.L-d:d;
@@ -10225,14 +11837,14 @@ function drawCrowd(){
   let r=hypot(dx,dz);if(r>near||!casting&&(dx*h+dz*s<-.2||!inBeeld(x,z,2)))continue;
   let step=floor(walkTime*1.67*w.v*4+w.phase)%8;
   // Houd de achterruit in zicht als iemand dicht langs de camera loopt.
-  if(driving&&!replay&&!studio&&!casting&&!mirrorPass&&r<5.8){
+  if(driving&&!replay&&(!studio||filmrit)&&!casting&&!mirrorPass&&r<5.8){
    const voor=dx*h+dz*s;
-   if(voor>0&&voor<hypot(eyeX-actor.x,eyeZ-actor.z)-1.5&&abs(dz*h-dx*s)<.58+.145*voor)continue
+   if(voor>0&&voor<hypot(eyeX-actor.x,eyeZ-actor.z)-1.5&&abs(dz*h-dx*s)<(filmrit?.97:.58)+.145*voor)continue
   }
   if(!replay&&abs(dx)<42&&abs(dz)<42){
    let gap=hypot(actor.x-x,actor.z-z);
    if(!driving&&gap<1.6){x+=.91*sin(w.a);z-=.91*cos(w.a)}
-   if(driving&&(!pref.impact||abs(speed)<2.6)&&gap<4.2){
+   if(driving&&(filmrit||!pref.impact||abs(speed)<2.6)&&gap<4.2){
     let c=cos(actor.a),v=sin(actor.a),lat=(z-actor.z)*c-(x-actor.x)*v;
     let push=(lat>=0?1:-1)*max(0,1.64-abs(lat))*clamp(4.2-gap);
     x-=v*push;z+=c*push
@@ -10816,6 +12428,14 @@ addEventListener('keydown',e=>{
  let k=e.code;if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(!$('fotoVel').hidden){if(k==='Escape')sluitOpname();return}
  if(e.target?.matches?.('input,select')&&k!=='Escape')return;
+ if(filmrit&&(k==='KeyC'||filmrit.schoon&&k==='Escape')){if(!e.repeat)verbergFilm();return}
+ if(filmrit&&e.target?.matches?.('button')&&(k==='Enter'||k==='Space'))return;
+ if(filmrit&&['ArrowLeft','ArrowRight','Space','Enter'].includes(k)){
+  e.preventDefault();if(!e.repeat){
+   if(k==='Space')filmStop();else if(k==='Enter')overnemen();else andereFilm(k==='ArrowRight'?1:-1)
+  }
+  return
+ }
  if(panorama&&['ArrowLeft','ArrowRight','Space'].includes(k)){
   e.preventDefault();if(!e.repeat){if(k==='Space')pauzeKust();else wisselKust(k==='ArrowRight'?1:-1)}return
  }
@@ -10833,8 +12453,8 @@ addEventListener('keydown',e=>{
  if(k==='KeyF')change();if(k==='KeyR')resetCar();if(k==='KeyX')keys.fire=true
 });
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyX')keys.fire=false});
-addEventListener('blur',()=>{clearKeys();if(!paused&&!panorama&&moved&&$('fotoVel').hidden)setMenu('help')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();if(!paused&&!panorama&&$('fotoVel').hidden)setMenu('help')}});
+addEventListener('blur',()=>{clearKeys();if(!paused&&!panorama&&!filmrit&&moved&&$('fotoVel').hidden)setMenu('help')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();if(!paused&&!panorama&&!filmrit&&$('fotoVel').hidden)setMenu('help')}});
 const pedaalVingers=[];
 function hold(id,k){
  const el=$(id),ids=new Set();pedaalVingers.push(ids);
@@ -10875,7 +12495,7 @@ function kijkBegin(e){
  if(studio)markeerStand(-1);
  if(!drag){drag=v;return}
  if(v.id===drag.id)return;
- extraVinger=v;orbit=false;
+ extraVinger=v;drag.twee=v.twee=true;orbit=false;
  v.start=zoomCar;v.gap=max(15,hypot(v.x-drag.x,v.y-drag.y))
 }
 function kijkBeweeg(e){
@@ -10888,7 +12508,7 @@ function kijkBeweeg(e){
   orbit=false;
   if(extraVinger){
    const b=extraVinger;
-   zoomCar=clamp(b.start*b.gap/max(15,hypot(b.x-drag.x,b.y-drag.y)),panorama?2.5:driving?4:2,panorama?10.3:18);
+   zoomCar=clamp(b.start*b.gap/max(15,hypot(b.x-drag.x,b.y-drag.y)),filmrit?3.3:panorama?2.5:driving?4:2,filmrit?10.4:panorama?10.3:18);
    return
   }
  }
@@ -10897,6 +12517,7 @@ function kijkBeweeg(e){
 function kijkEind(e){
  if(extraVinger?.id===e.pointerId){extraVinger=null;return}
  if(drag?.id!==e.pointerId)return;
+ if(e.type==='pointerup'&&drag.d<6&&filmrit&&!extraVinger&&!drag.twee)verbergFilm();
  if(e.type==='pointerup'&&drag.d<6&&!touch&&!studio&&!extraVinger)power();
  drag=extraVinger;extraVinger=null
 }
@@ -11174,7 +12795,7 @@ function openAutolink(code){
 set('deelAuto',async()=>{
  if(!inHal||!driving)return;
  orbit=false;markeerStand(-1);
- const l=window.location,link=l.origin+l.pathname+'?v=0111#'+autocode();
+ const l=window.location,link=l.origin+l.pathname+'?v=0120#'+autocode();
  const b=$('deelAuto'),invoer=$('configUrl');
  try{
   await navigator.clipboard.writeText(link);
@@ -11327,6 +12948,231 @@ set('kustRij',()=>{
 set('kustStart',()=>startCode('kustfilm'));
 set('radStart',()=>startCode('skyview'));
 
+// Een filmrit wordt in de spelwereld getekend. De route van de lens en
+// die van de auto delen dezelfde afstand. De schuifbalk kan dus ook terug.
+const filmWegen=[
+ ['Keizerstraat',5,1,[-1220,-9],[-1220,257],[-1128,443]],
+ ['Op De Pier',8,0,[0,-83],[0,-313]],
+ ['Naar het Kurhaus',3,2,[-301,381],[-306.6,329],[-309.36,152]],
+ ['Tweede Haven',1,1,[-2092,771],[-2092,468]],
+ ['Gentsestraat',0,2,[-1,562.3],[223,583.7]]
+];
+const filmAutos=[5,8,0,3,1,2,4,6,7,9,10,11,12,13,14];
+const filmStand=['Regie','Volgen','Voor','Flank','Hoog'];
+const filmLicht=[['Dag',14.25,0],['Na de bui',17.367,5],['Avond',17.856,5],['Nacht',20.5,5]];
+const filmPaden=filmWegen.map(([,type,licht,...pad])=>{
+ let punten=[pad[0]];
+ // Rond de knik af met een raaklijn aan weerszijden van de bocht.
+ for(let i=1;i<pad.length-1;i++){
+  let p=pad[i];
+  function bij(q){
+   const k=min(.37,18/hypot(q[0]-p[0],q[1]-p[1]));
+   return [mix(p[0],q[0],k),mix(p[1],q[1],k)]
+  }
+  let a=bij(pad[i-1]),b=bij(pad[i+1]);
+  for(let n=0;n<=40;n++){
+   let k=n/40;
+   punten.push(a.map((u,j)=>mix(mix(u,p[j],k),mix(p[j],b[j],k),k)))
+  }
+ }
+ punten.push(pad.at(-1));
+ let lijn=[],d=0;
+ for(let j=1;j<punten.length;j++){
+  let [x,z]=punten[j-1],[u,v]=punten[j],l=hypot(u-x,v-z);
+  lijn.push({x,z,u:(u-x)/l,v:(v-z)/l,s:d,e:d+l});d+=l
+ }
+ function plek(s){
+  const l=lijn.find(q=>q.e>=s)||lijn.at(-1);
+  return {x:l.x+l.u*(s-l.s),z:l.z+l.v*(s-l.s)}
+ }
+ return {d,punt(s){
+  const p=plek(s),a=plek(s-1.5),b=plek(s+1.5);
+  return {...p,a:atan2(b.z-a.z,b.x-a.x)}
+ }}
+});
+let filmrit=null;
+function filmLocatie(f){
+ const r=filmPaden[f.i],s=f.s,weg=r.punt(s);
+ weg.stuur=atan2(ang(r.punt(s-1.6).a,r.punt(s+1.6).a)*chassis[f.type].as,1.6);
+ return weg
+}
+function filmTitel(){
+ const f=filmrit;
+ if(!f)return;
+
+ $('filmStraat').textContent=filmWegen[f.i][0];
+ $('filmNummer').textContent='FILMRIT   '+two(f.i+1)+' / '+two(filmWegen.length);
+ if(+$('filmAuto').value!==f.type)$('filmAuto').value=f.type;
+ $('filmLicht').textContent=filmLicht[f.licht][0];
+ $('filmLens').textContent=filmStand[f.cam];
+ $('filmPauze').textContent=f.stil?'▶':'Ⅱ';
+ $('filmPauze').setAttribute('aria-label',f.stil?'Rit afspelen':'Rit pauzeren');
+ f.meter=-1;filmSchuif()
+}
+function filmSchuif(){
+ const f=filmrit,l=filmPaden[f.i].d,t=round(f.s/l*1000);
+ if(t===f.meter)return;
+ f.meter=t;
+ $('filmMeter').textContent=round(f.s)+' / '+round(l)+' m';
+ $('filmPos').value=t;
+ $('filmPos').style.setProperty?.('--rit',t/10+'%')
+}
+function filmCode(){
+ const f=filmrit,c=filmAutoBij(f.type);
+ return ['scene',f.i,f.type,f.licht,f.cam,round(f.s*10),round(ang(0,look)*1000),round(pitch*1000),round(zoomCar*100),f.lak||c.paint,f.velg??c.trim??0].join('_')
+}
+function leesFilm(code){
+ if(code==='dorpsavond')return {i:0,type:5,licht:2,cam:0,s:138,stil:false};
+ if(code==='filmrit')return {i:0,type:5,licht:1,cam:0,s:0,stil:false};
+ if(!/^scene_(\d{1,2}_){4}\d{1,4}_-?\d{1,5}_-?\d{1,4}_\d{1,4}(?:_[a-f0-9]{6}_[0-2])?$/.test(code))return;
+ const velden=code.split('_'),[i,type,licht,cam,m,b,h,z]=velden.slice(1,9).map(Number);
+ if(!filmPaden[i]||!specs[type]||!filmLicht[licht]||!filmStand[cam]||m>Math.ceil(filmPaden[i].d*10)||abs(b)>6284||abs(h)>600||z<330||z>1040)return;
+ return {i,type,licht,cam,s:min(filmPaden[i].d,m/10),stil:true,b:b/1000,h:h/1000,z:z/100,lak:velden[9],velg:velden[9]?Number(velden[10]):undefined}
+}
+function startFilm(code){
+ let f=leesFilm(code);if(!f)return false;
+ if(studio)endPhoto();
+ setMenu('');clearKeys();
+ f.oud={look,pitch,zoomCar};
+ filmrit=f;studio=true;orbit=false;speed=0;updateSound();
+ look=f.b||0;pitch=f.h||0;zoomCar=f.z||6.1;
+ document.body.classList.add('photo');
+ $('filmBalk').hidden=$('filmKop').hidden=$('opname').hidden=$('photoExit').hidden=false;
+ kies.value=code==='dorpsavond'?code:'filmrit';
+ filmTitel();return true
+}
+function eindeFilm(){
+ if(!filmrit)return;
+ const oud=filmrit.oud;look=oud.look;pitch=oud.pitch;zoomCar=oud.zoomCar;
+ filmrit=null;$('filmKop').hidden=$('filmBalk').hidden=true;
+ document.body.classList.remove('schermvrij');
+ $('filmKopie').textContent='Deel beeld';$('filmUrl').hidden=true
+}
+function andereFilm(k){
+ const f=filmrit;
+ if(!f)return;
+ f.i=(f.i+k+filmWegen.length)%filmWegen.length;
+ const [,type,licht]=filmWegen[f.i];
+ Object.assign(f,{type,licht,s:0,stil:false,cam:0,lak:null,velg:null});
+ look=pitch=0;zoomCar=6.1;filmTitel()
+}
+function filmStop(){
+ let f=filmrit;if(!f)return;
+ if(f.stil&&f.s>=filmPaden[f.i].d-.001)f.s=0;
+ f.stil=!f.stil;filmTitel()
+}
+function filmStap(dt){
+ const f=filmrit,d=filmPaden[f.i].d;
+ if(!f.stil){
+  const v=f.i===0?10.3:9.1;
+  f.s=min(d,f.s+dt*v*(.67+.33*zachteHelling(min(f.s,d-f.s)/23)));
+  if(f.s>=d){f.stil=true;filmTitel()}
+ }
+ if(keys.KeyQ||keys.KeyE)look+=dt*1.27*(keys.KeyE?1:-1);
+ if(keys.KeyW||keys.KeyS)zoomCar=clamp(zoomCar+dt*3.7*(keys.KeyS?1:-1),3.3,10.4)
+}
+function filmCamera(){
+ const f=filmrit,s=f.s,hoog=specs[f.type][4],groei=hoog-1.3;
+ // De regiepositie volgt vloeiend de achterflank. Op het kerkplein
+ // wijkt de camera naar rechts zodat de klok links in beeld komt.
+ let fase=s*.037,boog=-.48*cos(fase)+.09,afstand=7.66+.47*sin(fase),h=1.66+.84*sin(fase*.61)**2+.77*groei;
+ let y=1.29+.55*groei,naar=1.01;
+ if(f.cam===0){
+  const plein=f.i===0?zachteHelling((s-27)/30)*(1-zachteHelling((s-68)/25)):0;
+  y+=plein*1.04;boog=mix(boog,-.38,plein);
+  if(f.i===1)y+=.45;
+  if(f.i===0)y+=.315*(1-zachteHelling(s/27));
+ }else if(f.cam===1){boog=0;h=2.23+groei*.73;y=1.36+groei*.54;afstand=7.65}
+ else if(f.cam===2){boog=pi-.325;afstand=7.75;h=1.24+.62*groei;y=.86+.44*groei;naar=-.24}
+ else if(f.cam===3){boog=-1.255;afstand=6.77;h=1.3+.55*groei;y=.868+.44*groei;naar=.18}
+ else{boog=.256;afstand=11;h=7.17;y=1.58;naar=2.2}
+ const a=actor.a+boog+look;
+ const schaal=zoomCar/6.1*(canvas.width<canvas.height?1.55:1);
+ let d=afstand*schaal;
+ // Houd de lens binnen de smalle doorgang van de Pier.
+ const zijde=abs(sin(boog+look)),lim=f.i===1?4.09:f.i===4?4.19:8.51;
+ if(zijde>.1)d=min(d,lim/zijde);
+ // Een ruimere lens voor de smalle stukken houdt beide bumpers in beeld.
+ const pleinzicht=f.i===0&&f.cam===0?1-zachteHelling(s/105):0;
+ f.lens=(.383+.09*pleinzicht)*max(1,min(1.42,6.02/max(4.07,d)))*max(1,1.12/(canvas.width/canvas.height));
+ eyeX=actor.x-cos(a)*d;eyeZ=actor.z-sin(a)*d;
+
+ eyeY=air.y+max(.49,h+(f.cam===4?(schaal-1)*h*.6:0)+d*sin(pitch)*.81);
+ const dx=actor.x+cos(actor.a)*naar-eyeX,dz=actor.z+sin(actor.a)*naar-eyeZ;
+ viewAngle=atan2(dz,dx);tilt=atan2(air.y+y-eyeY,hypot(dx,dz));
+ // Houd het laagste punt van de carrosserie boven de bediening. Voor
+ // inzoomen en zelf rondkijken laten we de speler de uitsnede bepalen.
+ const vrij=1-zachteHelling(abs(pitch)*6+max(0,6.1-zoomCar)*.83);
+ if(vrij>0){
+  const ruimte=innerWidth<=700?183:innerHeight<=540?108:158;
+  const bodem=clamp(1-ruimte/innerHeight,.66,.847);
+  const hoek=actor.a-viewAngle,model=specs[f.type];
+  const rand=(abs(cos(hoek))*model[2]+abs(sin(hoek))*model[3])*.5;
+  const voor=dx*cos(viewAngle)+dz*sin(viewAngle)-naar*cos(hoek)-rand;
+  const t=atan2(air.y+.07-eyeY,max(.8,voor))+Math.atan(2*f.lens*(bodem-.5));
+  tilt=mix(tilt,min(t,tilt),vrij)
+ }
+}
+function filmAutoBij(type){
+ return (driving?.type===type&&!driving.wreck?driving:null)||cars.find(c=>c.type===type&&!c.wreck&&c.paint===specs[type][5])||cars.find(c=>c.type===type&&!c.wreck)||cars.find(c=>c.type===type)
+}
+function tekenFilm(){
+ // Zet de auto alleen voor dit beeld op de route. Ook de lakspiegeling
+ // en schaduwen krijgen deze positie, maar een vrije rit blijft intact.
+ filmSchuif();
+ const f=filmrit,p=filmLocatie(f),bron=filmAutoBij(f.type),was={...actor},oudAir={...air};
+ const c={...bron,x:p.x,z:p.z,a:p.a,wreck:false,paint:f.lak||bron.paint,trim:f.velg??bron.trim??0};
+ const auto=driving,boot=riding,uur=clock,weer=pref.weather,t=tm,lopen=walkTime,wiel=wheelAngle,oudDoel=goal,wed=race;
+ try{
+  driving=c;riding=goal=race=null;
+  Object.assign(actor,{x:p.x,z:p.z,a:p.a});cars[bron.id]=c;
+  clock=filmLicht[f.licht][1];pref.weather=filmLicht[f.licht][2];
+  Object.assign(air,suspension(actor.x,actor.z,actor.a,c.type),{free:false});
+  wheelAngle=-f.s/coach[c.type][6];tm=walkTime=3+f.s/9.6;
+  f.stuur=p.stuur;
+  renderScene()
+ }finally{
+  cars[bron.id]=bron;Object.assign(actor,was);Object.assign(air,oudAir);
+  driving=auto;riding=boot;clock=uur;pref.weather=weer;tm=t;walkTime=lopen;wheelAngle=wiel;goal=oudDoel;race=wed
+ }
+}
+function overnemen(){
+ const f=filmrit;if(!f)return;
+ const p=filmLocatie(f),c=filmAutoBij(f.type),[,uur,weer]=filmLicht[f.licht];
+ const v=f.stil?0:7.35;
+ endPhoto();setMenu('');race=goal=null;
+ if(f.lak){c.paint=f.lak;c.trim=f.velg}
+ maakStartVrij(c,p);enter(c.id);driveTo(p);
+ clock=uur;pref.weather=weer;beginWeer();$('choice_weather').value=weer;
+ speed=v;verversLocatie=true;hud();
+ if(bijHetRad()){tip=0;$('toast').hidden=true}
+ else notice(specs[c.type][0]+'   ·   Jij rijdt',1.95)
+}
+function verbergFilm(){
+ if(filmrit){filmrit.schoon=!filmrit.schoon;document.body.classList.toggle('schermvrij',filmrit.schoon)}
+}
+set('filmStart',()=>startCode('filmrit'));
+set('filmRijden',overnemen);
+set('filmPauze',filmStop);
+set('filmLinks',()=>andereFilm(-1));set('filmRechts',()=>andereFilm(1));
+set('filmLens',()=>{if(filmrit){filmrit.cam=(filmrit.cam+1)%filmStand.length;look=pitch=0;zoomCar=6.1;filmTitel()}});
+set('filmLicht',()=>{if(filmrit){filmrit.licht=(filmrit.licht+1)%filmLicht.length;filmTitel()}});
+$('filmAuto').innerHTML=filmAutos.map(i=>'<option value="'+i+'">'+specs[i][0]+'</option>').join('');
+$('filmAuto').onchange=()=>{if(filmrit&&filmAutos.includes(+$('filmAuto').value))Object.assign(filmrit,{type:+$('filmAuto').value,lak:null,velg:null})};
+$('filmPos').oninput=()=>{
+ if(!filmrit)return;
+ filmrit.s=clamp(+$('filmPos').value/1000)*filmPaden[filmrit.i].d;filmrit.stil=true;filmTitel()
+};
+set('filmKopie',async()=>{
+ if(!filmrit||!window.location)return;
+ if(!filmrit.stil)filmStop();
+ const l=window.location,link=l.origin+l.pathname+'?v=0120#'+filmCode();
+ const knop=$('filmKopie'),input=$('filmUrl');
+ try{await navigator.clipboard.writeText(link);knop.textContent='Gekopieerd';setTimeout(()=>knop.textContent='Deel beeld',1800)}
+ catch{input.value=link;input.hidden=false;input.select?.()}
+});
+$('filmUrl').onblur=()=>{$('filmUrl').hidden=true}
+
 const choiceSets={
  impact:['Uitwijken','Normaal','Filmisch'],
  quality:['Laag','Medium','Hoog','Ultra'],
@@ -11388,6 +13234,10 @@ function startPhoto(rotate){
  document.body.classList.add('photo');$('photoExit').hidden=$('opname').hidden=false
 }
 function endPhoto(){
+ if(filmrit){
+  sluitOpname();eindeFilm();studio=orbit=false;clearKeys();
+  document.body.classList.remove('photo');$('photoExit').hidden=$('opname').hidden=true;return
+ }
  if(panorama){
   sluitOpname();sluitKust();studio=orbit=false;clearKeys();
   document.body.classList.remove('photo');$('photoExit').hidden=$('opname').hidden=true;
@@ -11399,7 +13249,7 @@ function endPhoto(){
  }studio=false;orbit=false;look=0;pitch=0;clearKeys();document.body.classList.remove('photo');$('photoExit').hidden=true}
 set('replayLast',startReplay);set('photoExit',endPhoto);set('photo',()=>startPhoto(false));set('inspect',()=>startPhoto(true));
 set('switchTouch',()=>{touch=!touch;document.body.classList.toggle('touch',touch);resize();setMenu('')});
-game.addEventListener('wheel',e=>{if(studio){e.preventDefault();zoomCar=clamp(zoomCar+e.deltaY*.008,panorama?2.5:driving?4:2,panorama?10.3:18)}},{passive:false});
+game.addEventListener('wheel',e=>{if(studio){e.preventDefault();zoomCar=clamp(zoomCar+e.deltaY*.008,filmrit?3.3:panorama?2.5:driving?4:2,filmrit?10.4:panorama?10.3:18)}},{passive:false});
 let coastGain,windGain,seaFilter;
 function mixAmbience(gas){
  if(!audio||!audio.createBuffer||!audio.createBufferSource)return;
@@ -11453,7 +13303,7 @@ set('paintChip',()=>{
  driving.paint=palette[(palette.indexOf(driving.paint)+1)%palette.length];showModel()
 });
 set('goRide',()=>{endPhoto();if(driving)notice(specs[driving.type][0])});set('viewFleet',()=>startPhoto(true));
-function showroomStart(){portStart();enter(0);startPhoto(true)}
+function showroomStart(){if(studio)endPhoto();portStart();enter(0);startPhoto(true)}
 if(window.location?.hash==='#garage')showroomStart();
 addEventListener('hashchange',()=>{if(window.location.hash==='#garage')showroomStart()});
 
@@ -11487,7 +13337,7 @@ function maakOpname(){
   const data=canvas.toDataURL('image/jpeg',.96);
   if(!data.startsWith('data:image/'))throw Error('Opname mislukt');
   $('fotoPrint').src=$('fotoDownload').href=data;
-  $('fotoDownload').download='Kustrit-'+(panorama?vergezichten[panorama.i][0]:driving?specs[driving.type][0].replace(/[^a-z0-9]+/gi,'-'):'Scheveningen')+'.jpg';
+  $('fotoDownload').download='Kustrit-'+(filmrit?'Filmrit-'+filmWegen[filmrit.i][0]:panorama?vergezichten[panorama.i][0]:driving?specs[driving.type][0].replace(/[^a-z0-9]+/gi,'-'):'Scheveningen')+'.jpg';
   $('fotoInfo').textContent=canvas.width+' × '+canvas.height+' px';
   $('fotoVel').hidden=false;game.inert=true;
   $('fotoTerug').focus?.({preventScroll:true})
@@ -11505,6 +13355,13 @@ set('fotoTerug',sluitOpname);
 // Een rit gebruikt een van de bestaande 300 auto's. Alleen de sessie krijgt
 // dit weer en tijdstip. Een ritlink bevat geen persoonsgegevens of voortgang.
 const ritten=[
+ ['turbo','911 Turbo S · Keizerstraat',-1220,139,pi/2,17.321,5,-.091,5,12,-.317],
+ ['g63','G 63 · Vanaf de Oude Kerk',-1220,217,-pi/2,17.62,5,-.114,8,11,.395],
+ ['kerkklok','Oude Kerk · Het uurwerk',-1220,32,pi/2,14.32,0,-.336,5,11,-.449],
+ ['zeepoort','Scheveningen-Dorp · Vanaf zee',-1220,-9,pi/2,14.18,0,-.165,5,11],
+ ['galerij','Gevers Deynootplein · De bogen',-309.36,169,-1.547,15.27,0,-.122,3,4],
+ ['havenbanken','Dr. Lelykade · Aan het water',-2092,634,pi/2,16.62,5,-.072,8,19,-.196],
+ ['straatlicht','911 Turbo S · Avondrit',-1220,237,-pi/2,17.71,5,-.063,5,11,.18],
  ['piergoud','Gouden uur · De Pier',0,-98,-pi/2,17.31,5,-.092,1,0,-.081],
  ['zeerit','SkyView · Op het dek',0,-179,-pi/2,14.68,0,-.192,3,1,.161],
  ['kuurterras','Kurhaus · Zeezijde',-303,-76,pi/2,14.68,0,-.148,4,4,.007],
@@ -11541,7 +13398,7 @@ const ritten=[
  ['bos','Scheveningse Bosjes',-1220,1676,-pi/2,14.2,0,-.048,13,24],
  ['licht','Avond aan zee · Indigo',686,-6,-pi/2,18.3,5,-.075,0,27]
 ];
-const keuzen=[['kustfilm','Kustvlucht · Vier uitzichten'],...vergezichten.map(v=>[v[0],'Panorama · '+v[1]]),...ritten.map(r=>r.slice(0,2)),['boulevard','Wandelzone'],['oprit','Oprit Kurhaus'],['schans','Rotondeschans'],['haven','Haven te voet'],['steiger','Wandeling · Tweede Haven'],['salon','Fotohal · Tweede Haven'],['garage','Showroom buiten'],['fotokade','SF90 · Foto aan de kade']];
+const keuzen=[['filmrit','Filmrit · Kies je auto'],['dorpsavond','Filmrit · Avond in het Dorp'],['kustfilm','Kustvlucht · Vier uitzichten'],...vergezichten.map(v=>[v[0],'Panorama · '+v[1]]),...ritten.map(r=>r.slice(0,2)),['boulevard','Wandelzone'],['oprit','Oprit Kurhaus'],['schans','Rotondeschans'],['haven','Haven te voet'],['steiger','Wandeling · Tweede Haven'],['salon','Fotohal · Tweede Haven'],['garage','Showroom buiten'],['fotokade','SF90 · Foto aan de kade']];
 const kies=$('ritselect');
 const menuRitten=keuzen.map(([code,naam])=>'<option value="'+code+'">'+naam+'</option>').join('');
 kies.innerHTML=menuRitten;
@@ -11589,7 +13446,7 @@ function fotoKade(){
 function startCode(code){
  if(!keuzen.some(r=>r[0]===code)&&!fragmenten.has(code))return;
  if(studio)endPhoto();
- if(!startKust(code)&&!openRit(code)){
+ if(!startFilm(code)&&!startKust(code)&&!openRit(code)){
   if(code==='steiger')steigerRit();
   else if(code==='haven')portStart();
   else if(code==='garage')showroomStart();
@@ -11605,14 +13462,14 @@ function startCode(code){
 function leesLink(){
  const code=window.location?.hash?.slice(1);
  if(keuzen.some(r=>r[0]===code))kies.value=code;
- if(startKust(code)||openAutolink(code))return;
+ if(startFilm(code)||startKust(code)||openAutolink(code))return;
  if(code==='salon')salonStart();else if(code==='steiger')steigerRit();else if(code==='fotokade')fotoKade();else openRit(code)
 }
 set('ritStart',()=>startCode(kies.value));
 if(/^https?:$/.test(window.location?.protocol)){
  $('ritDeel').hidden=false;
  const kopieer=async (id,code)=>{
-  const l=window.location,url=l.origin+l.pathname+'?v=0111'+(code?'#'+code:'');
+  const l=window.location,url=l.origin+l.pathname+'?v=0120'+(code?'#'+code:'');
   let b=$(id),label=id==='ritDeel'?'Deel rit':'Kopieer link';
   try{await navigator.clipboard.writeText(url);b.textContent='Gekopieerd';setTimeout(()=>{b.textContent=label},1900)}
   catch{let input=$('shareurl');setMenu('help');input.hidden=false;input.value=url;input.select();input.scrollIntoView?.({block:'center'})}
@@ -11657,7 +13514,9 @@ const kustFilms=[
  ['Autorit','25gaPMaqJhw',[
  ['06:01','Badhuisweg naar het Kurhaus',[-312,215,-1.562,4,-.115]],
  ['12:01','Langs de kade',[-2092,406,pi/2,18]],
- ['21:03','Spoor en erkers',[-1409,554,.134,11]]]],
+ ['21:03','Spoor en erkers',[-1409,554,.134,11]],
+ ['05:57','Witte bogen bij het Kurhaus','galerij'],
+ ['15:11','Parkeervakken en banken aan de kade','havenbanken']]],
  ['Dronevlucht','hLy2MiIz8d0',[['00:00','Zichtlijn over de kust',[-939,-72,-.175,0,-.129]]]],
  ['Door de duinen','FYDKOta5ubc',[
  ['09:42','Zand en helmgras',[822,133,-3.01,26]],
@@ -11666,7 +13525,11 @@ const kustFilms=[
  ['Oud-Scheveningen','8NGDSc_gFBE',[
  ['00:59','Van zee naar het dorp','dorp'],
  ['02:13','Langs de Oude Kerk',[-1220,49,1.26,11,-.198]],
- ['05:17','Winkels en luifels',[-1220,168,pi/2,12]]]],
+ ['05:17','Winkels en luifels',[-1220,168,pi/2,12]],
+ ['00:20','De opening tussen de gevels','zeepoort'],
+ ['00:59','Klok achter het hoekpand','kerkklok'],
+ ['03:56','Onder de letters van de straat','turbo'],
+ ['05:55','Luifels en kroonlampen','g63']]],
  ['Vernieuwde boulevard','IJI92Q_8tus',[
  ['03:09','Wandelzone',[-365,-27.5,0,4]],
  ['06:18','Wit vakwerk',[0,-63,-pi/2,0,-.118]],
@@ -11705,6 +13568,12 @@ const kustFilms=[
 ];
 const fragmenten=new Map(),fragmentPerRit=new Map();
 const kijkwijzer={
+ 'beeld-2-4':'Kijk door de bovenleiding heen naar de trapvormige gevels naast de ingang en de glazen kap voor het Kurhaus.',
+ 'beeld-2-5':'Volg de kade met de horeca links, de banken en de boten rechts. De rij parkeerplaatsen is in het spel ruimer opgezet.',
+ 'beeld-5-4':'Aan de linkerkant komt de torenspits net boven het gebogen okergele pand uit. Rechts staat het hoekhuis met de witte banden.',
+ 'beeld-5-5':'De wijzers van de zwarte klok volgen de tijd van je spel. Verander de tijd in het menu en kijk opnieuw.',
+ 'beeld-5-6':'Rijd in de richting van de losse straatletters. Kijk links en rechts naar de luifels, de uitstekende borden en de vissersvlaggen.',
+ 'beeld-5-7':'Kijk terug richting de kerk. Vergelijk de lichte straatstenen, de kronen, de donkere ijzeren lantaarns en de terrassen.',
  'beeld-6-5':'Kijk links langs het witte hek. In de film staat de oranje kiosk binnen. In het spel staat hij boven op het dek.',
  'beeld-6-6':'Kijk naar de boog van ligbedden, de banen in het doek en de stroken vrij zand tussen de groepen.',
  'beeld-7-2':'Volg de planken naar de trap met blauwe leuningen. Het midden is voor de auto opengelaten.',
