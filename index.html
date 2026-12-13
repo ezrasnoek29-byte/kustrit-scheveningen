@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen · 0.11.0</title><style>
+<title>Kustrit — Scheveningen · 0.11.1</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -148,6 +148,17 @@ body.photo #game>#kustWissel:not([hidden]){display:block!important;position:abso
 #kustPaneel button[aria-pressed=true]{color:#a1f2df}
 #kustRij:active{color:#fff!important}
 @media(max-height:500px){#stapRad{top:calc(var(--t) + 59px);font-size:13px;min-height:38px}}
+#stapRad:not([hidden])~#toast{top:calc(var(--t) + 151px)}
+#stapRad:not([hidden])~#next{top:calc(var(--t) + 49px);font-size:13px;padding:7px 11px}
+@media(max-height:500px) and (min-width:691px){
+ #stapRad:not([hidden])~#toast{top:calc(var(--t) + 106px)}
+ #stapRad:not([hidden])~#next{top:var(--t);max-width:38%;padding:5px 8px}
+}
+@media(max-width:690px){
+ #stapRad{top:calc(var(--t) + 100px)}
+ #stapRad:not([hidden])~#next{top:calc(var(--t) + 51px);width:min(310px,76%);padding:5px 7px}
+ #stapRad:not([hidden])~#toast{top:calc(var(--t) + 155px)}
+}
 @media(prefers-reduced-motion:reduce){#kustWissel{visibility:hidden}}
 </style></head>
 <body>
@@ -188,8 +199,8 @@ body.photo #game>#kustWissel:not([hidden]){display:block!important;position:abso
 <section id="mapPage"><div id="startStrip"><label for="ritselect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l6-2 6 2 6-2v14l-6 2-6-2zM9 3v14m6-12v14"/></svg>Snelle rit</label><select id="ritselect" aria-label="Kies een rit"></select><button id="ritStart">Start rit <span>→</span></button><button id="ritDeel" hidden>Deel rit</button></div><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><small style="display:block;text-align:center;text-transform:none;letter-spacing:0;font-size:11px;margin:4px">Spelkaart · <a style="color:#a7cedd" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a></small><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Route</button><button id="unroute">Wis doel</button></div><p class="note">Kies een plek en tik op Route om de gele lijn te volgen. Via Ga erheen sta je er meteen.</p><div id="vluchten"><button id="kustStart">Kustvlucht</button><button id="radStart">In het reuzenrad</button></div><button id="vergelijk">Vergelijk met de video's ↗</button></div><div id="list"></div></div></section>
 <section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div class="actions"><button id="salonOpen" class="gold">Fotohal</button><button id="viewFleet">360° buiten</button></div><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.11.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
-<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.11.0<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.11.1</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
+<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.11.1<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
 <section class="config" id="beelden">
 <small>18 films · 68 startpunten</small><h2>Vergelijk met de video's</h2>
 <p>Kies een straat, auto of techniek en start de bijbehorende rit. De YouTube-link opent het gebruikte fragment. De straten zijn in de game breder en de afstanden aangepast.</p>
@@ -10898,6 +10909,7 @@ function resize(){
  canvas.width=max(1,round(innerWidth*scale));canvas.height=max(1,round(innerHeight*scale))
 }
 addEventListener('resize',resize);resize();
+let verversLocatie=true;
 function hud(){
  if(studio)return;
  $('stapRad').hidden=!bijHetRad();
@@ -10912,7 +10924,7 @@ function hud(){
  $('verb').textContent=riding?'Zwemmen':driving?'Uitstappen':boat?'Opstappen':'Instappen';
  $('brand').textContent=riding?boatNames[riding.t]:driving?'':boat?boatNames[boat.t]:at?specs[n.type][0]:'';
  let v=round(abs(speed)*3.6);if(driving||riding){$('velocity').textContent=(speed<-.4?'R ':'')+v;$('fill').style.width=100*v/(driving?specs[driving.type][6]:[94,130,62][riding.t])+'%'}
- if(frameNo%5===0||frameNo<2){$('street').textContent=(riding||swimming())?'Noordzee':onPier(actor.x,actor.z)?'De Pier':opSteiger(actor.x,actor.z)?'Jachthaven · steiger '+String.fromCharCode(65+round((actor.z-490)/70)+(actor.x< -2250?5:0)):walkRoute(actor)?'Boulevard':nearest(actor).r.name;$('zone').textContent=(riding||swimming())?'Scheveningen aan zee':area(actor);$('time').textContent=two(floor(clock))+':'+two(floor(clock*60)%60);$('fps').textContent=round(fps)+' fps';miniMap()}
+ if(verversLocatie||frameNo%5===0||frameNo<2){verversLocatie=false;$('street').textContent=(riding||swimming())?'Noordzee':onPier(actor.x,actor.z)?'De Pier':opSteiger(actor.x,actor.z)?'Jachthaven · steiger '+String.fromCharCode(65+round((actor.z-490)/70)+(actor.x< -2250?5:0)):walkRoute(actor)?'Boulevard':nearest(actor).r.name;$('zone').textContent=(riding||swimming())?'Scheveningen aan zee':area(actor);$('time').textContent=two(floor(clock))+':'+two(floor(clock*60)%60);$('fps').textContent=round(fps)+' fps';miniMap()}
  let t=target();$('next').hidden=!t;if(t){let z=ang(angleCam+look,atan2(t.z-actor.z,t.x-actor.x)),a=abs(z)>2.52?'Achter je':abs(z)<.31?'Voor je':z<0?'Links':'Rechts';$('next').textContent=goal&&!race&&!riding&&!swimming()?goal.name+' · '+aanwijzing(t):(race?(race.start>0?'Start in '+Math.ceil(race.start):'Poort '+(race.next+1)+'/9 · '+race.elapsed.toFixed(1)+' s'):goal.name)+' · '+a+' · '+round(dist(actor,t))+' m'}
 }
 let frames=0,windowStart=0;
@@ -11162,7 +11174,7 @@ function openAutolink(code){
 set('deelAuto',async()=>{
  if(!inHal||!driving)return;
  orbit=false;markeerStand(-1);
- const l=window.location,link=l.origin+l.pathname+'?v=0110#'+autocode();
+ const l=window.location,link=l.origin+l.pathname+'?v=0111#'+autocode();
  const b=$('deelAuto'),invoer=$('configUrl');
  try{
   await navigator.clipboard.writeText(link);
@@ -11310,7 +11322,7 @@ set('kustBelichting',()=>{
 set('kustRij',()=>{
  if(!panorama)return;
  const rit=vergezichten[panorama.i][2],[,uur,weer]=dagdelen[panorama.licht];
- startCode(rit);clock=uur;pref.weather=weer;$('choice_weather').value=weer
+ startCode(rit);clock=uur;pref.weather=weer;$('choice_weather').value=weer;hud()
 });
 set('kustStart',()=>startCode('kustfilm'));
 set('radStart',()=>startCode('skyview'));
@@ -11553,7 +11565,10 @@ function openRit(code){
   if(bron)kiesFilm(bron.i,bron.j)
  }
  kies.value=code;
- notice(naam,2.4);return true
+ // Op het dek vertelt de instapknop al waar de speler is.
+ if(bijHetRad()){tip=0;$('toast').hidden=true}
+ else notice(naam,2.4);
+ verversLocatie=true;return true
 }
 function steigerRit(){
  if(studio)endPhoto();
@@ -11597,7 +11612,7 @@ set('ritStart',()=>startCode(kies.value));
 if(/^https?:$/.test(window.location?.protocol)){
  $('ritDeel').hidden=false;
  const kopieer=async (id,code)=>{
-  const l=window.location,url=l.origin+l.pathname+'?v=0110'+(code?'#'+code:'');
+  const l=window.location,url=l.origin+l.pathname+'?v=0111'+(code?'#'+code:'');
   let b=$(id),label=id==='ritDeel'?'Deel rit':'Kopieer link';
   try{await navigator.clipboard.writeText(url);b.textContent='Gekopieerd';setTimeout(()=>{b.textContent=label},1900)}
   catch{let input=$('shareurl');setMenu('help');input.hidden=false;input.value=url;input.select();input.scrollIntoView?.({block:'center'})}
