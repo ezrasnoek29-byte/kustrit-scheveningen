@@ -2351,6 +2351,14 @@ void main(){
  else if(m==15.){
   vec4 leaf=texture2D(streetAtlas,A.yz);if(leaf.a<.42)discard;
   base*=leaf.rgb;
+ }else if(m==57.||m==58.){
+  if(m==57.&&P.y<6.35)discard;
+  float hoog=fract((P.y-7.4)/4.21);
+  float frame=abs(fract(dot(P.xz,vec2(-normal.z,normal.x))*.44)-.5);
+  float raam=step(.16,hoog)*step(hoog,.858)*(1.-smoothstep(.42,.47,frame));
+  if(m==58.)raam*=step(32.,P.y);
+  base=mix(base,vec3(.178,.302,.39)+fres*.22+hoog*.086,raam);
+  light=.81*raam*step(.43,hash(floor(P.xy*.37)));
  }else if(m==56.){
   // Ramen in de gereconstrueerde wanden volgen hun eigen richting.
   vec2 q=vec2(dot(P.xz,vec2(-normal.z,normal.x))*.448+A.y*.671,P.y/max(A.z,1.));
@@ -33432,9 +33440,9 @@ kust15.atlas=(()=>{
   ['De Oude Kerk',679,-201,13,121,54,.96],
   ['Keizerstraat 36',741,-126,6.4,52,21,2.52],
   ['De vuurtoren',342,88,21,145,54,.84],
-  ['Vissershaven',46,549,7,202,94,1.12],
+  ['Vissershaven',46,549,7,188,100,-2.61],
   ['Het Kurhaus',1280,-908,21,158,68,-2.35],
-  ['De Pier',1160,-1363,15,165,68,-2.13],
+  ['De Pier',1160,-1363,15,175,72,-2.85],
   ['Belgisch Park',1886,-552,7,164,76,.82]
  ];
  const leesCodes=new Int16Array(128);
@@ -33490,8 +33498,9 @@ kust15.atlas=(()=>{
  }
  function bouw(o,select=false){
   const {nr,jaar,p,h,w,tabel:t}=o,oud=jaar&&jaar<1956,kerk=nr===275768,hotel=nr===205738,toren=nr===303706;
-  const steenrij=oud?steen:licht,dak=kerk?'555861':hotel?'959ba1':lei[nr%lei.length];
-  const gevel=toren?'ad3528':kerk?'9a7062':hotel?'d5a07b':steenrij[nr%steenrij.length];
+  const brug=nr===1644879||nr===1647057,paal=nr===255328||nr===1647060;
+  const steenrij=oud?steen:licht,dak=brug||paal?'dcdedc':kerk?'555861':hotel?'959ba1':lei[nr%lei.length];
+  const gevel=brug?'eff1f1':paal?'cdd6da':toren?'ad3528':kerk?'9a7062':hotel?'d5a07b':steenrij[nr%steenrij.length];
   for(let i=0;i<t.length;i+=3){
    const A=p[t[i]],B=p[t[i+1]],D=p[t[i+2]];
    const roof=i>=w;
@@ -33501,10 +33510,10 @@ kust15.atlas=(()=>{
    }
    if(roof){
     const vlak=max(A[1],B[1],D[1])-min(A[1],B[1],D[1])<.17;
-    face(A,B,D,null,vlak&&!kerk&&!hotel?plat[nr%plat.length]:dak,vlak?0:17)
+    face(A,B,D,null,vlak&&!kerk&&!hotel&&!brug&&!paal?plat[nr%plat.length]:dak,vlak?0:17)
    }else{
     const ramen=h>4.7&&!toren&&nr!==255328&&nr!==1644879&&nr!==1647057;
-    face(A,B,D,null,gevel,ramen?56:16,ramen?[[nr%7,kerk?6.6:hotel?4.6:3.09],[nr%7,kerk?6.6:hotel?4.6:3.09],[nr%7,kerk?6.6:hotel?4.6:3.09]]:null)
+    face(A,B,D,null,gevel,brug?57:paal?58:ramen?56:16,ramen?[[nr%7,kerk?6.6:hotel?4.6:3.09],[nr%7,kerk?6.6:hotel?4.6:3.09],[nr%7,kerk?6.6:hotel?4.6:3.09]]:null)
    }
   }
  }
@@ -33567,6 +33576,7 @@ kust15.atlas=(()=>{
     const qx=ry*Z-rz*Y,qy=rz*X-rx*Z,qz=rx*Y-ry*X,v=(vx*qx+vy*qy+vz*qz)/det;
     if(v<0||u+v>1)continue;
     const r=(x*qx+y*qy+z*qz)/det;
+    if((o.nr===1644879||o.nr===1647057)&&eyeY+r*vy<6.35)continue;
     if(r>0&&r<afstand){afstand=r;keus=o}
    }
   }
@@ -33631,21 +33641,47 @@ kust15.atlas=(()=>{
      }
     }
    }
-   // Eén watergang per dienende havenkom en een open verbinding met zee.
-   for(const [a,b,w]of [[[-240,297],[229,500],141],[[-177,496],[106,190],133],[[-145,776],[310,292],170],[[-5,717],[221,474],181],[[-449,383],[-116,359],107],[[-150,405],[-263,848],111]]){
-    strook(a,b,w+.6,.025,'53787c',2)
+   // Schuin langs de visafslag. Het midden van de kade tussen
+   // de twee kommen blijft vrij, ook op een 16-bits dieptebuffer.
+   const kommen=[[-252,566,103,191,137],[-27,782,339,417,123]];
+   for(const [x,z,u,v,w] of kommen){
+    const l=hypot(u-x,v-z);
+    local(x,z,atan2(v-z,u-x));
+    quad(l/2,0,l,w+10,.036,'b4a99b',4);
+    quad(l/2,0,l-3,w,.33,'53787c',2);
+    for(const kant of [-1,1]){
+     box(l/2,.27,kant*(w*.5+.35),l,.64,1.3,'838888');
+     for(let q=6;q<l;q+=18){
+      rod([q,.21,kant*(w/2-.6)],[q,2.4,kant*(w/2-.6)],.55,'303439',0,5);
+      rod([q,2.4,kant*(w/2-.6)],[q,2.86,kant*(w/2-.6)],.55,'f5ecde',0,5)
+     }
+    }
+    if(x===-27){
+     for(let j=0;j<7;j++){
+      const a=26+j*68;
+      box(a,.38,16,2.6,.64,89,'b5a590');
+      for(let n=0;n<9;n++)for(const r of [-1,1]){
+       let b=53-n*9.2,L=12+n%4;
+       box(a+L*r*.56,.43,b,L,1.7,4.6,n%3?'e0e3e3':'455363',0,'f7f1e4');
+       box(a+L*r*.56,2.11,b,L*.53,1.2,3.8,'3f5b62',8,'f4f4ef');
+       if((n+j)%3)rod([a+L*r*.61,3,b],[a+L*r*.61,16+n%5,b],.16,'dfdad4',0,4)
+      }
+     }
+    }else{
+     for(let j=0;j<7;j++){
+      const a=61+j*59,b=j%2===0?54:-54;
+      box(a,.39,b,39,4.3,10.6,j%2?'24456b':'8e4a34',0,'c3c0b4');
+      box(a+9,4.61,b,10,5.1,9.1,'f5f0e2');box(a+9,7.23,b,10.6,1.6,9.61,'315766');
+      for(const q of [-1,1])rod([a-6,4,b+4*q],[a-13,17,b+2*q],.341,'dfaf57',0,5)
+     }
+    }
+    local()
+   }
+   for(const [a,b,w]of [[[-455,396],[-190,460],87],[[-210,446],[-63,803],79],[[-88,735],[6,723],69]]){
+    strook(a,b,w,.32,'53787c',2)
    }
    lijn([[-327,388],[-483,396],[-665,604]],14,.35,'5d6366');
    lijn([[-117,183],[-368,190],[-571,315]],12,.34,'635f57');
-   for(let j=0;j<6;j++){
-    const x=-130+j*52,z=772-j*55;
-    strook([x,z],[x-85,z-80],3,.23,'cbb98e');
-    for(let n=0;n<6;n++){
-     local(x-16-n*11,z-n*10+.6,.77);
-     box(0,.13,0,4,.9,11.3,'dae1df');box(0,.99,0,3.7,1.35,6.1,'d4c9b5');
-     rod([0,2,0],[0,16+n%3,0],.115,'eee9da',0,4)
-    }
-   }
    local()
   }));
   onder.push(mesh(()=>{
@@ -33659,13 +33695,17 @@ kust15.atlas=(()=>{
     [16,[[994,-456],[1161,-619],[1293,-768],[1407,-874],[1536,-994],[1688,-1164],[1794,-1274]]],
     [15,[[1222,-877],[1320,-776],[1416,-707],[1526,-658],[1726,-562],[2054,-478],[2415,-423]]],
     [17,[[1577,-978],[1692,-865],[1790,-775],[1984,-682]]],
-    [16,[[136,-50],[275,58],[349,127],[513,254],[718,379]]],
-    [14,[[-15,644],[271,342],[340,271]]],
-    [20,[[461,364],[257,583],[54,817]]]
+    [16,[[187,118],[286,117],[343,123],[450,203],[660,361]]],
+    [14,[[13,660],[255,401],[340,302]]],
+    [20,[[461,364],[257,583],[54,817]]],
+    [13,[[1699,-460],[1782,-504],[1875,-542],[1946,-574],[2042,-605]]],
+    [11,[[1799,-667],[1845,-600],[1875,-542],[1934,-443],[1952,-389]]],
+    [11,[[1622,-553],[1697,-591],[1772,-637],[1846,-665]]],
+    [12,[[1740,-392],[1830,-394],[1937,-428],[2081,-562]]]
    ];
    for(const [n,[w,p]] of wegen.entries()){
     lijn(p,w+3,.029,'c7baac',4);lijn(p,w,.049,n===0?'aa836b':n<4?'8e746a':'67696b',n<4?22:1);
-    if(n>4)lijn(p,.19,.068,'f8f6df');
+    if(n>4)lijn(p,.19,.172,'f8f6df');
     for(let j=1;j<p.length;j++){
      const [a,b]=p[j-1],[c,d]=p[j],l=hypot(c-a,d-b);
      for(let i=0;i<l-9;i+=17.3){
@@ -33683,9 +33723,39 @@ kust15.atlas=(()=>{
     }
    }
    // De lage koppen aan het water. Het reuzenrad is geen BAG-pand.
+   // Vanaf het strand doorzicht onder het wandelgebouw. De kale
+   // BAG-wand reikt anders onder het dek tot het water.
+   const palet=['eca646','df4864','857bc8','dec46f','629fb1','20948c','f1d290','bb5e85'];
+   function dek(x,z,u,v,w){
+    const l=hypot(u-x,v-z);
+    local(x,z,atan2(v-z,u-x));
+    box(l*.5,6.17,0,l,.69,w,'dee1e2',0,'afa293');
+    for(let k=0;k<l;k+=12)for(const kant of [-1,1]){
+     const n=floor(k/12),b=(w*.5-1.42)*kant;
+     rod([k,-1,b],[k,6.35,b],.95,palet[(n+kant+3)%8],0,6);
+     box(k,6.67,b+kant*1.25,.134,1.24,.146,'eff5f5')
+    }
+    for(const kant of [-1,1])box(l*.5,7.82,(w*.5-.17)*kant,l,.149,.21,'f4f6f7');
+    local()
+   }
+   dek(1382,-1159,1161,-1365,18);
+   dek(1161,-1365,1166,-1421,8.4);dek(1159,-1365,1133,-1331,10);
+   dek(1161,-1365,1211,-1378,12.7);
+   for(const [x,z,r]of [[1133,-1331,27],[1166,-1422,13],[1211,-1378,26]]){
+    rod([x,6,z],[x,6.79,z],r,'dbdbd8',0,24);
+    for(let i=0;i<14;i++){
+     const a=i*TA/14,X=x+cos(a)*(r-1.4),Z=z+sin(a)*(r-1.4);
+     rod([X,-1,Z],[X,6,Z],1.16,palet[i%8],0,6)
+    }
+   }
+   // Witte omloop van de toren, gemodelleerd rond de gekarteerde kern.
+   for(let j=0;j<96;j++){
+    const r=t=>[1165.5+cos(t*pi/14)*11.8,11.5+t*.356,-1420+sin(t*pi/14)*11.8];
+    rod(r(j),r(j+1),.78,'f8f4eb',0,5)
+   }
    local(1211,-1378,-.81);
    for(const s of [-1,1]){
-    for(const z of [-3.4,3.4])rod([s*13,1,z],[0,34,0],.65,'f9f8f3');
+    for(const z of [-3.4,3.4])rod([s*13,6.78,z],[0,34,0],.65,'f9f8f3');
     rod([0,34,0],[0,34,s*5],1.42,'f5ede7');
    }
    local(342,88);rod([0,35,0],[0,37.25,0],4.35,'512f2d',0,12);
