@@ -751,6 +751,7 @@ body.gala14 #game>#jury14:not([hidden]),body.gala14 #game>#galaKop14:not([hidden
  #appGrid14{grid-row:1/3;grid-column:2;row-gap:6px;align-content:space-around}
  #terug14{min-height:20px}#rank14{grid-row:2}
  #missie14{bottom:calc(var(--b) + 45px);font-size:12px}
+ body.touch #missie14{bottom:var(--b);max-width:46vw}
  #galaResult14{font-size:20px}#galaKop14{padding:8px 13px}
  #jury14 button{min-height:37px;font-size:13px;padding:0 11px}
  #jury14{bottom:7px;padding:5px}
@@ -758,6 +759,8 @@ body.gala14 #game>#jury14:not([hidden]),body.gala14 #game>#galaKop14:not([hidden
  #app14:not(:has(#appGrid14)) :is(small,p,.tile14,a,#rank14){grid-column:1/-1}
 }
 @media(max-height:355px){#appGrid14 b{width:38px;height:38px;border-radius:12px}#app14 #rank14{padding:9px 11px;min-height:42px}}
+@media(min-width:691px){body.touch #missie14{bottom:var(--b)}}
+@media(max-width:690px){body.touch #missie14{top:calc(var(--t) + 145px);bottom:auto}body.touch #missie14:not([hidden])~#next:not([hidden])~#toast{top:calc(var(--t) + 196px)}}
 </style>
 <div id="missie14" hidden><span id="stand14"></span><button id="stopMissie14" aria-label="Opdracht beëindigen">×</button></div>
 <section id="galaKop14" hidden><small id="galaNaam14"></small><strong id="galaResult14"></strong><span id="galaPunten14"></span></section>
@@ -5253,8 +5256,8 @@ function rocketPakket14(lak,ver){
    face(p(1,a,0),p(1,b,0),[x,y,0],null,zwart,7);
    face(p(1,a,.003),p(1,b,.003),p(.961,b,.003),p(.961,a,.003),rood,7)
   }
-  const punt=(v,u)=>[x+Math.sign(x)*.004,y+straal*u,straal*v*Math.sign(x)];
-  box(x+Math.sign(x)*.005,y-.59*straal,-.337*straal*Math.sign(x),.012,1.21*straal,.151*straal,'b4b9be',9);
+  const punt=(v,u)=>[x+Math.sign(x)*.004,y+straal*u,-straal*v*Math.sign(x)];
+  box(x+Math.sign(x)*.005,y-.59*straal,.337*straal*Math.sign(x),.012,1.21*straal,.151*straal,'b4b9be',9);
   if(!ver)for(let h of [-.284,.284]){
    const q=a=>punt(.57*cos(a)-.184,.284*sin(a)+h);
    for(let j=0;j<9;j++)rod(q((j/9-.5)*pi),q(((j+1)/9-.5)*pi),.009,'b4b9be',9,4)
@@ -17185,7 +17188,7 @@ function hud(){
  $('brand').textContent=riding?boatNames[riding.t]:driving?'':boat?boatNames[boat.t]:at?specs[n.type][0]:'';
  let v=round(abs(speed)*3.6);if(driving||riding){$('velocity').textContent=(speed<-.4?'R ':'')+v;$('fill').style.width=100*v/(driving?specs[driving.type][6]:[94,130,62,49][riding.t])+'%'}
  if(verversLocatie||frameNo%5===0||frameNo<2){verversLocatie=false;$('street').textContent=(riding||swimming())?'Noordzee':onPier(actor.x,actor.z)?'De Pier':opSteiger(actor.x,actor.z)?'Jachthaven · steiger '+String.fromCharCode(65+round((actor.z-490)/70)+(actor.x< -2250?5:0)):walkRoute(actor)?'Boulevard':nearest(actor).r.name;$('zone').textContent=(riding||swimming())?'Scheveningen aan zee':area(actor);$('time').textContent=two(floor(clock))+':'+two(floor(clock*60)%60);$('fps').textContent=round(fps)+' fps';miniMap()}
- let t=target();$('next').hidden=!t;if(t){let z=ang(angleCam+look,atan2(t.z-actor.z,t.x-actor.x)),a=abs(z)>2.52?'Achter je':abs(z)<.31?'Voor je':z<0?'Links':'Rechts';$('next').textContent=goal&&!race&&!riding&&!swimming()?goal.name+' · '+aanwijzing(t):(race?(race.start>0?'Start in '+Math.ceil(race.start):'Poort '+(race.next+1)+'/9 · '+race.elapsed.toFixed(1)+' s'):goal.name)+' · '+a+' · '+round(dist(actor,t))+' m'}
+ let t=target();$('next').hidden=!t;if(t){let z=ang(angleCam+look,atan2(t.z-actor.z,t.x-actor.x)),a=abs(z)>2.52?'Achter je':abs(z)<.31?'Voor je':z<0?'Links':'Rechts';$('next').textContent=goal&&!race&&!riding&&!swimming()&&missie14?.soort!=='sprint'?goal.name+' · '+aanwijzing(t):(race?(race.start>0?'Start in '+Math.ceil(race.start):'Poort '+(race.next+1)+'/9 · '+race.elapsed.toFixed(1)+' s'):goal.name)+' · '+a+' · '+round(dist(actor,t))+' m'}
 }
 let frames=0,windowStart=0;
 function tick(now){
@@ -17933,7 +17936,9 @@ function kelderBeeld13(){
   let groot=k.overzicht,d=groot?12.36:clamp(zoomCar,4.46,10.6)*(canvas.width<canvas.height?1.27:1);
   eyeY=groot?6.42:clamp(specs[k.i][4]*.6+sin(.158+pitch)*d,.48,6.74);
   eyeX=-cos(look)*d;eyeZ=-sin(look)*d;viewAngle=look;
-  tilt=atan2((groot?1.4:specs[k.i][4]*.46)-eyeY,d)-(innerHeight<540?.083:.043);
+  const plaat=k.werk&&k.blad===2&&!groot;
+  const doel=groot?1.4:plaat?min(.59,specs[k.i][4]*.36):specs[k.i][4]*.46;
+  tilt=atan2(doel-eyeY,d)-(innerHeight<540?.083:.043);
   sunPos();verversLak();reflectionLive=false;
   if(pref.quality>0){
    const w=round(canvas.width*.58),h=round(canvas.height*.58);
@@ -18209,7 +18214,7 @@ function werkZicht14(voor,dichtbij=false){
  if(!kelder13)return;
  kelder13.overzicht=false;orbit=false;
  look=voor?pi:0;pitch=dichtbij?-.098:.015;
- zoomCar=dichtbij?4.46:5.38;
+ zoomCar=dichtbij?max(4.8,specs[tuneAuto14().type][2]*.5+2.89):5.9;
  $('draai13').textContent='Draaien';$('garageAlles13').textContent='Overzicht'
 }
 function toonWerk14(){
@@ -19227,8 +19232,8 @@ function opWeg13(p){
  if(studio)endPhoto();
  setMenu('');stopSpel13();race=goal=null;
  const type=p.type??10;
- let c=autoInHal13(type);
- if(c.geheim!=null||c.meeting)c=cars.find(q=>q.type===type&&q.geheim==null&&!q.meeting&&!q.wreck)||c;
+ let c=p.gekozen||autoInHal13(type);
+ if(!p.gekozen&&(c.geheim!=null||c.meeting))c=cars.find(q=>q.type===type&&q.geheim==null&&!q.meeting&&!q.wreck)||c;
  maakStartVrij(c,p);enter(c.id);
  if(!driveTo(p))resetCar();
  clock=p.uur??17.5;pref.weather=p.weer??5;beginWeer();$('choice_weather').value=pref.weather;
@@ -20068,8 +20073,8 @@ function scoreConcours14(c){
  return [ontwerp,stijl,signatuur]
 }
 function startConcours14(){
- const type=driving?.type??18;
- opWeg13({...podium14,type,uur:17.92,weer:5});
+ const type=driving?.type??18,gekozen=driving;
+ opWeg13({...podium14,type,gekozen,uur:17.92,weer:5});
  // De eigen auto rijdt bij afsluiten vanaf de boulevard weg.
  const i=driving.id;
  studio=true;orbit=false;speed=0;look=0;pitch=0;zoomCar=6.8;updateSound();
@@ -20099,10 +20104,11 @@ function stapConcours14(dt){
 }
 function cameraConcours14(){
  const g=gala14,t=g.t,portret=canvas.width<canvas.height,stand=g.stand;
- const a=(stand===2?-pi/2:stand===1?.34:pi/2)+look+.19*sin(t*.236);
- const d=clamp(zoomCar*(stand===1?1.53:stand===2?1.43:1)*(portret?1.45:1),4.6,26);
+ // Houd de hoge camera tussen de vlaggenmasten, ook in staand beeld.
+ const a=(stand===2?-pi/2:stand===1?.075:pi/2)+look+(stand===1?.074:.19)*sin(t*.236);
+ const d=clamp(zoomCar*(stand===1?1.15:stand===2?1.43:1)*(portret?1.45:1),4.6,26);
  eyeX=actor.x-d*cos(a);eyeZ=actor.z-d*sin(a);
- eyeY=vloerShow14+max(.53,(stand===1?6.64:stand===2?3.39:1.55)+d*sin(pitch)+.24*sin(t*.41));
+ eyeY=vloerShow14+max(.53,(stand===1?8.27:stand===2?3.72:1.55)+d*sin(pitch)+.24*sin(t*.41));
  viewAngle=a;tilt=atan2(vloerShow14+specs[driving.type][4]*.51+.185-eyeY,d)+(stand===0?.049:0)
 }
 function tekenConcours14(){
@@ -20312,7 +20318,34 @@ function pakEditie14(i){
  maakStartVrij(c,plek);enter(c.id);if(!driveTo(plek))resetCar();
  verversLocatie=true
 }
-const poortMesh14=[];
+const poortMesh14=[],schuiven14=[];
+function mechaniek14(m,d){
+ const i=m.i,p=m.p,lift=i===1||i===3;
+ const v=zachteHelling((39-d)/25),y=elevation(p.x,p.z)+.087;
+ if(!schuiven14[i])schuiven14[i]=mesh(()=>{
+  if(lift){
+   box(0,0,0,5.75,.174,3.19,'292c3a',7);
+   for(let s of [-1,1]){
+    box(0,.177,1.43*s,5.7,.018,.064,p.rand,35);
+    for(let j=0;j<16;j++)box(j*.34-2.56,.185,1.24*s,.2,.018,.22,j%2?'19171c':'ffb325')
+   }
+  }else{
+   for(let j=0;j<12;j++){
+    const k=i===0?'8e6045':i===2?'75808d':'384f63';
+    box(0,.04+j*.214,0,.076,.206,3.18,k,i===4?8:7)
+   }
+   box(-.017,.012,0,.142,.085,3.27,p.rand,35);
+   for(let s of [-1,1])box(0,0,1.45*s,.094,2.59,.074,i===0?'3b2c2a':'131b2c',7)
+  }
+ });
+ if(lift){
+  const h=(1-v)*1.39;
+  draw(schuiven14[i],p.x,p.z,p.a,y+h);
+  if(h>.04)draw(getCar({type:p.type,paint:p.lak,trim:2},true),p.x,p.z,p.a,y+h+.19)
+ }else if(v<.999){
+  for(let s of [-1,1])draw(schuiven14[i],p.x+cos(p.a)*s*2.849,p.z+sin(p.a)*s*2.849,p.a,y+2.63*v,1-v)
+ }
+}
 function zoekPlek14(i){
  if(poortMesh14[i])return poortMesh14[i];
  const p=verborgen14[i],licht=p.rand,hout=i===0?'825a43':i===2?'454947':'213746';
@@ -20339,6 +20372,7 @@ function tekenMissie14(){
   if(dist(actor,p)<170){
    const y=elevation(p.x,p.z);
    draw(zoekPlek14(m.i),p.x,p.z,p.a,y+.073);
+   mechaniek14(m,dist(actor,p));
    draw(munt13,p.x,p.z,tm*1.54,y+4.81+sin(tm*3)*.21)
   }
  }
