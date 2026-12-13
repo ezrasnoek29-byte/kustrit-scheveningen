@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kustrit — Scheveningen · 0.9.0</title><style>
+<title>Kustrit — Scheveningen · 0.10.0</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -112,10 +112,22 @@ body.photo #game>#opname:not([hidden]){display:grid!important}
 #fotoInfo{margin-right:8px}
 @media(max-width:700px){#opname{right:calc(var(--r) + 102px)}#fotoInfo{display:none}#modelTag{max-width:calc(100vw - var(--r) - var(--l) - 155px)}}
 @media(max-width:365px){#modelTag small{font-size:8px}#modelTag b{font-size:13px}}
+body.photo #game>#deelAuto:not([hidden]){display:block!important}
+#deelAuto{position:absolute;right:var(--r);top:var(--t);background:#091622e8;font-size:14px;min-width:135px;border:1px solid #fff3;padding:0 12px}
+#configUrl{position:absolute;right:0;top:calc(100% + 6px);width:min(375px,85vw);padding:10px;border-radius:10px;user-select:text;-webkit-user-select:text;font-size:16px;touch-action:auto}
+@media(max-width:700px){#deelAuto{font-size:11px;min-width:96px;padding:0 4px}}
+body.photo #game>#halPaneel:not([hidden]){display:flex!important}
+#halPaneel{position:absolute;right:var(--r);top:calc(var(--t) + 55px);gap:6px}
+#halPaneel button{min-height:39px;background:#091622e8;border:1px solid #fff3;font-size:14px;padding:7px 13px;border-radius:14px}
+#lichtstand:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--accent);box-shadow:0 0 11px var(--accent)}
+#salonOpen:before{content:"";display:inline-block;vertical-align:1px;border-radius:50%;border:2px solid currentColor;width:11px;height:5px;margin-right:8px}
+@media(max-height:500px){#halPaneel{top:calc(var(--t) + 46px)}#halPaneel button{min-height:36px;font-size:12px;padding:6px 11px}}
+@media(max-width:700px){#halPaneel{top:calc(var(--t) + 82px)}#halPaneel button{font-size:12px}}
 </style></head>
 <body>
 <canvas id="scene"></canvas><canvas id="rain" hidden width="975" height="590"></canvas><div id="shade"></div>
-<div id="game"><div id="modelTag" hidden><small id="modelDetails"></small><b id="modelName"></b></div>
+<div id="game"><button id="deelAuto" hidden>Kopieer autolink</button><div id="modelTag" hidden><small id="modelDetails"></small><b id="modelName"></b></div>
+<div id="halPaneel" hidden><input hidden id="configUrl" aria-label="Kopieer de autolink" readonly><button id="binnen">Fotohal</button><button id="lichtstand" title="Wissel het licht in de fotohal" hidden>Parel</button></div>
 <div id="showcase" hidden>
 <div><button id="prevModel" aria-label="Vorig model">‹</button><button id="nextModel" aria-label="Volgend model">›</button></div>
 <div id="angles"><button id="orbitCam">360°</button><button id="hoekCam" aria-label="Schuin van voren">¾</button><button id="frontCam">Voor</button><button id="sideCam">Zij</button><button id="backCam">Achter</button></div>
@@ -136,10 +148,10 @@ body.photo #game>#opname:not([hidden]){display:grid!important}
 <div id="overlay" hidden><div id="panel"><header><h1>Kust<i>rit</i></h1><div class="tabs"><button id="mapTab">Kaart</button><button id="fleetTab">Auto’s</button><button id="wheelTab">Actie</button><button id="helpTab">Spel</button></div><button id="close" aria-label="Verder spelen">Verder</button></header>
 <div id="content">
 <section id="mapPage"><div id="startStrip"><label for="ritselect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5l6-2 6 2 6-2v14l-6 2-6-2zM9 3v14m6-12v14"/></svg>Snelle rit</label><select id="ritselect" aria-label="Kies een rit"></select><button id="ritStart">Start rit <span>→</span></button><button id="ritDeel" hidden>Deel rit</button></div><div id="mapspace"><div><canvas id="big" width="1100" height="750"></canvas><div class="note" id="location"></div><small style="display:block;text-align:center;text-transform:none;letter-spacing:0;font-size:11px;margin:4px">Spelkaart · <a style="color:#a7cedd" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap-bijdragers</a></small><div class="actions"><button id="travel" class="gold">Ga erheen</button><button id="route">Route</button><button id="unroute">Wis doel</button></div><p class="note">Kies een plek en tik op Route om de gele lijn te volgen. Via Ga erheen sta je er meteen.</p><button id="vergelijk">Vergelijk met de video's ↗</button></div><div id="list"></div></div></section>
-<section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div class="actions"><button id="viewFleet" class="gold">360° showroom</button></div><div id="fleet"></div></section>
+<section id="fleetPage" hidden><h2 id="collection"></h2><p class="note">300 auto’s · 20 per model. Kies een model om direct in het dichtstbijzijnde exemplaar te stappen.</p><div class="actions"><button id="salonOpen" class="gold">Fotohal</button><button id="viewFleet">360° buiten</button></div><div id="fleet"></div></section>
 <section id="wheelPage" hidden><div id="ring"></div><center class="note">Kies een effect · onbeperkt beschikbaar</center></section>
-<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.9.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
-<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.9.0<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
+<section id="helpPage" hidden><div id="instructions"><section class="config"><small>Scheveningen · 0.10.0</small><h2>Wereld en beeld</h2><label>Beeldkwaliteit<select id="choice_quality"></select></label><label>Weer<select id="choice_weather"></select></label><label>Voetgangers<select id="choice_crowd"></select></label><label>Botsingen<select id="choice_impact"></select></label><label><span id="clockMark">Tijd</span><input id="hours" type="range" min="0" max="95" step="1"></label><div class="actions"><button class="gold" id="portStart">Havenrit</button><button id="tryJump">Schans</button><button id="tryDeck">Oprit Kurhaus</button><button id="tryWalk">Wandelzone</button><button id="firstSpot">Strandweg</button><button id="switchTouch">Aanraakbediening</button></div></section><section class="config"><small>Garage</small><h2 id="editcar">Mijn auto</h2><label>Rijmodus<select id="choice_mode"></select></label><label>Lak<input id="carPaint" type="color" aria-label="Lakkleur"></label><label>Velgen<select id="carTrim"><option value="0">Origineel</option><option value="1">Zwart</option><option value="2">Brons</option></select></label><label>Sneller optrekken<input type="checkbox" id="engineTune"></label><div class="actions"><button id="replayLast">Herhaal botsing</button><button class="gold" id="inspect">Bekijk auto</button><button id="photo">Fotomodus</button></div></section><section class="config"><small>Personage</small><h2>Jouw stijl</h2><label>Stijl<select id="choice_style"></select></label><label>Huid<select id="choice_skin"></select></label><label>Haar<select id="choice_hair"></select></label><label>Bovenkleding<select id="choice_top"></select></label><label>Broek<select id="choice_pants"></select></label></section><section><small>Noordzee</small><h2>Ga het water op</h2><p>Loop het water in om te zwemmen of kies een vaartuig. Stuur en geef gas zoals in een auto. Met F of Zwemmen stap je af.</p><div class="actions"><button id="board0">Jetski</button><button id="board1">Speedboot</button><button id="board2">Motorjacht</button></div></section><section><small>Vrij spelen</small><h2>Jouw rit in Scheveningen</h2><p id="controlsText"></p><p class="note">Ontdek 30 plekken en 15 autotypes. Je blijft ongedeerd. Botsingen beschadigen je auto niet. Met Herstel decor zet je alle geparkeerde auto’s en gevels terug. De spelwereld is van jou. Je verzameling en beste rit worden lokaal bewaard.</p><div class="actions"><button id="reset">Terug op de weg</button><button id="repair">Herstel decor</button><button id="display">Toon fps</button><button id="day">Nieuw daglicht</button><button id="goud">Gouden uur na regen</button></div></section>
+<section><small>Tijdrit</small><h2>Langs de kust</h2><p>Start bij de Pier en rijd via de haven terug naar het strand. Passeer negen poorten. Na je eerste ronde zie je je eigen record als een turquoise spookauto.</p><p id="best"></p><div class="actions"><button class="gold" id="raceBtn">Start tijdrit</button><button id="share" hidden>Kopieer speellink</button></div><input id="shareurl" aria-label="Speellink" readonly hidden style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;font-size:16px;user-select:text;-webkit-user-select:text"><p class="note">Kustrit · Scheveningen · 0.10.0<br>Vrij vormgegeven straten en automodellen. Inspiratie voor bezienswaardigheden van DenHaag.com. De kaart is voor het spel ontworpen.</p></section>
 <section class="config" id="beelden">
 <small>18 films · 63 startpunten</small><h2>Vergelijk met de video's</h2>
 <p>Kies een straat, auto of techniek en start de bijbehorende rit. De YouTube-link opent het gebruikte fragment. De straten zijn in de game breder en de afstanden aangepast.</p>
@@ -235,6 +247,18 @@ void main(){
  }
  gl_FragColor=vec4(mix(c,vec3(.46,.538,.61)*(.31+sun.w*.7),climate.z*.8+climate.x*.18),1.);
 }`);
+// Eén scharnier in de modelruimte, gedeeld door de reflectie en het zonlicht.
+const luchtremGLSL=`uniform vec3 aero;
+void beweegBlad(inout vec3 p,inout vec3 nrm,float groep){
+ if(aero.x>.5&&(groep==-3.||groep==-2.)){
+  float t=groep==-3.?1.:smoothstep(.8,1.013,p.y);
+  mat2 r=mat2(aero.x,aero.y,-aero.y,aero.x);
+  vec2 pivot=vec2(-2.274,1.012);
+  p.xy=mix(p.xy,pivot+r*(p.xy-pivot)+vec2(0.,aero.z),t);
+  nrm.xy=mix(nrm.xy,r*nrm.xy,t);
+ }
+}
+`;
 const world=program(`
 attribute vec3 a,n,rgb,attr;
 uniform vec3 eye,fw,up,rt,shift;
@@ -243,8 +267,10 @@ uniform vec3 climate;
 uniform float scaleY;
 uniform vec4 steer,veer;
 varying vec3 P,N,C,A;
+`+luchtremGLSL+`
 void main(){
  vec3 point=a,norm=n;
+ beweegBlad(point,norm,attr.z);
  float materiaal=mod(attr.x,64.);
  if(materiaal==13.){
   mat2 spinRim=mat2(rim.x,rim.y,-rim.y,rim.x);
@@ -875,8 +901,10 @@ function setupDepth(){
  depthMap=gl.createFramebuffer();if(!depthMap)return;
  if(!shadeProgram){
  shadeProgram=program(`attribute vec3 a,attr;varying vec3 mat; uniform vec3 shift; uniform vec2 rot,spin,bank; uniform vec4 region;
+`+luchtremGLSL+`
  void main(){mat=attr;
- vec3 v=a;
+ vec3 v=a,basis=vec3(0.,1.,0.);
+ beweegBlad(v,basis,attr.z);
  v.yz=vec2(dot(v.yz,bank),dot(v.yz,vec2(-bank.y,bank.x)));
  v.xy=vec2(dot(v.xy,vec2(spin.x,-spin.y)),dot(v.xy,spin.yx));
  vec3 p=vec3(v.x*rot.x-v.z*rot.y,v.y,v.x*rot.y+v.z*rot.x)+shift;
@@ -1081,7 +1109,7 @@ function finishFrame(){
   gl.useProgram(p.p);gl.uniform1i(p.original,3);gl.uniform2f(p.pixel,1/w,1/h);
   if(i){
    gl.bindTexture(gl.TEXTURE_2D,glowMap.tex);
-   gl.uniform1i(p.bloom,2);gl.uniform4f(p.film,sunState.day,clamp(1-abs(sunState.y)*3),weather()[1],studio?0:clamp((abs(speed)-16)/47))
+   gl.uniform1i(p.bloom,2);if(inHal)gl.uniform4f(p.film,.87,0,0,0);else gl.uniform4f(p.film,sunState.day,clamp(1-abs(sunState.y)*3),weather()[1],studio?0:clamp((abs(speed)-16)/47))
   }
   gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(a)
  }
@@ -1229,7 +1257,7 @@ function plaatwerk(spanten,i,L,w,top,sill,paint){
 }
 // Velg, remschijf en klauw blijven apart, alleen de spaken draaien mee.
 function sportvelg(i,finish,x,R,w,s,at,tirePos){
- const luxe=i===4||i===14,velg=finish===2?'ca934b':finish===1?'20242b':luxe?'c5c6c6':i===7?'b2b9bc':i===3?'43464c':i===0?'191d21':'393d43';
+ const luxe=i===4||i===14,velg=finish===2?'ca934b':finish===1?'20242b':luxe?'c5c6c6':i===7?'b2b9bc':i===3?'43464c':i===0||i===2?'191d21':i===1?'53575f':'393d43';
  const rand=finish===1?'41484f':finish===2?'f2cc89':i===0?'8e9699':'d2d3d4';
  const nr=32;
  function ring(r,t,z,p,c,m){
@@ -1241,7 +1269,7 @@ function sportvelg(i,finish,x,R,w,s,at,tirePos){
  ring(.924,.887,.046,.048,'27292d',0);
  ring(.875,.86,.048,.045,'111317',0);
  ring(.813,.782,.047,.061,velg,9);
- if(i===0||i===3){
+ if(i<=4){
   // Thin diamond-cut outer rim with a deep dark inner barrel.
   ring(.786,.774,.063,.071,rand,9);
   ring(.774,.747,.071,.071,velg,9)
@@ -1276,6 +1304,42 @@ function sportvelg(i,finish,x,R,w,s,at,tirePos){
    spoke(a,b,back(b),back(a),'171b22');
    spoke(c,d,back(d),back(c),'2c313c')
   };
+  if(i===1){
+   // Geslepen dubbele Y-spaken. De twee snijvlakken komen boven de naaf bij elkaar.
+   const v=[.216,.059,.116], w=[.408,.106,.104];
+   for(const s of [-1,1]){
+    const voet=[.173,.054+s*.334,.112],knik=[.367,.09+s*.129,.104];
+    const teen=[.742,.117+s*.369,.077], hiel=[.744,.102+s*.234,.09];
+    const randje=[.742,.108+s*.298,.095],k=[.384,.093+s*.058,.114];
+    spoke(voet,knik,k,v,rand);spoke(v,k,w,[.211,.03,.109],velg);
+    spoke(knik,teen,randje,k,velg);spoke(k,randje,hiel,w,rand);
+    spoke(teen,knik,[.362,.09+s*.142,.071],[.737,.117+s*.372,.064],'191e24')
+   }
+   continue
+  }
+  if(i===2){
+   // Breed Y-profiel met naar binnen geslepen buitenranden.
+   const a=[.16,-.361,.107],b=[.159,.372,.107],k=[.391,.014,.111];
+   spoke(a,[.382,-.327,.104],k,b,velg);
+   spoke(b,k,[.379,.267,.11],[.197,.384,.109],velg);
+   for(const s of [-1,1]){
+    const hak=[.375,s*.294,.107],p=[.741,.056+s*.396,.084],q=[.74,.046+s*.178,.079];
+    spoke(hak,p,q,k,velg);
+    spoke(p,hak,[.389,s*.345,.081],[.743,.053+s*.437,.068],finish===1?'161719':'666c71');
+    spoke(q,k,[.392,.023,.068],[.744,.031+s*.171,.066],'101317')
+   }
+   continue
+  }
+  if(i===4){
+   // Zeven maatvaste vlakken, een smalle dubbele groef en een rustige naaf.
+   const a=[.196,-.41,.103],b=[.751,-.278,.088],c=[.754,.225,.088],d=[.198,.309,.111];
+   const x=[.212,-.024,.123],y=[.751,.057,.102];
+   spoke(a,b,y,x,velg);spoke(x,y,c,d,finish?velg:'a6a9ae');
+   spoke(b,a,[.192,-.425,.093],[.745,-.334,.076],rand);
+   spoke(c,d,[.192,.39,.087],[.751,.266,.074],'42444b');
+   spoke(x,y,[.754,.083,.1],[.212,.018,.122],rand);
+   continue
+  }
   if(i===3){
    // Five twisted blades in smoked alloy. The bright machined ridge widens towards the rim.
    const u=[.139,-.357,.1],v=[.406,-.087,.099],a=[.74,.146,.082],b=[.75,.428,.086],
@@ -1305,6 +1369,13 @@ function sportvelg(i,finish,x,R,w,s,at,tirePos){
   const full=luxe?.211:thin?.059:.104;
   raise([.125,-.33,.092],[.748,twist-full,.088],[.748,twist+full,.085],[.143,.311,.097]);
   if(!thin&&!luxe)raise([.267,-.217,.092],[.746,-.312,.086],[.749,-.143,.083],[.484,.053,.098])
+ }
+ if(i===4){
+  rod(tirePos(.079),tirePos(.121),R*.256,velg,9,28);
+  ring(.255,.222,.121,.13,rand,9);ring(.223,.193,.129,.13,'171921',0);
+  rod(tirePos(.124),tirePos(.136),R*.187,finish?velg:'d6d9dc',9,22);
+  ring(.074,.087,.138,.138,'34353a',0);
+  return
  }
  rod(tirePos(.079),tirePos(.1),R*.201,'13181e',0,14);
  ring(.187,.161,.103,.106,'858b94',9);
@@ -1388,11 +1459,10 @@ function luxeSUV(L,w,paint,line){
  const nacre=paint==='e3e3ed'?'a0a6b3':'383a40';
  const grate='30313b';
  for(const s of [-1,1]){
-  const voor=(x,y,z)=>[L+x,y,s*z*w],achter=(x,y,z)=>[-L-x,y,s*z*w];
+  const voor=(x,y,z)=>[L+x,y,s*z*w];
   const band=(fn,l,r,c=steel,m=9)=>line(l.map(q=>fn(...q)),r,c,m,5);
   const facet=(fn,p,c=paint,m=7)=>face(...p.map(v=>fn(...v)),c,m);
   const f=(pts,c,m)=>facet(voor,pts,c,m);
-  const a=(pts,c,m)=>facet(achter,pts,c,m);
   // Top edge and narrow upright grille surround.
   f([[.075,1.106,0],[.066,1.103,.451],[-.137,1.192,.498],[-.13,1.194,0]]);
   const r=[
@@ -1428,29 +1498,12 @@ function luxeSUV(L,w,paint,line){
    lens(L+.128,.956,t*s*w,.049,.066,'202937',8,16,.008,steel,9,.4);
    lens(L+.136,.962,t*s*w,.023,.038,'9bb0be',9,10,.005,'d8e2e9',10,.62)
   }
-  // Raised glass edge and stepped tailgate.
-  a([[.032,1.03,0],[.024,1.03,.761],[.008,1.175,.773],[.03,1.177,0]]);
-  a([[.046,.814,0],[.038,.82,.71],[.048,1.027,.721],[.064,1.025,0]]);
-  a([[.04,.496,0],[.036,.508,.672],[.043,.805,.708],[.046,.814,0]]);
-  a([[.038,.508,.672],[.031,.509,.914],[.03,1.103,.919],[.023,1.124,.705]]);
-  a([[.16,.294,.001],[.132,.319,.851],[.088,.487,.896],[.153,.452,0]],'25252b',0);
-  a([[.144,.451,0],[.091,.483,.89],[.045,.571,.894],[.051,.558,0]]);
-  a([[.13,.259,.51],[.096,.274,.854],[.06,.418,.905],[.141,.42,.504]],'20232a',0);
-  band(achter,[[.041,1.111,.001],[.046,1.115,.771],[-.215,1.139,.922]],.012);
-  band(achter,[[.066,1.016,0],[.055,1.018,.688],[.043,.559,.676],[.046,.552,0]],.006,nacre,0);
-  band(achter,[[.077,.833,0],[.066,.837,.685]],.013);
-  band(achter,[[.173,.456,0],[.136,.46,.79],[-.126,.463,.981]],.013);
-  band(achter,[[.124,.475,.602],[.094,.496,.873]],.009,red,10);
-  band(achter,[[.091,.29,.854],[-.155,.288,.978],[-.388,.266,.977]],.015);
-  band(achter,[[.131,.199,.497],[.125,.195,0]],.011);
   // Lower door scallop and chrome rocker.
   for(let y of [.322,.549]){
    const z=y===.322?1.007:1.018;
    line([[-1.061,y,s*z],[-.4,y-.012,s*z],[.419,y-.012,s*z],[1.056,y,s*z]],.009,steel,9,5)
   }
  }
- box(-L-.076,.842,0,.02,.066,.061,grate);
- box(-L-.089,.848,0,.012,.053,.04,steel,9);
  box(L+.139,.303,0,.031,.148,.546,ink);
  autoplaten(L+.162,.318,4,1)
 }
@@ -1524,7 +1577,7 @@ function maranelloDek(L,w,c,s){
 // Split the arch into a rubber return, a narrow shoulder and a painted
 // surface. The normals interpolate along the entire opening.
 function wielboog(model,s,R,pt,c){
- const laag=model===3;
+ const laag=model===3||model===1;
  const z=[-.097,.019,.035,.035,.027,-.026];
  const dr=[.012,.012,.028,laag?.037:.067,laag?.058:.082,laag?.074:.097];
  const ny=[-.82,-.57,-.083,.016,.49,.882],n=26;
@@ -1542,7 +1595,7 @@ function wielboog(model,s,R,pt,c){
   const B=profiel(j);
   for(let k=0;k<z.length-1;k++){
    const t=[A[k],B[k],B[k+1],A[k+1]];
-   const kolor=k<2?'10151b':!laag&&k<4?'151b20':c;
+   const kolor=k<2?'10151b':!laag&&model!==4&&k<4?'151b20':c;
    face(...t.map(u=>u[0]),kolor,k===0?0:7,null,t.map(u=>u[1]))
   }
   A=B
@@ -1614,7 +1667,8 @@ function tailor(i,L,w,H,top,bw,paint,roof,bottom,rr,low,screenFront,roofRear,roo
   let t=q/nt,u=(q+1)/nt;
   for(let j=0;j<nt;j++){
    let k=j*2/nt-1,f=k+2/nt;
-   face(topPt(t,k),topPt(t,f),topPt(u,f),topPt(u,k),roof,7,null,[crown(t,k),crown(t,f),crown(u,f),crown(u,k)])
+   const pano=!low&&(i===2||i===4)&&q>=2&&q<=8&&j>=1&&j<=8;
+   face(topPt(t,k),topPt(t,f),topPt(u,f),topPt(u,k),pano?glass:roof,pano?8:7,null,[crown(t,k),crown(t,f),crown(u,f),crown(u,k)])
   }
  }
  for(const s of [-1,1]){
@@ -1647,6 +1701,9 @@ function tailor(i,L,w,H,top,bw,paint,roof,bottom,rr,low,screenFront,roofRear,roo
 
 // Rear fascias. Local X runs from tail to bonnet.
 function tailFinish(i,L,w,sill,top,tail,paint,line,low){
+ if(i===1&&!low)return chironAchter(L,w,paint,line);
+ if(i===2&&!low)return rsqAchter(L,w,paint,line);
+ if(i===4&&!low)return royalAchter(L,w,paint,line);
  if(i===0&&!low)return urusAchter(L,w,paint,line);
  if(i===3&&!low)return maranelloAchter(L,w,paint,line);
  const X=-L-.093,rr=i===4||i===14,coupe=i===14,hi=sill+.115;
@@ -1798,6 +1855,9 @@ function lowerValance(i,L,w,sill,paint,rr,low){
 }
 
 function tailLamps(i){
+ if(i===1)return [.682,.724];
+ if(i===2)return [.983,.706];
+ if(i===4)return [1.004,.869];
  if(i===3)return [.658,.631];
  if(i===0)return [.892,.69];
  const H=coach[i][5]*(specs[i][4]<1.26?.755:.78);
@@ -1995,6 +2055,446 @@ function urusAchter(L,w,c,line){
  box(-L-.136,.73,0,.018,.018,.238,'d5caaa',9);
  box(-L*.879,1.076,0,.079,.045,w*1.644,ink);
  rod([-L*.892,1.141,-.392],[-L*.84,1.184,.276],.012,'141419',0,5)
+}
+
+// De tweekleurige Chiron heeft een afzonderlijke donkere staart. De rand
+// van de luchtuitlaat, de lichtstrip en de diffuser volgen dezelfde spanten.
+function chironAchter(L,w,paint,line){
+ const carbon='141820',grijs='343943';
+ const spant=[
+  // z      x      lip   bodem voor  schort gaas  led   sluit  dek   kap
+  [0,      .122, .064, .112, .306, .342, .386, .659, .709, .798, .838],
+  [.152,   .121, .064, .112, .306, .342, .385, .659, .709, .798, .836],
+  [.254,   .119, .068, .12,  .302, .341, .384, .659, .709, .796, .829],
+  [.31,    .118, .071, .124, .282, .34,  .382, .659, .709, .795, .826],
+  [.403,   .113, .067, .116, .23,  .339, .379, .659, .709, .794, .825],
+  [.528,   .105, .069, .109, .204, .332, .372, .659, .71,  .791, .825],
+  [.674,   .092, .083, .119, .206, .306, .351, .659, .711, .796, .831],
+  [.776,   .074, .099, .124, .218, .288, .327, .659, .711, .804, .838],
+  [.847,   .048, .118, .132, .232, .277, .339, .659, .714, .803, .834],
+  [.886,   .021, .126, .143, .251, .287, .392, .661, .729, .8,  .824],
+  [.913,  -.006, .134, .157, .269, .336, .504, .668, .73,  .795, .819],
+  [.94,   -.05,  .151, .184, .288, .359, .579, .68,  .729, .785, .812],
+  [.965,  -.123, .151, .197, .299, .376, .597, .688, .739, .782, .81 ],
+  [.983,  -.19,  .168, .209, .306, .385, .625, .705, .75,  .792, .823],
+  [.998,  -.273, .192, .229, .319, .395, .643, .716, .754, .794, .813],
+  [1.005, -.388, .211, .25,  .341, .426, .665, .714, .766, .783, .796]
+ ];
+ const lagen=[[.055,-.6],[.057,.7],[.001,.4],[.015,.21],[-.039,.53],[-.046,0],[.012,-.34],[-.023,.53],[-.205,2.3]];
+ const lak=(j,k)=>{
+  if(k===1)return [grijs,7];
+  if(k===2||k===3&&j<=3)return ['0b0f15',0];
+  if(k===4&&j<11)return ['1e232b',7];
+  if(k===5&&j<11)return ['464950',30];
+  if(k===6&&j<11)return ['220e14',7];
+  return [carbon,7]
+ };
+ // De uitlaat heeft een afgerond schild met een vlakke bovenzijde. De
+ // vier openingen staan dieper dan de geborstelde, schuin geslepen rand.
+ const vorm=[[-.199,.116],[.199,.116],[.217,.121],[.251,.153],[.278,.228],[.276,.256],[.259,.277],[.235,.286],[-.235,.286],[-.259,.277],[-.276,.256],[-.278,.228],[-.251,.153],[-.217,.121]];
+ const ring=(k,x)=>vorm.map(([z,y])=>[-L-x+.13*(.2-y),.2+k*(y-.2),z*k]);
+ function band(a,b,c,m=0){
+  for(let j=0;j<a.length;j++){
+   const k=(j+1)%a.length;
+   face(a[j],a[k],b[k],b[j],c,m)
+  }
+ }
+ band(ring(1.15,.102),ring(1.077,.17),carbon,7);
+ band(ring(1.077,.17),ring(1,.214),'484f5b',9);
+ band(ring(1,.214),ring(.937,.222),'a5aeb4',9);
+ band(ring(.937,.222),ring(.848,.222),'cbcecc',9);
+ band(ring(.848,.222),ring(.82,.17),'252a31',0);
+ lens(-L-.164,.202,0,.084,.255,'05070b',0,20,0,ink,0,.427);
+ for(const s of [-1,1]){
+  const p=(u,y,v)=>[-L-u,y,v*w*s];
+  const start=verts.length;
+  const baan=achterHuid(L,w,s,spant,lagen,lak);
+  // Fijn gaas in de brede opening. De uv blijft doorlopen over de middenas.
+  for(let j=start+9;j<verts.length;j+=12)if(verts[j]===30){
+   verts[j+1]*=1.53;verts[j+2]*=1.53
+  }
+  const strip=(rij,c,m=7)=>face(...rij.map(a=>p(...a)),c,m);
+  // Een smalle lichtgeleider met een heldere kern. Het einde
+  // vormt een korte boog die terugloopt langs het bovenste deel van de grille.
+  const led=[
+    [.159, .682,0],[.155,.682,.28],[.146,.682,.49],[.131,.682,.674],
+    [.11,.682,.776],[.085,.682,.848],[.071,.682,.876],[.065,.678,.891],
+    [.062,.667,.901],[.061,.652,.902],[.062,.64,.895],[.066,.633,.883],
+    [.08,.63,.847],[.104,.63,.776],[.114,.63,.72]
+  ];
+  const rand=(i,r,d)=>{
+   const [u,y,v]=led[i],a=led[max(0,i-1)],b=led[min(led.length-1,i+1)];
+   const dy=b[1]-a[1],dz=w*(b[2]-a[2]),k=r/hypot(dy,dz);
+   return p(u+d,y+dz*k,v-dy*k/w)
+  };
+  // De donkere behuizing sluit aan op de achterwand. De buitenste bocht
+  // heeft een kleinere straal om de beide uiteinden uit elkaar te houden.
+  const lagenLed=[[-.024,-.099],[-.024,-.012],[-.019,.001],[-.012,.004],[-.005,.007],[.005,.007],[.012,.004],[.019,.001],[.024,-.012],[.024,-.099]];
+  const bak=led.map((_,j)=>lagenLed.map(([r,d])=>rand(j,r*(j<7?1:.783),d)));
+  for(let j=1;j<led.length;j++)for(let k=1;k<lagenLed.length;k++){
+   const a=bak[j-1],b=bak[j],f=abs(k-5);
+   face(a[k-1],b[k-1],b[k],a[k],f===0?'ff5f62':f===1?'ff1426':f===2?'b90619':f===3?'710615':'1c0c14',f<2?10:f===3?7:0)
+  }
+  const tip=bak.at(-1);
+  for(let j=0;j<4;j++)face(tip[j],tip[j+1],tip[8-j],tip[9-j],'350b14',0);
+  line(baan(0,11,7,.004),.005,'07080d',0,4);
+  line(baan(0,9,3,.005),.007,grijs,7,4);
+  line(baan(3,8,1,.007),.007,paint,7,4);
+  // Lamellen volgen de oplopende vloer onder de gaasopening.
+  for(const [z,d,h] of [[.305,.198,.31],[.429,.177,.276],[.566,.157,.256],[.688,.139,.237],[.788,.111,.226]]){
+   const y=.059+.193*(z-.305)**2;
+   strip([[d,y,z],[d-.027,h,z],[-.216,h+.062,z],[-.303,.064,z]],'0a0d11',0);
+   strip([[d,y,z],[d-.027,h,z],[d-.034,h,z+.017],[d-.004,y,z+.017]],grijs);
+   strip([[d-.004,y,z+.017],[d-.034,h,z+.017],[-.216,h+.062,z+.017],[-.303,.064,z+.017]],ink,0)
+  }
+  strip([[.176,.066,0],[.132,.116,.848],[-.381,.145,.878],[-.296,.07,0]],ink,0);
+  for(const [z,r] of [[.056,.048],[.161,.044]]){
+   lens(-L-.186,.203,z*s,r,r*.98,'050508',0,14,.005,'454c53',9,.68);
+   lens(-L-.19,.203,z*s,r*.706,r*.746,'050508',0,14,.004,'252936',0,.68)
+  }
+  const voetStart=verts.length;
+  // Draagt het uitgeschoven vleugelblad op twee schuin verzette steunen.
+  strip([[-.296,.79,.401],[-.114,.793,.401],[.047,1.016,.465],[-.049,1.014,.465]],grijs);
+  strip([[-.114,.793,.401],[-.114,.793,.439],[.047,1.016,.501],[.047,1.016,.465]],ink);
+  strip([[-.296,.79,.439],[-.114,.793,.439],[.047,1.016,.501],[-.049,1.014,.501]],'13171c');
+  strip([[-.296,.79,.401],[-.296,.79,.439],[-.049,1.014,.501],[-.049,1.014,.465]],ink);
+  const bladStart=verts.length;
+  const vleugel=(z)=>{
+   const x=.022-.196*z**3,y=1.021+.06*z**4;
+   return [[x-.218,y-.026,z],[x-.19,y-.034,z],[x+.073,y-.016,z],[x+.105,y+.018,z],[x+.101,y+.029,z],[x-.105,y+.002,z],[x-.202,y-.004,z]].map(a=>p(...a))
+  };
+  const v=[0,.185,.364,.481,.599,.708,.764,.807,.85,.885,.91,.93].map(vleugel);
+  for(let n=1;n<v.length;n++)for(let j=0;j<7;j++){
+   const q=(j+1)%7;
+   face(v[n-1][j],v[n-1][q],v[n][q],v[n][j],j===3?grijs:carbon,j===1?0:7)
+  }
+  const eind=v.at(-1);
+  for(let j=2;j<7;j++)face(eind[0],eind[j-1],eind[j],null,carbon,7);
+  // Geef blad en stangen een apart label voor de rij- en schaduwcamera.
+  for(let k=voetStart;k<verts.length;k+=12)verts[k+11]=k<bladStart?-2:-3;
+  // Onder de achterruit ligt het motordek. Twee gefreesde deksels op een
+  // verzonken zwart paneel, omzoomd met het gaas van de koelluchtuitlaten.
+  const dek=[
+   // x     bovenzijde  breedte van de uitsparing
+   [-1.054,1.077,.336],[-1.244,.998,.368],[-1.503,.915,.389],
+   [-1.724,.875,.406],[-1.918,.851,.393],[-2.056,.847,.345]
+  ];
+  const profiel=([x,y,z])=>[
+   [x,y+.023,0],[x,y+.003,.043],[x,y,.228],[x,y-.001,z],
+   [x,y+.039,z+.029],[x,y+.046,z+.101],[x,y-.008,z+.176],[x,y-.088,z+.204]
+  ].map(([u,h,k])=>[u,h,k*s]);
+  const banen=dek.map(profiel);
+  for(let j=1;j<banen.length;j++)for(let k=1;k<8;k++){
+   const a=banen[j-1],b=banen[j],pts=[a[k-1],b[k-1],b[k],a[k]];
+   if(k===3)face(...pts,'45494e',30,pts.map(([x,y,z])=>[x,z]));
+   else face(...pts,k===2?'090c11':carbon,k===2?0:7)
+  }
+  for(const n of [0,banen.length-1]){
+   const rij=banen[n];
+   for(let j=1;j<rij.length;j++){
+    const a=rij[j-1],b=rij[j];
+    face(a,b,[b[0],b[1]-.112,b[2]],[a[0],a[1]-.112,a[2]],ink,0)
+   }
+  }
+  for(let n=1;n<=4;n++){
+   const a=dek[n],b=dek[n+1];
+   const pt=(q,y,z)=>[mix(a[0],b[0],q),mix(a[1],b[1],q)+y,s*z];
+   const rand=n===4?.765:1;
+   face(pt(0,.038,.067),pt(rand,.038,.067),pt(rand,.038,.217),pt(0,.038,.217),'888b90',9);
+   for(const z of [.067,.217])face(pt(0,.038,z),pt(rand,.038,z),pt(rand,0,z),pt(0,0,z),'3b4047',7);
+   for(let j=0;j<3;j++){
+    const t=rand*(j+.2)/3;
+    face(pt(t,.043,.082),pt(t+.039,.043,.082),pt(t+.039,.043,.2),pt(t,.043,.2),grijs,0)
+   }
+   if(n===1||n===4){
+    const k=n===1?0:rand;
+    face(pt(k,.038,.067),pt(k,.038,.217),pt(k,0,.217),pt(k,0,.067),grijs,7)
+   }
+  }
+ }
+ // Het kenteken ligt midden op de gaasopening, boven de centrale uitlaat.
+ box(-L-.099,.397,0,.064,.153,.559,ink);
+ autoplaten(-L-.136,.415,1,-1);
+ box(-L-.109,.577,0,.082,.044,.056,ink);
+ lens(-L-.154,.599,0,.032,.05,'292933',7,16,.005,'90959d',9,.67);
+ lens(-L-.16,.601,0,.02,.015,'ccd1d7',9,4)
+}
+
+// Achterzijde RS Q8. Een gemeenschappelijk profiel voor de klep, de
+// verzonken lichtband en de hoekretour houdt de naden ook schuin gesloten.
+function rsqAchter(L,w,paint,line){
+ // Halve breedte, uitsteken voorbij de carrosserie, hoogten in meter.
+ const rijen=[
+ // z      x     voet rand  uitl  lip   naad klep  bord  greep lamp  balk  led   kap   glas
+  [0,    .100,.139,.195,.345,.401,.487,.519,.733,.791,.909,.973,1.02,1.084,1.142],
+  [.242, .099,.139,.195,.345,.401,.487,.519,.733,.791,.909,.973,1.02,1.084,1.141],
+  [.322, .100,.141,.195,.350,.402,.489,.522,.736,.792,.909,.973,1.02,1.084,1.141],
+  [.393, .119,.146,.197,.357,.418,.492,.525,.742,.794,.905,.974,1.021,1.085,1.14],
+  [.471, .123,.154,.199,.364,.424,.496,.534,.759,.801,.893,.974,1.022,1.086,1.139],
+  [.551, .123,.162,.199,.373,.429,.499,.547,.773,.811,.889,.976,1.023,1.087,1.137],
+  [.684, .117,.165,.198,.379,.443,.508,.565,.789,.825,.897,.981,1.026,1.088,1.135],
+  [.773, .103,.171,.198,.387,.453,.516,.576,.801,.841,.904,.986,1.029,1.089,1.133],
+  [.829, .085,.175,.205,.391,.46, .523,.581,.819,.864,.916,.991,1.035,1.091,1.134],
+  [.873, .065,.181,.216,.398,.467,.529,.589,.832,.881,.927,.999,1.04,1.092,1.136],
+  [.91,  .024,.187,.231,.411,.474,.541,.599,.851,.897,.949,1.009,1.048,1.095,1.141],
+  [.942,-.027,.198,.261,.423,.486,.555,.611,.873,.918,.973,1.023,1.061,1.103,1.15],
+  [.965,-.095,.211,.293,.448,.504,.569,.624,.894,.938,.992,1.032,1.073,1.112,1.16],
+  [.985,-.171,.219,.31, .466,.516,.596,.661,.93, .963,1.014,1.05,1.089,1.13,1.167],
+  [.999,-.267,.232,.332,.476,.541,.619,.687,.947,.989,1.035,1.073,1.103,1.14,1.171],
+  [1.006,-.404,.238,.353,.49,.557,.64,.711,.958,1.003,1.048,1.079,1.116,1.143,1.175]
+ ];
+ const profiel=[[.036,-.61],[.058,.11],[.046,.37],[.069,.16],[.058,.46],[.009,.85],[-.01,-.056],[.017,-.48],[.005,-.22],[.009,0],[.027,.29],[.019,.79],[-.157,2.95]];
+ for(const s of [-1,1]){
+  const p=(x,y,z)=>[-L-x,y,w*s*z];
+  const paneel=(a,c,m=7)=>face(...a.map(q=>p(...q)),c,m);
+  const rand=(a,r,c,m=7)=>line(a.map(q=>p(...q)),r,c,m,4);
+  const snede=achterHuid(L,w,s,rijen,profiel,(j,n)=>{
+   if(n===1)return ['262931',7];
+   if(n===2)return j>4&&j<10?['0a0c10',0]:['20232a',30];
+   if(n===3)return ['20242a',0];
+   if(n===9||n===10)return j<=13?['0f1014',7]:[paint,7];
+   if(n===12)return j<9?['15181b',7]:[paint,7];
+   return [paint,7]
+  });
+  // Doorlopende lichtlijn. De hoge rand vouwt rond de flank.
+  // Interpoleer langs de huid zodat de lichtsegmenten nergens zweven.
+  const spoor=(z,h,offset=0)=>{
+   let j=1;while(j<rijen.length-1&&rijen[j][0]<z)j++;
+   const a=rijen[j-1],b=rijen[j],t=(z-a[0])/(b[0]-a[0]);
+   const u=mix(a[1],b[1],t),op=mix(a[11],b[11],t)-.973;
+   return [u+.045+offset,h+op,z]
+  };
+  const strook=(punten,k,m=10,d=0)=>{
+   for(let j=1;j<punten.length;j++){
+    const [z0,lo,hi]=punten[j-1],[z1,l,h]=punten[j];
+    paneel([spoor(z0,lo,d),spoor(z1,l,d),spoor(z1,h,d),spoor(z0,hi,d)],k,m)
+   }
+  };
+  strook([[0,.976,1.006],[.322,.977,1.006],[.393,.935,1.01],[.471,.925,1.022],[.684,.921,1.026],[.829,.924,1.02],[.91,.928,1.016],[.942,.936,1.01],[.965,.95,1.004],[.985,.98,1.002]],'640b16',7);
+  strook([[0,.985,.999],[.322,.985,.999],[.393,.985,1.002],[.551,.99,1.007],[.684,.994,1.01],[.829,.996,1.012],[.873,.996,1.011],[.91,.995,1.009],[.942,.992,1.006],[.965,.988,1.003],[.985,.982,.999],[.999,.977,.994]],'ff2530',10,.009);
+  strook([[.344,.982,.992],[.396,.937,.953],[.471,.932,.943],[.684,.931,.941],[.773,.933,.944],[.829,.936,.948],[.873,.94,.95],[.91,.945,.958],[.942,.955,.969],[.965,.973,.98]],'fc1f29',10,.011);
+  for(let j=0;j<9;j++){
+   const z=.439+.0442*j,y=.951+.003*(j/8);
+   paneel([spoor(z,y,.013),spoor(z+.023,y,.013),spoor(z+.048,.979,.013),spoor(z+.023,.979,.013)],'ff3a31',10)
+  }
+  strook([[.817,.956,.977],[.873,.96,.981],[.91,.963,.984],[.942,.969,.985]],'ff3c35',10,.012);
+  // Naad van de klep, verdiept vlak voor de plaat en licht onder de greep.
+  line(snede(0,6,5,.005),.005,'090c13',0,4);
+  rand([[.131,.565,.684],[.127,.621,.731],[.101,.803,.785],[.117,.909,.792]],.006,'0a0d10',0);
+  rand([[.109,.911,.79],[.134,.977,.712],[.153,1.023,.681],[.136,1.088,.684]],.005,'090c11',0);
+  rand([[.109,.558,0],[.111,.558,.302],[.133,.578,.364],[.135,.766,.441]],.005,'0e1013',0);
+  line(snede(0,9,7,.004),.006,'16171c',0,4);
+  rand([[.124,.771,.124],[.124,.771,.187]],.006,'d3ddeb',11);
+  // De achterruit zit tegen de klep aan. Haar onderste rand steunt op
+  // een zwart paneel tussen het bolle glas en de gelakte bovenzijde.
+  paneel([[-.052,1.122,0],[-.061,1.124,.831],[-.248,1.113,.888],[-.187,1.127,0]],'0c1015');
+  // Reflectoren, hoge bumperrand, donkere diffusor en aflopende ribben.
+  rand([[.166,.403,0],[.176,.416,.31],[.196,.44,.46],[.195,.453,.604],[.176,.469,.774],[.139,.482,.874],[.067,.497,.943],[-.09,.52,.99]],.013,'101319',0);
+  rand([[.204,.465,.553],[.201,.47,.684],[.188,.482,.773],[.169,.489,.829],[.152,.498,.873]],.009,'db2630',10);
+  paneel([[.173,.148,0],[.135,.169,.847],[-.311,.169,.881],[-.319,.117,0]],'0c1015',0);
+  for(let q=0;q<3;q++){
+   const z=.086+q*.145,y=.281+.019*q;
+   paneel([[.205,.121,z],[.182,y,z],[-.082,y+.082,z],[-.239,.139,z]],'0f1116',0);
+   paneel([[.205,.121,z],[.182,y,z],[.181,y,z+.019],[.204,.122,z+.019]],'333942');
+   paneel([[.204,.122,z+.019],[.181,y,z+.019],[-.082,y+.082,z+.019],[-.239,.139,z+.019]],'0f1116',0)
+  }
+  // Twee brede, afgeronde ovale pijpen. Drie schuine randen geven
+  // een gepolijste rand om de donkere opening, ook in het zijaanzicht.
+  const buis=(a,r,o)=>{
+   const b=cos(a),t=sin(a);
+   return p(.223-o-.034*b-.009*t,.288+.078*t*r,.701+.15*b*r)
+  };
+  const boorden=[[1.31,.091,'17191e',0],[1.21,.014,'26292e',7],[1.102,.005,'090b0e',0],[1.035,.001,'626970',9],[.968,0,'afb8bc',9],[.902,.01,'41474c',9],[.84,.039,'16181d',0]];
+  for(let j=0;j<24;j++){
+   const a=j*TA/24,b=(j+1)*TA/24;
+   for(let n=1;n<boorden.length;n++){
+    const [r,d]=boorden[n-1],[u,o,c,m]=boorden[n];
+    face(buis(a,r,d),buis(b,r,d),buis(b,u,o),buis(a,u,o),c,m)
+   }
+   face(p(.181,.288,.701),buis(a,.84,.039),buis(b,.84,.039),null,'07080a')
+  }
+  // Het uiteinde van iedere dakrail loopt met een voet terug naar het dak.
+  for(const [x,d] of [[-.591,1],[.237,-1]]){
+   const voet=(k,f,h)=>[x*L+d*f,h,s*w*(.644+k)];
+   const a=voet(-.021,0,1.727),b=voet(.021,0,1.727);
+   const c=voet(-.021,.163,1.727),e=voet(.021,.163,1.727);
+   const f=voet(-.025,.055,1.663),g=voet(.025,.055,1.663);
+   const h=voet(-.025,.201,1.675),i=voet(.025,.201,1.675);
+   face(a,b,g,f,ink,7);face(b,e,i,g,ink,7);face(e,c,h,i,ink,7);face(c,a,f,h,ink,7)
+  }
+  // Geprofileerde dakspoiler met gelakte bovenkant en donkere onderkant.
+  const dak=(v,dx,dy)=>[-.591*L-.073*(1-v*v)+dx,1.667+.037*(1-v*v)+dy,s*w*.744*v];
+  const r=(v)=>[dak(v,.082,-.023),dak(v,.03,.009),dak(v,-.235+.05*v*v,.022),dak(v,-.281+.054*v*v,.012),dak(v,-.275+.062*v*v,-.02),dak(v,-.228+.048*v*v,-.044),dak(v,-.072,-.071)];
+  for(let j=0;j<7;j++){
+   const a=r(j/7),b=r((j+1)/7);
+   for(let k=1;k<a.length;k++)face(a[k-1],b[k-1],b[k],a[k],k<4?paint:'101319',k<5?7:0);
+   if(j===6){
+    for(let m=2;m<b.length;m++)face(b[0],b[m-1],b[m],null,paint,7);
+    face(b[5],b[6],[-.762*L,1.37,s*.859],null,ink,7)
+   }
+  }
+ }
+ // Nummerplaat tussen bumper en lichtbalk, aluminium inleg en derde remlicht.
+ box(-L-.116,.567,0,.041,.158,.565,'101319');
+ autoplaten(-L-.141,.588,2,-1);
+ box(-L-.129,.785,0,.021,.013,.479,'424955',7);
+ box(-.591*L-.351,1.683,0,.032,.014,.556,'ef2131',10);
+ // Ruitenwisser op het bolle glas, niet op de spoiler.
+ rod([-L+.128,1.151,.041],[-L+.19,1.192,.259],.015,'101317',0,5);
+ rod([-L+.158,1.18,-.049],[-L+.241,1.207,.483],.012,'101317',0,5);
+ // Vier dunne ringen in het midden van de klep. Geef elke ring zijn
+ // eigen diepte zodat de delen bij het kruisen stabiel zichtbaar blijven.
+ for(let j=0;j<4;j++){
+  const pt=(a,r,o)=>[-L-.121-.0012*j-o,.854+sin(a)*r,(j-1.5)*.045+cos(a)*r];
+  for(let k=0;k<16;k++){
+   const a=k*TA/16,b=(k+1)*TA/16;
+   face(pt(a,.026,0),pt(b,.026,0),pt(b,.031,0),pt(a,.031,0),'9aabb4',9);
+   face(pt(a,.031,0),pt(b,.031,0),pt(b,.032,-.004),pt(a,.032,-.004),'2c3740',7)
+  }
+ }
+ box(-L-.127,.649,-.578,.022,.031,.058,'dd1424',7);
+ box(-L-.127,.649,-.495,.022,.031,.092,'8b959d',9)
+}
+
+// De losse horizontale klep ligt iets dieper dan de twee lamphuizen.
+// Lengte- en hoogtematen in meters, breedte als fractie van de halve auto.
+function royalAchter(L,w,paint,line){
+ const naad='262a31',glans='dce1e7';
+ // Dwarsdoorsnede vanaf de onderplaat tot de voet van de achterruit.
+ // De knik boven de nummerplaat vormt een eigen schaduwrand.
+ const profiel=[
+  [-.131,.194,-1.32],[.136,.195,-.72],[.164,.221,-.21],[.179,.267,.07],
+  [.184,.39,.08],[.195,.416,.01],[.198,.445,.02],[.191,.466,.2],
+  [.179,.53,.56],[.167,.554,1.35],[.096,.567,1.44],[.092,.585,.1],
+  [.096,.628,.02],[.102,.811,.02],[.113,.839,-.18],[.141,.855,-1.04],
+  [.147,.894,.23],[.136,.998,.21],[.124,1.034,.57],[.093,1.064,1.61],
+  [.086,1.103,.14],[.084,1.141,.08],[.075,1.166,.73],[.051,1.188,1.61],
+  [-.08,1.214,2.19]
+ ];
+ const breedtes=[[0,0],[.235,-.001],[.308,-.002],[.384,-.003],[.531,-.005],
+  [.679,-.009],[.736,-.011],[.762,-.013],[.806,-.017],[.841,-.024],
+  [.882,-.037],[.909,-.059],[.931,-.087],[.948,-.125],[.961,-.171],
+  [.973,-.227],[.983,-.296],[.99,-.39],[.996,-.49],[1.001,-.625]];
+ const dwars=breedtes.map(([z,x])=>[z,x,...profiel.map(([u,h])=>{
+  const hoek=clamp((z-.74)/.254),boog=hoek*hoek*(3-2*hoek);
+  return h+boog*(h<.58?.109-.087*h:h<1.038?.038:.018)+.006*z*z
+ })]);
+ const lagen=profiel.map(([x,h,n])=>[x,n]);
+ for(const s of [-1,1]){
+  const p=(x,y,z)=>[-L-x,y,s*z*w];
+  // De smalle lijsten volgen de huid met een lichte bovenrand en een
+  // schaduwrand eronder. Zo hoeven ze geen massieve buizen te zijn.
+  const bies=(pts,r,k,m)=>{
+   const deel=([x,y,z])=>[[x,y-r,z],[x-r*.8,y,z],[x,y+r,z]];
+   let a=deel(pts[0]);
+   for(let j=1;j<pts.length;j++){
+    const b=deel(pts[j]);
+    for(let i=0;i<2;i++)face(a[i],b[i],b[i+1],a[i+1],k,m);
+    a=b
+   }
+  };
+  const band=(pts,r,k=steel,m=9)=>bies(pts.map(q=>p(...q)),r,k,m);
+  const rij=achterHuid(L,w,s,dwars,lagen,(j,n)=>{
+   if(n<3)return [n===1?'11141b':'262832',0];
+   if(n===3||n===6&&j<13)return [n===3?'737881':glans,9];
+   if(n===4&&j<=12)return ['20232b',0];
+   if(n===11&&j<7||n===15&&j<6)return [naad,0];
+   return [paint,7]
+  });
+  // Smalle schaduwspleten langs de twee deuren. De bovenste chroomlijst
+  // loopt voorbij de lampen en buigt bij het zijraam naar voren.
+  const sier=(i,j,n,d,r,k,m)=>bies(rij(i,j,n,d),r,k,m);
+  sier(0,6,18,.005,.005,naad,0);
+  sier(0,6,16,.006,.009,glans,9);
+  sier(0,11,22,.006,.007,steel,9);
+  sier(0,10,7,.006,.005,naad,0);
+  const rand=[p(.088,.593,.719),p(.095,.62,.743),p(.105,.826,.746),
+   p(.141,.859,.749),p(.142,.895,.749),p(.115,1.045,.748),
+   p(.084,1.079,.748),p(.078,1.154,.746),p(.066,1.183,.737)];
+  line(rand,.005,naad,0,4);
+
+  // Opstaande D-stijl, breed onderaan en smaller tegen de dakrand.
+  // De binnenkant volgt het dubbelgekromde glas van coach.js.
+  const stijl=(t,k)=>{
+   const b=.732+.038*t;
+   const x=L*(.977-.152*t-1)+.036*sin(pi*t);
+   const breed=.886-.087*t+.019*sin(pi*t)/w;
+   const v=mix(b,1.026,k);
+   return p(x+.073*(1-v*v)+.023+.022*sin(pi*k),mix(1.187,1.787,t)+.025*sin(t*pi)+.023*(1-v*v),breed*v)
+  };
+  for(let j=0;j<6;j++)for(let k=0;k<3;k++){
+   const a=j/6,b=(j+1)/6,u=k/3,v=(k+1)/3;
+   face(stijl(a,u),stijl(a,v),stijl(b,v),stijl(b,u),k===0?ink:paint,k===0?0:7)
+  }
+  const langs=(k)=>Array.from({length:7},(_,j)=>stijl(j/6,k));
+  line(langs(1/3),.012,steel,9,5);
+  line(langs(1),.017,paint,7,6);
+  // De kleine terugloop sluit de achterkant aan op het zijglas.
+  face(stijl(0,1),stijl(.5,1),p(-.314,1.486,.861),p(-.344,1.199,.902),paint,7);
+  face(stijl(.5,1),stijl(1,1),p(-.652,1.787,.81),p(-.314,1.486,.861),paint,7);
+  line([[-.346,1.204,.906],[-.332,1.481,.86],[-.654,1.788,.812]].map(q=>p(...q)),.009,steel,9,4);
+
+  // Lage, in carrosseriekleur meegespoten dakrand met zwarte onderkant.
+  const kap=(z)=>[
+   p(-.556,1.746-.019*z*z,z),p(-.252-.064*z*z,1.746-.018*z*z,z),
+   p(-.235-.064*z*z,1.762-.017*z*z,z),p(-.227-.064*z*z,1.798-.024*z*z,z),
+   p(-.246-.064*z*z,1.834-.029*z*z,z),p(-.397,1.847-.043*z*z,z),
+   p(-.712,1.834-.052*z*z,z)];
+  const zij=[0,.276,.509,.707,.769,.797];
+  for(let j=1;j<zij.length;j++){
+   const a=kap(zij[j-1]),b=kap(zij[j]);
+   for(let k=1;k<a.length;k++)face(a[k-1],b[k-1],b[k],a[k],k<4?ink:paint,k===1?0:7)
+  }
+  const dak=kap(.797);
+  for(let j=1;j<dak.length-1;j++)face(dak[0],dak[j],dak[j+1],null,j<3?ink:paint,7);
+
+  // Gelaagde randen om lampen en uitlaten. Boven- en onderbreedte wijken
+  // af. Door het verloop in de diepte buigt de buitenrand de hoek om.
+  function omlijst(y,z,hoog,breed,verloop,helling,lagen,bocht){
+   let oud;
+   for(let [x,f,k,m] of lagen){
+    const ring=[];
+    for(let hoek=0;hoek<4;hoek++)for(let j=0;j<=2;j++){
+     const q=pi*(hoek+j/2)/2;
+     const a=(hoek<2?1:-1)*(hoog-bocht)+bocht*sin(q);
+     const b=(hoek===0||hoek===3?1:-1)*(breed-bocht+verloop*a/hoog)+bocht*cos(q);
+     ring.push(p(x-helling*b*f,y+a*f,(z+b*f)/w))
+    }
+    if(oud)for(let j=0;j<ring.length;j++){
+     const n=(j+1)%ring.length;
+     face(oud[j],oud[n],ring[n],ring[j],k,m)
+    }
+    oud=ring
+   }
+   const [x,,k,m]=lagen.at(-1);
+   for(let j=0;j<oud.length;j++)face(oud[j],oud[(j+1)%oud.length],p(x,y,z/w),null,k,m)
+  }
+  omlijst(1.004,.869,.172,.076,.004,.333,[
+   [.066,1.1],[.132,1.05,paint,7],[.139,1.018,naad,0],[.151,.976,glans,9],
+   [.157,.908,'7d828c',9],[.164,.865,'430a15',0],[.166,.799,'841323',7],
+   [.171,.72,'ec1527',10],[.17,.67,'a0091c',10],[.167,.585,'5a0c1a',0],
+   [.166,.54,'35121d',0]
+  ],.023);
+  for(let j=-3;j<=3;j++){
+   const c=j===0?'e4e0d8':j<0?'b52633':'db2127';
+   band([[.182,1.004+j*.022,.797],[.166,1.004+j*.022,.858]],j===0?.008:.005,c,j===0?9:0)
+  }
+  // Ovale hoeken, zwart verzonken binnenwerk en een smalle gepolijste lip.
+  omlijst(.349,.694,.068,.153,.011,.124,[
+   [.127,1.18],[.19,1.12,'14161a',0],[.202,1.04,'44454b',9],[.217,.99,glans,9],
+   [.221,.875,'919298',9],[.213,.8,'474953',9],[.198,.68,'101116',0],
+   [.197,.59,'080a0c',0]
+  ],.031);
+  band([[.191,.507,.609],[.182,.511,.75],[.168,.527,.838],[.131,.549,.908]],.018,naad,0);
+  band([[.207,.507,.611],[.199,.511,.75],[.186,.527,.838],[.149,.549,.908]],.011,'bf1323',10);
+ }
+ // Nummerplaat in verdiept kader en gepolijste greep met centraal schild.
+ box(-L-.112,.635,0,.04,.16,.554,ink);
+ autoplaten(-L-.136,.657,4,-1);
+ box(-L-.151,.873,0,.033,.068,.064,steel,9);
+ box(-L-.17,.878,0,.009,.057,.052,'23252b',7);
+ for(let z of [-.009,.009])box(-L-.176,.888,z,.006,.035,.006,glans,9);
+ box(-L+.221,1.768,0,.026,.019,.482,'cc1022',10);
 }
 
 function bonnet(i,L,w,sill,top,nose,paint,low,line){
@@ -2250,7 +2750,7 @@ function alsaceFront(L,w,paint,line){
 const specs=[
  ['Lamborghini Urus','urus',5.11,2.07,1.66,'ff9700',305,8.2],
  ['Bugatti Chiron','chiron',4.55,2.07,1.22,'cc1325',404,10.8],
- ['Audi RS Q8','rsq',5.02,2.07,1.71,'242934',295,7.9],
+ ['Audi RS Q8','rsq',5.02,2.07,1.71,'131416',295,7.9],
  ['Ferrari SF90','sf90',4.72,1.99,1.19,'ed1713',340,10.4],
  ['Rolls-Royce Cullinan','royal',5.34,2.1,1.83,'e3e3ed',250,6.6],
  ['Porsche 911 Turbo S','gt',4.55,1.92,1.30,'65b9dd',330,9.5],
@@ -2270,6 +2770,7 @@ const cache=new Map();
 function makeCar(i,paint,low,finish=0){
  const [name,style,len,W,H,def]=specs[i],L=len/2,w=W/2,urus=i===0,ch=i===1,sf=i===3,boxy=i===8||i===4,wagon=i===11,rr=i===4||i===14,suv=H>=1.55&&!rr||i===4,sport=H<1.26;
  const [baseRear,roofRear,roofFront,screenFront,bw,top,wheelR,axle,nose,rump,pinch]=coach[i];
+ const maatwerk=!low&&i<=4;
  const wheelX=L*axle,sill=boxy?.251:suv?.197:sport?.107:.148,rear=ch?'151921':paint;
  function loft(sections,bodyColor,mat,roundness=.04){
   for(let j=1;j<sections.length;j++){
@@ -2311,9 +2812,9 @@ function makeCar(i,paint,low,finish=0){
  const profiles=low?shape.filter((_,k)=>[0,2,6,9,11,13,16,19,21,23].includes(k)):binnen;
  let body=profiles.map(([f,g,y])=>{
   // Taper the inner shell as it enters the rear return.
-  const taper=!low&&(sf||urus)?.052*clamp((-f-.819)/.141):0;
+  const taper=maatwerk?.052*clamp((-f-.819)/.141):0;
   const U=w*(g-taper),x=f*L,lo=sill+abs(f)**6*.045,V=y*top,delta=abs(abs(x)-wheelX);
-  const bult=clamp(1-delta/(wheelR+.155)),peak=sf||urus?bult*bult*(3-2*bult):bult;
+  const bult=clamp(1-delta/(wheelR+.155)),peak=maatwerk?bult*bult*(3-2*bult):bult;
   const brow=max(V-.022,wheelR*(1.71+.45*peak))*(delta<wheelR+.146?1:0);
   const lip=max(V-.043,brow),bow=(sport||i===5?.079:.032)*peak;
   let half=[[lo,.802],[lo+.065,.952],[mix(lo,V,.319),.971],[mix(lo,V,.58),.996],[mix(lo,lip,.853),1.002],[lip-.029,.997],[lip+.011,.956],[V+bow,.847],[V+.012,.659],[V+.021,.398]];
@@ -2326,9 +2827,9 @@ function makeCar(i,paint,low,finish=0){
    const waist=mix(lo,lip,.726);
    half.splice(4,0,[waist,.995-peak*.006],[waist+.035,1.005])
   }
-  if((sf||urus)&&!low){
+  if(maatwerk&&!boxy){
    // Pressed flanks sharpen the waist and round the wing above each axle.
-   half[3][1]-=(sf?.024:.014)*(1-peak);
+   half[3][1]-=(sf||ch?.024:.014)*(1-peak);
    half[6][1]+=peak*.012;
    half[7][1]+=peak*.015;
    half[8][1]+=peak*.008;
@@ -2372,7 +2873,7 @@ function makeCar(i,paint,low,finish=0){
   }
  }
  if(sf)maranelloDek(L,w,paint,s);
- else if(sport){
+ else if(sport&&!ch){
   const high=i===6?.902:.773;
   face(at(-.96,high,w*1.009),at(-.4,.648,w*.98),at(-.826,.258,w*.998),null,ink);
   strip(at(-.946,high,w*1.014),at(-.23,.67,w*.971),.019,paint,7)
@@ -2389,7 +2890,7 @@ function makeCar(i,paint,low,finish=0){
  for(let x of [-wheelX,wheelX]){
  const nr=low?10:32;
  let tirePos=(dz,r=0,a=0)=>at(x+r*cos(a),wheelR+r*sin(a),w+dz);
- if(!low&&(sf||urus))wielboog(i,s,wheelR,tirePos,paint);
+ if(maatwerk)wielboog(i,s,wheelR,tirePos,ch&&x<0?'141820':paint);
  else if(!low)for(let k=0;k<24;k++){
    let a=pi*(1.238*k/24-.119),b=a+pi*1.238/24,r=wheelR;
    face(tirePos(.022,r+.008,a),tirePos(.022,r+.008,b),tirePos(.023,r+.041,b),tirePos(.023,r+.041,a),rubber);
@@ -2417,13 +2918,15 @@ function makeCar(i,paint,low,finish=0){
  const zz=w*.913;
  // sculpted rear valance and diffuser
  let barH=sill+.115;
- if(!(sf||urus)||low)lowerValance(i,L,w,sill,paint,rr,low);
+ if(!maatwerk)lowerValance(i,L,w,sill,paint,rr,low);
  tailFinish(i,L,w,sill,top,tail,paint,line,low);
+ if(!maatwerk||sf||urus){
  const plateY=i===8?.251:i===1?.362:i===3?.142:sport||i===5?.241:max(barH+.044,tail-.284),plateX=sf&&!low?-L-.198:urus&&!low?-L-.151:sport||i===5||i===8?-L-.172:-L-.082;
  box(plateX,plateY,0,.039,.159,.568,'181c23');
  autoplaten(plateX-.023,plateY+.019,i,-1);
+ }
  if(!low&&i===5)for(let t=-5;t<=5;t++)box(-L-.075,tail+.004,t*.026,.013,.024+abs(cos(t*2.7))*.014,.016,steel,9);
- if([2,11,12].includes(i))box(-L-.07,top*.907,0,.161,.038,zz*1.97,ink,7);
+ if((i===2&&low)||i===11||i===12)box(-L-.07,top*.907,0,.161,.038,zz*1.97,ink,7);
  if(!urus||low)bonnet(i,L,w,sill,top,nose,paint,low,line);
  for(let s of [-1,1]){
  const g=s*w, v=(x,y,z)=>[x,y,z*g];
@@ -2462,20 +2965,28 @@ function makeCar(i,paint,low,finish=0){
   line([v(-L*.46,sill+.054,.999),v(.46*L,sill+.087,.999)],.026,rim,7);
   line([v(-L*.52,top-.134,.996),v(.58*L,top-.122,1.012)],.011,paint,7);
 
- }else if(!sf){
+ }else if(!sf&&!ch){
   face(v(-L*.521,top-.151,1.006),v(-L*.218,top-.203,.993),v(-L*.38,sill+.062,1.005),v(-L*.516,sill+.111,1.006),ink,8)
  }
  }
  }
  if(suv||wagon){
+ if(!maatwerk||urus){
  box(roofRear*L-.078,H-.065,0,.31,.069,w*1.573,ink,7);
  box(roofRear*L-.24,H-.046,0,.035,.023,.54,red,10);
- box(-.27,H+.02,0,1.18,.027,w*1.21,ink,8);
- for(let v of [-1,1])rod([roofRear*L,H+.022,w*v*.644],[roofFront*L,H+.022,w*v*.644],.018,ink);
+ }
+ if(!maatwerk||urus)box(-.27,H+.02,0,1.18,.027,w*1.21,ink,8);
+ for(let v of [-1,1]){
+  rod([roofRear*L,H+.022,w*v*.644],[roofFront*L,H+.022,w*v*.644],.018,ink);
+  if(i===4&&!low)for(let y of [roofRear*L+.07,roofFront*L-.07]){
+   box(y,H-.045,w*v*.644,.165,.061,.051,ink);
+   box(y,H+.015,w*v*.644,.199,.014,.05,steel,9)
+  }
+ }
  }
  if(i===4&&!low)luxeSUV(L,w,paint,line);
 
- if(ch||i===6||i===10||i===5){
+ if(ch&&low||i===6||i===10||i===5){
  let ht=top+(urus?.066:.118);
  for(let s of [-1,1])box(-L*.897,top-.105,s*.493,.103,ht-top+.15,.042,ink);
  box(-L*.919,ht,0,.253,.046,w*1.766,ink,7);
@@ -3959,7 +4470,7 @@ const chassis=specs.map(([,,length,width,height,,vmax,acc],type)=>{
  const lucht=min(.000012,(acc*1.52*.89*.89/grens-.016)/(grens*grens));
  return {veer,demping,slag,grip,stuur,rem,grens,lucht,acc,as:coach[type][7]*length*.5,spoor:width*.5-.105}
 });
-const onderstel={dwars:0,gier:0,gas:0,bocht:0,stuur:0,hoogte:new Float32Array(4),tempo:new Float32Array(4)};
+const onderstel={lift:0,luchtrem:0,dwars:0,gier:0,gas:0,bocht:0,stuur:0,hoogte:new Float32Array(4),tempo:new Float32Array(4)};
 function suspension(x,z,a,type){
  const {as,spoor}=chassis[type],h=cos(a),s=sin(a);
  const X=as*h,Z=as*s,U=spoor*s,V=spoor*h;
@@ -3970,7 +4481,7 @@ function suspension(x,z,a,type){
 }
 function settleCar(){
  const v=onderstel;
- v.dwars=v.gier=v.gas=v.bocht=v.stuur=0;
+ v.lift=v.luchtrem=v.dwars=v.gier=v.gas=v.bocht=v.stuur=0;
  v.hoogte.fill(0);v.tempo.fill(0);
  Object.assign(air,{y:elevation(actor.x,actor.z),vy:0,free:false,span:0,angle:0,roll:0,peak:0,settle:0,torsie:0,voor:0,zij:0});
  if(driving)Object.assign(air,suspension(actor.x,actor.z,actor.a,driving.type))
@@ -4006,6 +4517,12 @@ function bandStap(dt,dir,gas,hand,nat){
  const v=onderstel,c=chassis[driving.type],m=pref.mode;
  const {grens:limit,acc}=c;
  const begin=speed,oud=v.dwars;
+ if(driving.type===1){
+  const rem=(gas<-.23||hand)?clamp((speed-10)/8):0;
+  const omhoog=max(rem,clamp((speed-17)/12));
+  v.lift+= (omhoog-v.lift)*(1-Math.exp(-dt*4.65));
+  v.luchtrem+=(rem-v.luchtrem)*(1-Math.exp(-dt*(rem>v.luchtrem?9:5)))
+ }
  const n=max(1,Math.ceil(dt*120)),h=dt/n;
  const stuurSnelheid=c.stuur*[9.5,10.8,11.9][m];
  const grip=c.grip*(1-nat*.18);
@@ -4105,6 +4622,10 @@ function carView(c,low){
     gl.uniform4f(world.veer,t-vl-p+r,-t-vr-p-r,-t-al+p+r,t-ar+p-r)
    }
   }
+  if(c.type===1&&!low&&!c.wreck){
+   const hoek=rij?onderstel.luchtrem*.57:0;
+   gl.uniform3f(pass.aero,cos(hoek),-sin(hoek),rij?-.086+.166*onderstel.lift:0)
+  }
   gl.uniform2f(pass.spin,cos(angle),sin(angle));gl.uniform2f(pass.bank,cos(roll),sin(roll));
   if(!casting){
    const type=c.type;
@@ -4115,6 +4636,7 @@ function carView(c,low){
  }
  draw(getCar(c,low),c.x,c.z,c.a,.093+y);
  if(self){
+  if(c.type===1&&!low&&!c.wreck)gl.uniform3f(pass.aero,0,0,0);
   gl.uniform2f(pass.spin,1,0);gl.uniform2f(pass.bank,1,0);if(!casting){gl.uniform4f(world.veer,0,0,0,0);gl.uniform2f(world.rim,1,0);gl.uniform4f(world.steer,1,0,0,0)}
  }
 }
@@ -7687,6 +8209,14 @@ function render(){
  }
 }
 function renderScene(){
+ if(studio&&inHal&&driving&&!replay){
+  try{filmHal();return}
+  catch(e){
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);finishing=false;toonHal(false);
+   $('binnen').textContent='Hal niet beschikbaar';$('binnen').disabled=true;
+   console.warn('Terug naar de buitenlocatie',e)
+  }
+ }
  camera();ruimOp();shadows();verversLak();mirrorScene();beginFrame();paintSky();showShore();drawSea();showCity();drawBeachLife();drawWatercraft();drawCrowd();
  const h=cos(viewAngle),s=sin(viewAngle);
  for(let c of cars){
@@ -8858,6 +9388,242 @@ canvas.addEventListener('webglcontextrestored',()=>location.reload());
 requestAnimationFrame(tick)
 
 
+// Fotohal aan de haven. De auto staat hier in zijn eigen assenstelsel.
+// Het interieur, de weerspiegeling in de vloer en de lak delen één lichtmodel.
+let inHal=false,halProgram=null,halLoc=null,halVlak=null,lichtKeuze=0;
+const lichtSets=[
+ ['Parel',[.91,.96,1.],[1.,.789,.498]],
+ ['Lagune',[.41,1.,.98],[.33,.51,1.]],
+ ['Zonsondergang',[1.,.665,.367],[1.,.267,.215]]
+];
+function maakHal(){
+ const p=program(`attribute vec3 a,n,rgb,attr;
+ uniform vec3 oog,voor,hoog,rechts;
+ uniform vec4 maat;
+ uniform float ronde;
+ varying vec3 P,N,C,A;
+ void main(){
+  P=a;N=n;C=rgb;A=attr;A.x=mod(attr.x,64.);
+  if(ronde==0.){gl_Position=vec4(a.xy,.9999,1.);return;}
+  vec3 v=a;
+  if(attr.x>=64.&&attr.x<128.){
+    vec2 h=vec2(maat.z,sign(a.z)*(maat.y-.105));
+    mat2 r=mat2(.9968,-.0799,.0799,.9968);
+    v.xz=h+r*(a.xz-h);N.xz=r*n.xz;
+  }
+  P=v;v.y*=ronde;
+  vec3 d=v-oog;float z=dot(d,voor);
+  // Camera blijft buiten de auto. Een groter nabijvlak geeft kleine chromen randen meer precisie.
+  gl_Position=vec4(dot(d,rechts),dot(d,hoog),z*1.0001-2.1,z);
+ }`,`precision highp float;
+ varying vec3 P,N,C,A;
+ uniform vec3 oog,voor,hoog,rechts,keyLight,edgeLight;
+ uniform float ronde;
+ uniform vec4 maat;
+ uniform sampler2D atlas;
+ float grain(vec2 xy){
+  vec3 h=fract(vec3(xy.xyx)*.1031);h+=dot(h,h.yzx+33.33);
+  return fract((h.x+h.y)*h.z);
+ }
+ float lineGlow(float d,float a,float b){return 1.-smoothstep(a,b,abs(d));}
+ // Snij een straal met de ronde achterwand en de lichtbak aan het plafond.
+ vec3 omgeving(vec3 o,vec3 d,float blur){
+  float k=max(.0001,dot(d.xz,d.xz)),b=dot(o.xz,d.xz);
+  float t=(sqrt(max(0.,b*b+(132.25-dot(o.xz,o.xz))*k))-b)/k;
+  vec3 p=o+t*d;
+  if(p.y>5.65){
+   vec2 st=o.xz+d.xz*(5.65-o.y)/max(d.y,.001);
+   float u=length(st*vec2(.77,1.22));
+   float ring=lineGlow(u-3.76,.217,.24+blur);
+   float softbox=1.-smoothstep(2.75,3.13+blur,u);
+   float rail=lineGlow(u-5.59,.033,.057+blur);
+   return vec3(.115,.126,.154)+keyLight*(ring*1.08+softbox*.57+.19*exp(-abs(u-3.76)*1.82))+edgeLight*rail;
+  }
+  if(p.y<0.)return vec3(.078,.089,.11)+keyLight*.14*max(0.,.61+d.y);
+  float y=p.y;
+  float a=atan(p.z,p.x)*.159154943+.5;
+  float panel=abs(fract(a*8.+.5)-.5);
+  float rib=fract(a*272.);
+  float f=1.-smoothstep(.315,.317+blur*.21,panel);
+  float h=lineGlow(y-2.42,1.37,2.65);
+  float band=lineGlow(panel-.305,.0022,.004+blur*.18)*smoothstep(.12,.48,y)*(1.-smoothstep(4.68,4.92,y));
+  vec3 slate=vec3(.112,.124,.143)*(.64+.45*h);
+  float lit=exp(-8.*panel*panel)*(.26+.5*h);
+  float slat=mix(.64+.181*sin(rib*6.283185)+.059*cos(rib*12.56637),.68,smoothstep(.015,.21,blur));
+  vec3 oak=vec3(.403,.253,.142)*slat*(.44+.5*h)+edgeLight*.043;
+  vec3 wall=mix(oak,slate+keyLight*lit*.21,f);
+  wall+=keyLight*(band*.87+.146*exp(-46.*abs(panel-.305))*h);
+  wall*=1.-.264*lineGlow(rib-.73,.033,.153)*(1.-f)*(1.-smoothstep(.01,.12,blur));
+  wall*=1.-.33*lineGlow(abs(fract(72.*a)-.5),.001,.018)*f;
+  wall+=edgeLight*(1.12*lineGlow(y-.28,.023,.039+blur)+.26*exp(-3.6*abs(y-.28)));
+  wall+=keyLight*(1.08*lineGlow(y-4.98,.045,.068+blur)+.34*exp(-2.7*abs(y-4.96)));
+  wall+=keyLight*.067*pow(max(0.,cos(100.531*a)),16.)*smoothstep(1.,4.44,y);
+  return wall;
+ }
+ vec3 vloer(vec3 d,vec3 car,float sp){
+  float t=oog.y/max(.0001,-d.y);
+  vec2 q=oog.xz+d.xz*t;
+  float r=length(q);
+  vec2 uv=abs(fract(q*.55+.5)-.5);
+  float voeg=smoothstep(.49,.5,max(uv.x,uv.y));
+  vec2 s=abs(q)-vec2(maat.x-.275,maat.y-.164);
+  float schaduw=1.-smoothstep(-.17,.62,length(max(s,vec2(0.)))+min(0.,max(s.x,s.y)));
+  vec2 wheel=(abs(q)-vec2(maat.z,maat.y-.092))*vec2(1.,1.32);
+  float contact=1.-smoothstep(.095,.48,length(wheel));
+  float disk=1.-smoothstep(3.53,3.59,r);
+  float halo=exp(-abs(r-3.61)*6.);
+  vec3 c=mix(vec3(.132,.146,.163),vec3(.286,.301,.318),disk);
+  c+=.055*exp(-r*r*.055)+.047*(grain(floor(q*155.))-.5);
+  c*=1.-.325*voeg*(1.-disk);
+  c*=1.-.55*lineGlow(r-3.556,.023,.031);
+  c+=edgeLight*(.194*halo+.84*lineGlow(r-3.61,.012,.022));
+  c+=keyLight*(.12*exp(-abs(r-8.4)*5.)+.65*lineGlow(r-8.4,.017,.028));
+  float bar=abs(fract(atan(q.y,q.x)*15.27887+.5)-.5);
+  c+=edgeLight*lineGlow(r-3.74,.037,.048)*lineGlow(bar,.012,.026)*.52;
+  float refl=.234+.418*pow(max(0.,1.+d.y),4.);
+  if(sp<.5){
+   vec3 img=omgeving(vec3(q.x,.0,q.y),vec3(d.x,-d.y,d.z),.105);
+   c=mix(c,img,refl*.82);
+  }else c=mix(c,car,refl*.94);
+  c*=1.-.76*schaduw;c*=1.-.8*contact;
+  return c;
+ }
+ void main(){
+  if(ronde==0.){
+   vec3 d=normalize(voor+rechts*P.x/max(.01,dot(rechts,rechts))+hoog*P.y/max(.01,dot(hoog,hoog)));
+   if(d.y<0.&&length(oog.xz+d.xz*oog.y/max(.0001,-d.y))<11.5)
+    gl_FragColor=vec4(vloer(d,vec3(0.),0.),1.);
+   else gl_FragColor=vec4(omgeving(oog,d,0.),1.);
+   return;
+  }
+  vec3 eye=vec3(oog.x,ronde*oog.y,oog.z);
+  vec3 d=normalize(P-eye);
+  vec3 n=N*inversesqrt(max(dot(N,N),.000001));if(dot(d,n)>0.)n=-n;
+  float m=floor(A.x+.5);
+  vec3 r=reflect(d,n);
+  float f=pow(max(0.,1.+dot(n,d)),3.);
+  vec3 sky=omgeving(P,r,.022);
+  float top=max(0.,n.y), rim=max(0.,dot(n,vec3(-.63,.57,.52)));
+  float key=max(0.,dot(n,vec3(.48,.73,-.486)));
+  float ambient=.52+.386*top;
+  vec3 diffuse=vec3(ambient)+.36*rim*edgeLight+.44*key*keyLight;
+  vec3 c=C*diffuse;
+  if(m==7.||m==8.||m==9.||m==13.){
+   float roll=pow(max(0.,1.-abs(r.y-.221)*2.38),3.);
+   float shape=1.-smoothstep(.396,.86,abs(r.y));
+   vec3 env=sky*(.785+.21*shape)+keyLight*(.168*roll+.046*top);
+   if(m==7.){
+    c=C*diffuse*(.89+.11*top)*(1.-.46*f);
+    c+=env*(.32+.064*top+.58*f)*(.91+.09*C);
+    c+=vec3(.254)*pow(max(0.,dot(r,vec3(.492,.81,.315))),98.);
+    c+=.11*edgeLight*rim*rim;
+   }else if(m==8.)c=vec3(.012,.024,.042)+env*(.239+.386*f);
+   else c=C*(.29+.25*top)+env*(.305+dot(C,vec3(.16))+.39*f);
+   c=min(c,vec3(.755))+max(vec3(0.),c-.755)/(1.+3.5*max(vec3(0.),c-.755));
+  }
+  if(m==31.)c*=1.-.5*smoothstep(.35,.45,abs(fract(A.z*4.)-.5));
+  if(m==5.)c=texture2D(atlas,A.yz).rgb*.96;
+  if(m==30.){
+   vec2 v=A.yz*vec2(18.7,19.8);vec2 l=vec2(1.,1.732);
+   vec2 a=mod(v,l)-l*.5,b=mod(v+l*.5,l)-l*.5;
+   vec2 g=abs(dot(a,a)<dot(b,b)?a:b);
+   c=mix(vec3(.024,.029,.041),C*.82,smoothstep(.328,.441,max(g.x,dot(g,vec2(.5,.866)))));
+  }
+  c*=.72+.28*smoothstep(.05,.55,P.y);
+  if(m==10.||m==11.)c=C*(m==10.?1.34:1.);
+  if(ronde<0.)c=vloer(vec3(d.x,-d.y,d.z),c,1.);
+  gl_FragColor=vec4(c,1.);
+ }`);
+ halVlak=mesh(()=>face([-1,-1,0],[3,-1,0],[-1,3,0],null,white));
+ halLoc=attrs(p,'a','n','rgb','attr');halProgram=p
+}
+function filmHal(){
+ if(!halProgram)maakHal();
+ const p=halProgram;
+ const i=driving.type,[,,lengte,breedte,h]=specs[i],car=getCar(driving);
+ const z=canvas.width/canvas.height;
+ const d=clamp(zoomCar*1.28,4.38,10.44),midden=h*.5+.014;
+ const hoogte=clamp(midden+sin(.15+pitch)*d,.245,5.27);
+ const alpha=atan2(midden-hoogte,d),s=sin(look),c=cos(look),a=cos(alpha),b=sin(alpha);
+ const hoek=max(.321, .47/z);
+ beginFrame();
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(p.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(p.atlas,0);
+ gl.uniform3f(p.oog,-d*c,hoogte,-d*s);gl.uniform3f(p.voor,c*a,b,s*a);
+ gl.uniform3f(p.rechts,-s/(hoek*z),0,c/(hoek*z));gl.uniform3f(p.hoog,-c*b/hoek,a/hoek,-s*b/hoek);
+ gl.uniform3f(p.keyLight,...lichtSets[lichtKeuze][1]);gl.uniform3f(p.edgeLight,...lichtSets[lichtKeuze][2]);
+ gl.uniform4f(p.maat,lengte*.5,breedte*.5,lengte*.5*coach[i][7],h);
+ gl.disable(gl.DEPTH_TEST);
+ for(let k of locations)gl.disableVertexAttribArray(k);
+ gl.bindBuffer(gl.ARRAY_BUFFER,halVlak.b);
+ for(let [j,id] of halLoc.entries()){
+  gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,3,gl.FLOAT,false,48,12*j)
+ }
+ gl.uniform1f(p.ronde,0);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.bindBuffer(gl.ARRAY_BUFFER,car.b);
+ for(let [j,id] of halLoc.entries()){
+  gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,3,gl.FLOAT,false,48,12*j)
+ }
+ gl.uniform1f(p.ronde,-1);gl.drawArrays(gl.TRIANGLES,0,car.count);
+ gl.uniform1f(p.ronde,1);gl.drawArrays(gl.TRIANGLES,0,car.count);
+ for(let id of halLoc)gl.disableVertexAttribArray(id);
+ finishFrame()
+}
+function toonHal(aan){
+ inHal=!!(aan&&studio&&driving&&!replay);
+ $('binnen').textContent=inHal?'Buiten':'Fotohal';
+ $('lichtstand').hidden=!inHal;
+ $('lichtstand').textContent=lichtSets[lichtKeuze][0];
+ $('lichtstand').setAttribute('aria-label','Ander licht · '+lichtSets[lichtKeuze][0]);
+ $('lichtstand').style.setProperty?.('--accent','#'+['faf4de','68ffdb','ff975b'][lichtKeuze]);
+ const kanDelen=inHal&&/^https?:$/.test(window.location?.protocol);
+ $('deelAuto').hidden=!kanDelen;$('configUrl').hidden=true;$('photoExit').hidden=kanDelen;
+ if(studio&&driving&&!$('showcase').hidden)showModel()
+}
+function salonStart(n=1){
+ if(studio)endPhoto();
+ showroomStart();
+ if(n!==driving.type)selectModel((n+15-driving.type)%15);
+ lichtKeuze=0;toonHal(true);setCam(0);look=-.803;zoomCar=5.13;pitch=-.017;
+ kies.value='salon'
+}
+set('binnen',()=>toonHal(!inHal));
+set('lichtstand',()=>{lichtKeuze=(lichtKeuze+1)%lichtSets.length;toonHal(true)});
+set('salonOpen',()=>{
+ if(!driving){salonStart();return}
+ startPhoto(true);toonHal(true);zoomCar=5.13;pitch=-.017
+});
+
+// De link bevat uitsluitend het uiterlijk, het licht en de camera.
+// In de wereld van de ontvanger staat het gekozen model klaar bij de haven.
+function autocode(){
+ const rot=round(((look%TA+TA)%TA)*1000);
+ return ['salon',driving.type,driving.paint,driving.trim||0,lichtKeuze,rot,round(pitch*1000+1000),round(zoomCar*100)].join('-')
+}
+function openAutolink(code){
+ const v=/^salon-(\d{1,2})-([a-f0-9]{6})-([0-2])-([0-2])-(\d{1,4})-(\d{1,4})-(\d{3,4})$/.exec(code);
+ if(!v||+v[1]>=specs.length||+v[5]>6284||+v[6]<400||+v[6]>1440||+v[7]<400||+v[7]>1800)return false;
+ salonStart(+v[1]);
+ driving.paint=v[2];driving.trim=+v[3];lichtKeuze=+v[4];
+ orbit=false;look=+v[5]/1000;pitch=(+v[6]-1000)/1000;zoomCar=+v[7]/100;
+ markeerStand(-1);toonHal(true);return true
+}
+set('deelAuto',async()=>{
+ if(!inHal||!driving)return;
+ orbit=false;markeerStand(-1);
+ const l=window.location,link=l.origin+l.pathname+'?v=0100#'+autocode();
+ const b=$('deelAuto'),invoer=$('configUrl');
+ try{
+  await navigator.clipboard.writeText(link);
+  b.textContent='Gekopieerd ✓';setTimeout(()=>b.textContent='Kopieer autolink',1900)
+ }catch{
+  if(!inHal)return;
+  invoer.value=link;invoer.hidden=false;invoer.focus();invoer.select()
+ }
+});
+$('configUrl').onblur=()=>{$('configUrl').hidden=true};
+
 const choiceSets={
  impact:['Uitwijken','Normaal','Filmisch'],
  quality:['Laag','Medium','Hoog','Ultra'],
@@ -8914,11 +9680,11 @@ function startPhoto(rotate){
  setMenu('');if(rotate&&!driving)enter(0);
  if(riding){notice('Stap eerst van je vaartuig af');return}
  studio=true;orbit=rotate;speed=0;updateSound();
- if(rotate){look=-.76;pitch=.029;angleCam=actor.a;entranceModel=driving;showModel();setCam(0)}
+ if(rotate){look=-.76;pitch=.029;angleCam=actor.a;toonKeuze=new Map([[driving.type,driving]]);showModel();setCam(0)}
  zoomCar=driving?6.07:4.7;
  document.body.classList.add('photo');$('photoExit').hidden=$('opname').hidden=false
 }
-function endPhoto(){sluitOpname();$('opname').hidden=true;$('showcase').hidden=$('modelTag').hidden=true;if(replay){
+function endPhoto(){toonHal(false);$('halPaneel').hidden=true;sluitOpname();$('opname').hidden=true;$('showcase').hidden=$('modelTag').hidden=true;if(replay){
  replay=null;studio=false;clearKeys();document.body.classList.remove('photo');
  $('photoExit').hidden=true;$('replayBar').hidden=true;return
  }studio=false;orbit=false;look=0;pitch=0;clearKeys();document.body.classList.remove('photo');$('photoExit').hidden=true}
@@ -8943,22 +9709,23 @@ function mixAmbience(gas){
  }
 }
 
-var entranceModel;
+let toonKeuze=new Map();
 function showModel(){
  let i=driving.type,[name,style,len,width,height,paint,km]=specs[i];
  $('modelName').textContent=name;
- $('modelDetails').textContent='COLLECTIE  '+two(i+1)+' / 15   ·   '+km+' KM/U';
+ $('modelDetails').textContent=(inHal?'FOTOHAL  ':'COLLECTIE  ')+two(i+1)+' / 15   ·   '+km+' KM/U';
+ $('nextRim').title=['Velgen · Origineel','Velgen · Zwart','Velgen · Brons'][driving.trim||0];
  $('paintChip').style.background='#'+driving.paint;
- $('showcase').hidden=$('modelTag').hidden=false
+ $('halPaneel').hidden=$('showcase').hidden=$('modelTag').hidden=false
 }
 function selectModel(d){
  if(!studio||!driving||replay)return;
  const i=(driving.type+d+15)%15;
- const next=entranceModel?.type===i?entranceModel:cars.find(c=>c.type===i&&!c.wreck&&c.paint===specs[i][5])||cars.find(c=>c.type===i&&!c.wreck)||cars.find(c=>c.type===i);
+ const next=toonKeuze.get(i)||cars.find(c=>c.type===i&&!c.wreck&&c.paint===specs[i][5])||cars.find(c=>c.type===i&&!c.wreck)||cars.find(c=>c.type===i);
  // Exchange parking positions, preserving the 20 cars per type.
  Object.assign(driving,{x:next.x,z:next.z,a:next.a});
  Object.assign(next,actor);next.wreck=false;
- driving=next;settleCar();enterCollect(i);showModel()
+ driving=next;toonKeuze.set(i,next);settleCar();enterCollect(i);showModel()
 }
 const standKnoppen=['orbitCam','frontCam','sideCam','backCam','hoekCam'];
 function markeerStand(k){
@@ -8971,12 +9738,12 @@ function setCam(k){
 }
 for(let [n,b] of standKnoppen.entries())set(b,()=>setCam(n));
 set('prevModel',()=>selectModel(-1));set('nextModel',()=>selectModel(1));
-set('nextRim',()=>{driving.trim=((driving.trim||0)+1)%3});
+set('nextRim',()=>{driving.trim=((driving.trim||0)+1)%3;showModel()});
 set('paintChip',()=>{
  const palette=[specs[driving.type][5],'ecede9','1a2028','f9b911','b3162b','3d66b9','61aba4','ababb3'];
  driving.paint=palette[(palette.indexOf(driving.paint)+1)%palette.length];showModel()
 });
-set('goRide',endPhoto);set('viewFleet',()=>startPhoto(true));
+set('goRide',()=>{endPhoto();if(driving)notice(specs[driving.type][0])});set('viewFleet',()=>startPhoto(true));
 function showroomStart(){portStart();enter(0);startPhoto(true)}
 if(window.location?.hash==='#garage')showroomStart();
 addEventListener('hashchange',()=>{if(window.location.hash==='#garage')showroomStart()});
@@ -9038,7 +9805,7 @@ const ritten=[
  ['bocht','Rijproef · Badhuisstraat',-862,514,0,14.57,0,-.029,1,12],
  ['urus','Urus · Vuurbaakstraat',-1514,130,pi,16.42,0,.001,0,13,-.51],
  ['sf90','SF90 · Badhuisstraat',-851,514,0,17.425,5,.002,3,12,-.49],
- ['chiron','Chiron · Tweede Haven',-2092,643,-pi/2,15.57,0,-.017,1,19,-.535],
+ ['chiron','Chiron · Tweede Haven',-2092,643,-pi/2,17.22,5,-.052,1,19,-.64],
  ['rsq8','RS Q8 · Wassenaarsestraat',-1175,125,-.083,16.59,5,.012,2,11,.51],
  ['cullinan','Cullinan · Zeeweg',-1042,109,-1.47,13.4,0,.008,4,10,-.51],
  ['film','Avondrit · Ferrari SF90',-851,514,0,17.425,5,-.047,3,12],
@@ -9060,7 +9827,7 @@ const ritten=[
  ['bos','Scheveningse Bosjes',-1220,1676,-pi/2,14.2,0,-.048,13,24],
  ['licht','Avond aan zee · Indigo',686,-6,-pi/2,18.3,5,-.075,0,27]
 ];
-const keuzen=[...ritten.map(r=>r.slice(0,2)),['boulevard','Wandelzone'],['oprit','Oprit Kurhaus'],['schans','Rotondeschans'],['haven','Haven te voet'],['steiger','Wandeling · Tweede Haven'],['garage','Showroom'],['fotokade','SF90 · Foto aan de kade']];
+const keuzen=[...ritten.map(r=>r.slice(0,2)),['boulevard','Wandelzone'],['oprit','Oprit Kurhaus'],['schans','Rotondeschans'],['haven','Haven te voet'],['steiger','Wandeling · Tweede Haven'],['salon','Fotohal · Tweede Haven'],['garage','Showroom buiten'],['fotokade','SF90 · Foto aan de kade']];
 const kies=$('ritselect');
 const menuRitten=keuzen.map(([code,naam])=>'<option value="'+code+'">'+naam+'</option>').join('');
 kies.innerHTML=menuRitten;
@@ -9109,6 +9876,7 @@ function startCode(code){
   if(code==='steiger')steigerRit();
   else if(code==='haven')portStart();
   else if(code==='garage')showroomStart();
+  else if(code==='salon')salonStart();
   else if(code==='fotokade')fotoKade();
   else if(code==='oprit'||code==='boulevard')boulevardStart(code==='boulevard');
   else if(code==='schans')jumpStart()
@@ -9120,13 +9888,14 @@ function startCode(code){
 function leesLink(){
  const code=window.location?.hash?.slice(1);
  if(keuzen.some(r=>r[0]===code))kies.value=code;
- if(code==='steiger')steigerRit();else if(code==='fotokade')fotoKade();else openRit(code)
+ if(openAutolink(code))return;
+ if(code==='salon')salonStart();else if(code==='steiger')steigerRit();else if(code==='fotokade')fotoKade();else openRit(code)
 }
 set('ritStart',()=>startCode(kies.value));
 if(/^https?:$/.test(window.location?.protocol)){
  $('ritDeel').hidden=false;
  const kopieer=async (id,code)=>{
-  const l=window.location,url=l.origin+l.pathname+'?v=090'+(code?'#'+code:'');
+  const l=window.location,url=l.origin+l.pathname+'?v=0100'+(code?'#'+code:'');
   let b=$(id),label=id==='ritDeel'?'Deel rit':'Kopieer link';
   try{await navigator.clipboard.writeText(url);b.textContent='Gekopieerd';setTimeout(()=>{b.textContent=label},1900)}
   catch{let input=$('shareurl');setMenu('help');input.hidden=false;input.value=url;input.select();input.scrollIntoView?.({block:'center'})}
