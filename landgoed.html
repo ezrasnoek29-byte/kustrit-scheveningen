@@ -2475,7 +2475,8 @@ function shadows(){
  for(let p of places)if(hypot(p.x-v.x0,p.z-v.z0)<152)draw(special[p.id]);
  if(abs(v.x0)<114&&v.z0<97)draw(pier);
  for(let c of cars)if(dist(actor,c)<81)carView(c,pref.quality<3||dist(actor,c)>27);
- if(!driving)drawPlayer();
+ if(!driving&&!bezig15())drawPlayer();
+ politieBeeld16();
  drawCrowd();drawBeachLife();drawWatercraft();
  gl.disableVertexAttribArray(depthAttr);gl.disableVertexAttribArray(depthMat);gl.bindFramebuffer(gl.FRAMEBUFFER,null);casting=false
 }
@@ -2538,7 +2539,8 @@ function mirrorScene(){
    if(dist(actor,c)>(touch?86:151)||!inBeeld(c.x,c.z,4))continue;
    carView(c,pref.quality===1&&!studio||c!==driving&&dist(actor,c)>(c.meeting?12:27))
   }
-  if(!driving&&!panorama)drawPlayer();
+  if(!driving&&!panorama&&!bezig15())drawPlayer();
+  politieBeeld16();
   drawCrowd();
  }finally{
   eyeY=saveY;tilt=saveTilt;mirrorPass=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null)
@@ -27242,7 +27244,7 @@ const toonPolitie16=(()=>{
     opschrift(label,.358,.079,(u,v)=>[2.264,.48+v,-u],band)
    }),x,z,a,y)
   }
-  if(casting||p.licht===false)return;
+  if(casting||mirrorPass||p.licht===false)return;
   const rustig=rustigeShow13.matches,zijde=floor(tm*3.1+id*.53)%2;
   for(let j=rustig?0:zijde;j<=(rustig?1:zijde);j++){
    const s=j?1:-1;
@@ -27433,7 +27435,7 @@ const achtervolging16=(()=>{
    const d=hypot(eyeX-p.x,eyeZ-p.z);
    if(d<345)toonPolitie16(p,d>(touch?44:65))
   }
-  if(casting)return;
+  if(casting||mirrorPass)return;
   for(const l of licht)for(let i=0;i<5;i++){
    const u=clamp(l.t/.28-i*.024);
    draw(pulses[l.k],l.x+l.dx*u,l.z+l.dz*u,0,l.y+l.dy*u)
@@ -27457,7 +27459,7 @@ kust15.voertuig=(()=>{
   notice('Politie aan de kust  ·  360°',2.4)
  }
  function camera(){
-  const a=pi*.75-tijd*.211,r=canvas.width<canvas.height?6.21:4.89;
+  const a=pi*.75-tijd*.211,r=canvas.width<canvas.height?max(5.55,3.8*canvas.height/canvas.width):max(4.89,6.35*canvas.height/canvas.width);
   eyeX=model.x+cos(a)*r;eyeZ=sin(a)*r;eyeY=1.46+.33*sin(tijd*.53);
   viewAngle=a+pi;tilt=atan2(.91-eyeY,r)
  }
@@ -27469,6 +27471,10 @@ kust15.voertuig=(()=>{
  }
  return {open,close,busy:()=>actief,camera,action:()=>({title:'Zelf rijden',run:close}),tick:dt=>{if(actief&&!rustigeShow13.matches)tijd+=dt},world:()=>{if(actief)toonPolitie16(model,false)}}
 })();
+function politieBeeld16(){
+ achtervolging16.wereld();
+ kust15.voertuig.world()
+}
 
 // Een rit gebruikt een van de bestaande 300 auto's. Alleen de sessie krijgt
 // dit weer en tijdstip. Een ritlink bevat geen persoonsgegevens of voortgang.
