@@ -26365,8 +26365,9 @@ function dak(){
   const plaats=(model,x=780,z=49)=>draw(model,x,z,0);
   plaats(muur??=mesh(gevel));
   if(r>290)return;
-  plaats(tuin??=mesh(laan));
-  const open=5.76*zachteHelling(clamp((23-hypot(actor.x-780,actor.z-97))/12));
+  // De laan gebruikt absolute z-coördinaten, het huis is lokaal gemodelleerd.
+  plaats(tuin??=mesh(laan),780,0);
+  const open=5.76*zachteHelling(clamp((18.6-hypot(actor.x-780,actor.z-97))/10.8));
   for(let s of [-1,1])plaats(blad??=mesh(hek),780+s*(2.88+open),97);
   if(r<132&&eyeY<18)plaats(zaal??=mesh(binnen));
   if(eyeY>6.8||r>46)plaats(dakterras??=mesh(dak));
@@ -26446,7 +26447,7 @@ kust15.mansion=(()=>{
    const c=driving||sleutelAuto13&&!sleutelAuto13.wreck&&sleutelAuto13||autoInHal13(0);
    const p={x:780,z:113.8,a:-pi/2};
    maakStartVrij(c,p);enter(c.id);driveTo(p);
-   pref.weather=5;$('choice_weather').value=5;beginWeer();clock=17.86;pitch=-.165;look=0;panWait=7;
+   pref.weather=5;$('choice_weather').value=5;beginWeer();clock=17.86;pitch=-.062;look=0;panWait=7;
    notice('Ezra’s Secret Mansion · rijd recht door de poort',4);
    return
   }
@@ -26654,7 +26655,11 @@ kust15.collectie=(()=>{
  function trofeeen(stats){
   // Boiserie rondom een beloopbare, dubbel verlichte vitrine.
   for(let s of [-1,1]){
-   box(25.71,0,2.67*s,8.6,6.6,.24,hout);
+   // De buitenwand loopt door tot in het kozijn, het dak en de achterwand.
+   // Korte, overlappende panelen blijven ook vlak naast de camera gesloten.
+   box(25.6,-.18,2.746*s,9.12,6.98,.32,inkt);
+   for(let j=0;j<12;j++)
+    box(21.54+j*.732,-.09,(2.588+.008*(j%2))*s,.768,6.77,.16,hout);
    for(let n=0;n<10;n++)box(22+n*.78,.15,2.498*s,.088,5.98,.14,brons,9);
    for(let n=0;n<4;n++){
     const x=22.94+n*1.81;
@@ -26666,8 +26671,8 @@ kust15.collectie=(()=>{
    box(25.71,3.61,s*2.22,8.53,.1,.572,inkt);
    box(25.71,3.57,s*2.03,8.53,.04,.08,lamp,10)
   }
-  box(25.68,6.46,0,8.64,.21,5.76,steen);
-  box(29.88,0,0,.339,6.55,5.75,inkt);
+  box(25.6,6.46,0,9.25,.42,6.06,steen);
+  box(29.93,-.16,0,.44,6.92,5.94,inkt);
   for(let n=-13;n<=13;n++)box(29.66,.25,n*.185,.15,6,.046,brons,9);
   box(29.55,2.47,0,.099,2.43,2.49,hout);
   bord('EZRA',29.54,4.235,.47,lamp);
@@ -27257,10 +27262,10 @@ const toonPolitie16=(()=>{
 // Eén ploeg per wereld. Blauwe stippen en energieflitsen bestaan alleen in deze spelstand.
 const achtervolging16=(()=>{
  const paneel=$('p16'),knop=$('puls16'),flits=$('ptik16');
- let ploeg=[],modus='rust',huizen=0,geraakt=new Set(),uit=0,hp=100,lading=0,pauze=0,schok=0,vorig='',licht=[];
+ let ververs=0,ploeg=[],modus='rust',huizen=0,geraakt=new Set(),uit=0,hp=100,lading=0,pauze=0,schok=0,vorig='',licht=[];
  const status=()=>({modus,huizen,mensen:geraakt.size,uit,hp,ploeg,lading});
  function herstel(){
-  ploeg=[];geraakt.clear();modus='rust';huizen=uit=lading=pauze=schok=0;hp=100;vorig='';licht=[];
+  ververs=0;ploeg=[];geraakt.clear();modus='rust';huizen=uit=lading=pauze=schok=0;hp=100;vorig='';licht=[];
   flits.hidden=paneel.hidden=true
  }
  function start(){
@@ -27319,10 +27324,12 @@ const achtervolging16=(()=>{
   }
   return best
  }
- function toon(){
+ function toon(dt=0){
   const actief=modus==='actief';
   paneel.hidden=!actief;flits.hidden=schok<=0||!actief;
   if(!actief)return;
+  if(dt&&(ververs-=dt)>0)return;
+  ververs=.09;
   const paraat=lading<=0&&!!dichtst(),tekst=lading>0?lading.toFixed(1)+' s':paraat?'Gereed':'Buiten bereik';
   const id=hp+'|'+uit+'|'+tekst;
   if(vorig===id)return;
@@ -27419,7 +27426,7 @@ const achtervolging16=(()=>{
     }
    }else pauze=.32
   }
-  toon();return false
+  toon(dt);return false
  }
  function wereld(){
   for(const p of ploeg){
