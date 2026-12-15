@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Dutch Empire · Den Haag &amp; Scheveningen 0.28.0</title><style>
+<title>Dutch Empire · Den Haag &amp; Scheveningen 0.28.1</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -809,6 +809,62 @@ body.photo #game>#garageKop13:not([hidden]),body.photo #game>#garageBalk13:not([
  <div><button id="velg13"></button><button id="tint13"></button><button id="set13"></button><button id="hoog13"></button><button id="kracht13"></button><button id="rijstand13"></button></div>
 </section>
 <button id="garageIn13" hidden>Garage in →</button><div id="proef13" hidden><span id="score13"></span><button id="stop13" aria-label="Evenement stoppen">×</button></div>
+
+<style>
+#race281,#sein281,#uitslag281{position:absolute;color:#fff;font-variant-numeric:tabular-nums;left:50%;transform:translateX(-50%);z-index:6}
+#race281{top:calc(var(--t) + 71px);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 9px #04091438);pointer-events:none}
+#race281>div{background:linear-gradient(112deg,#111a2bf5,#13283df5);display:flex;align-items:center;gap:12px;padding:8px 9px 9px 15px;border-radius:15px;position:relative;overflow:hidden}
+#race281 label{display:block;font-size:9px;letter-spacing:1.55px;font-weight:840;text-transform:uppercase;color:#92eedb}
+#race281 strong{font-size:21px;font-weight:840;letter-spacing:-.65px;font-style:italic;line-height:1.14}
+#race281 i{font-size:14px;color:#b1bfce;font-weight:700}
+#race281 span{border-right:1px solid #ffffff27;padding-right:13px;white-space:nowrap}
+#race281 button{pointer-events:auto;font-size:20px;box-shadow:none;background:#ffffff13;width:35px;min-height:36px;border-radius:10px}
+#race281 button+button{margin-left:-7px}
+#race281 button:hover{background:#ffffff33}
+#streep281{height:3px;position:absolute;left:0;bottom:0;background:#ffca44;transition:width .18s}
+#route281{margin-top:5px;font-size:15px;white-space:nowrap;background:#0a1a2bec;color:#ffd664;padding:6px 15px;border-radius:12px}
+#sein281{top:32%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;pointer-events:none;text-shadow:0 3px 14px #000b}
+#afta281{font-size:clamp(37px,4vw,60px);font-weight:950;letter-spacing:-.064em;line-height:1.02;text-transform:uppercase;font-style:italic}
+#uitleg281{font-size:16px;margin:6px 0 11px;background:#0e1729eb;border-radius:10px;padding:6px 13px;font-weight:700}
+#start281,#nog281{background:#ffcf56;color:#102334;padding:6px 23px;font-weight:850;pointer-events:auto}
+#uitslag281{top:49%;transform:translate(-50%,-50%);width:min(390px,93%);text-align:center;background:radial-gradient(ellipse at 86% -40%,#605599,#10182df5 70%);padding:24px;border-radius:22px;border:1px solid #ffffff33;box-shadow:0 18px 56px #0005}
+#uitslag281 h2{margin:8px 0 0;font-size:32px;font-style:italic;letter-spacing:-1px}
+#eind281{font-size:44px;font-weight:900;color:#ffcf67;letter-spacing:-2px}
+#beste281{color:#a7f6df;font-weight:700;margin-bottom:17px}
+#details281{font-size:14px;margin:0 0 5px}
+#vrij281{background:#ffffff19;margin-left:6px;padding:6px 16px}
+.wedstrijd281 #dial,.wedstrijd281 #entry,.wedstrijd281 #next,.wedstrijd281 #garageIn13{display:none!important}
+.wedstrijd281 #toast{top:60%}
+@media(min-width:1490px){#race281{top:var(--t)}}
+@media(max-height:570px),(max-width:760px){
+ #race281{top:var(--t)}
+ .wedstrijd281 #district,.wedstrijd281 #controls #clock,.wedstrijd281 #controls #telefoonOpen14,.wedstrijd281 #controls #phonebtn14,.wedstrijd281 #controls #key13,.wedstrijd281 #controls #mapbutton,.wedstrijd281 #controls #audio{display:none!important}
+ #race281>div{padding:5px 6px 7px 10px;gap:7px;border-radius:12px}
+ #race281 label{font-size:8px;letter-spacing:1px}
+ #race281 strong{font-size:16px}
+ #race281 span{padding-right:7px}
+ #race281 button{width:32px;min-height:33px;padding:0}
+ #race281 button+button{margin-left:-4px}
+ #route281,#uitleg281{font-size:12px}
+ #sein281{top:28%}
+ #uitslag281{padding:14px}
+}
+@media(max-width:600px){#race281{top:calc(var(--t) + 49px)}.touch.wedstrijd281 #radar{width:75px}.touch.wedstrijd281 #race281{top:calc(var(--t) + 80px)}#sein281{top:34%}}
+</style>
+<div id="race281" hidden>
+ <div>
+  <span><label id="type281">Positie</label><strong id="plek281"></strong></span>
+  <span><label id="rond281">Checkpoint</label><strong id="poort281"></strong><i id="aantal281"></i></span>
+  <span><label>Tijd</label><strong id="tijd281"></strong></span>
+  <button id="reset281" aria-label="Terug op het parcours" title="Terug op het parcours (R)">⤒</button>
+  <button id="herhaal281" aria-label="Opnieuw starten" title="Opnieuw starten">↻</button>
+  <button id="stop281" aria-label="Stoppen en vrij rijden" title="Stoppen en vrij rijden">×</button>
+  <div id="streep281"></div>
+ </div>
+ <b id="route281"></b>
+</div>
+<div id="sein281" hidden><strong id="afta281"></strong><span id="uitleg281"></span><button id="start281">Start</button></div>
+<div id="uitslag281" hidden role="dialog" aria-label="Uitslag"><small>After Hours &nbsp; / &nbsp; Finish</small><h2 id="titel281"></h2><strong id="eind281"></strong><p id="details281"></p><div id="beste281"></div><button id="nog281">Opnieuw</button><button id="vrij281">Vrij rijden</button></div>
 
 <style>
 body.photo #game>#werkKop14:not([hidden]),body.photo #game>#tuneDock14:not([hidden]){
@@ -2953,7 +3009,7 @@ body.luister017 #game #fps{display:none!important}
 </div>
 
 <div id="nacht13" role="dialog" aria-modal="true" aria-label="After Hours" hidden>
-<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.28.0</small><h2>After <em>Hours</em></h2></div>
+<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.28.1</small><h2>After <em>Hours</em></h2></div>
 <button id="nachtDicht13" aria-label="Sluiten">×</button></header>
 <nav id="nachtTabs13" aria-label="Categorieën"></nav><div id="keuzes13"></div></section></div>
 <style>
@@ -3129,7 +3185,7 @@ body #game #controls #clock:hover,body #game #controls #clock[aria-expanded=true
 <p id="laaduitleg018">Pak de zip uit en open het <b>HTML-bestand</b> in Safari of Chrome. In een voorbeeldvenster kun je het spel niet besturen.</p>
 <div id="laden018" hidden></div></section></div>
 <div id="oops" hidden role="alert"><section>
-<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.28.0</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
+<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.28.1</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
 <p id="foutInfo213">Probeer het spel opnieuw te openen.</p>
 <p id="error"></p><button id="opnieuw018">Opnieuw proberen</button></section></div>
 <script>
@@ -3153,7 +3209,7 @@ window.addEventListener('error',function(e){
 <script>(async function(){
  const title=document.getElementById('laadkop018'),label=document.getElementById('laaduitleg018');
  try{
-  const files=["stad-d73b61c2-01.bin","stad-d73b61c2-02.bin","stad-d73b61c2-03.bin","stad-d73b61c2-04.bin","stad-d73b61c2-05.bin","stad-d73b61c2-06.bin","stad-d73b61c2-07.bin","stad-d73b61c2-08.bin","stad-d73b61c2-09.bin","stad-d73b61c2-10.bin","stad-d73b61c2-11.bin","stad-d73b61c2-12.bin","stad-d73b61c2-13.bin","stad-d73b61c2-14.bin","stad-d73b61c2-15.bin","stad-d73b61c2-16.bin","stad-d73b61c2-17.bin","stad-d73b61c2-18.bin","stad-d73b61c2-19.bin"],blocks=[],total=39287245;let next=0,bytes=0;
+  const files=["stad-dc9509c0-01.bin","stad-dc9509c0-02.bin","stad-dc9509c0-03.bin","stad-dc9509c0-04.bin","stad-dc9509c0-05.bin","stad-dc9509c0-06.bin","stad-dc9509c0-07.bin","stad-dc9509c0-08.bin","stad-dc9509c0-09.bin","stad-dc9509c0-10.bin","stad-dc9509c0-11.bin","stad-dc9509c0-12.bin","stad-dc9509c0-13.bin","stad-dc9509c0-14.bin","stad-dc9509c0-15.bin","stad-dc9509c0-16.bin","stad-dc9509c0-17.bin","stad-dc9509c0-18.bin","stad-dc9509c0-19.bin","stad-dc9509c0-20.bin"],blocks=[],total=41525360;let next=0,bytes=0;
   if(!('DecompressionStream' in window))throw Error('Open dit spel in een actuele versie van Safari of Chrome.');
   async function part(){while(next<files.length){
    const n=next++;
@@ -3170,7 +3226,7 @@ window.addEventListener('error',function(e){
   const unpack=new Blob(blocks).stream().pipeThrough(new DecompressionStream('gzip'));
   const game=await new Response(unpack).arrayBuffer();blocks.length=0;
   const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',game))).map(n=>n.toString(16).padStart(2,'0')).join('');
-  if(sum!=='d73b61c2a719a0327ca6a7ae6935da5858510585b5f8404b82c69976aacb89e0')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
+  if(sum!=='dc9509c0689463c4d92b52be2cb1a3fc6d2cc16df64eb48a3622840d7a72694a')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
   const url=URL.createObjectURL(new Blob([game],{type:'text/javascript'})),s=document.createElement('script');
   s.onload=()=>URL.revokeObjectURL(url);
   s.onerror=()=>{URL.revokeObjectURL(url);title.textContent='Opstarten mislukt';label.textContent='Open het spel in Safari of Chrome en laad de pagina opnieuw.'};
