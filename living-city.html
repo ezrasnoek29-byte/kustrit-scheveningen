@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Dutch Empire · Den Haag &amp; Scheveningen 0.28.1</title><style>
+<title>Dutch Empire · Den Haag &amp; Scheveningen 0.30.0</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -855,7 +855,7 @@ body.photo #game>#garageKop13:not([hidden]),body.photo #game>#garageBalk13:not([
  <div>
   <span><label id="type281">Positie</label><strong id="plek281"></strong></span>
   <span><label id="rond281">Checkpoint</label><strong id="poort281"></strong><i id="aantal281"></i></span>
-  <span><label>Tijd</label><strong id="tijd281"></strong></span>
+  <span><label id="klokLabel282">Tijd</label><strong id="tijd281"></strong></span>
   <button id="reset281" aria-label="Terug op het parcours" title="Terug op het parcours (R)">⤒</button>
   <button id="herhaal281" aria-label="Opnieuw starten" title="Opnieuw starten">↻</button>
   <button id="stop281" aria-label="Stoppen en vrij rijden" title="Stoppen en vrij rijden">×</button>
@@ -864,7 +864,139 @@ body.photo #game>#garageKop13:not([hidden]),body.photo #game>#garageBalk13:not([
  <b id="route281"></b>
 </div>
 <div id="sein281" hidden><strong id="afta281"></strong><span id="uitleg281"></span><button id="start281">Start</button></div>
-<div id="uitslag281" hidden role="dialog" aria-label="Uitslag"><small>After Hours &nbsp; / &nbsp; Finish</small><h2 id="titel281"></h2><strong id="eind281"></strong><p id="details281"></p><div id="beste281"></div><button id="nog281">Opnieuw</button><button id="vrij281">Vrij rijden</button></div>
+<div id="uitslag281" hidden role="dialog" aria-label="Uitslag"><small>After Hours &nbsp; / &nbsp; Finish</small><h2 id="titel281"></h2><strong id="eind281"></strong><p id="details281"></p><div id="beste281"></div><button id="ander282" hidden>Volgende foto</button><button id="nog281">Opnieuw</button><button id="vrij281">Vrij rijden</button><button id="terug282">Terug naar Race</button></div>
+<style>
+#nacht13 #nachtTabs13{flex-wrap:wrap}
+#nacht13 #nachtTabs13 button{padding-inline:10px}
+#keuzes13.raceMenu282{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+#keuzes13.raceMenu282 button{grid-column:span 2;min-height:180px;gap:8px;padding:20px;background:radial-gradient(ellipse at 98% -45%,color-mix(in srgb,var(--toon) 56%,transparent),transparent 63%),linear-gradient(125deg,#22293e,#141a2ef2);border:1px solid color-mix(in srgb,var(--toon) 28%,transparent)}
+#keuzes13.raceMenu282 button:nth-child(-n+2){grid-column:span 3}
+#keuzes13.raceMenu282 button:hover,#keuzes13.raceMenu282 button:focus-visible{border-color:var(--toon);box-shadow:inset 0 0 38px #ffffff0f}
+#keuzes13.raceMenu282 button:after{content:'';position:absolute;inset:auto -12px -34px auto;width:90px;height:80px;transform:skew(-32deg);background:repeating-linear-gradient(90deg,transparent 0 7px,var(--toon) 7px 17px);opacity:.08;z-index:-1}
+#keuzes13 .kop282{display:flex;align-items:center;gap:10px;color:var(--toon);padding-right:17px}
+#keuzes13 .kop282 svg{margin:0;flex-shrink:0}
+#keuzes13 .kop282 em{font-size:11px;font-style:normal;text-transform:uppercase;letter-spacing:1.05px;font-weight:800;line-height:1.35}
+#keuzes13.raceMenu282 strong{font-size:clamp(18px,2.4vw,25px);letter-spacing:-.9px}
+#keuzes13.raceMenu282 i{font-size:12px;color:var(--toon);font-style:normal;font-weight:750;margin-top:auto}
+#rang282,#foto282{position:absolute;left:var(--l);top:calc(var(--t) + 77px);z-index:5;overflow:hidden;background:#0b172bec;padding:7px;border-radius:15px;box-shadow:0 6px 20px #0002;border:1px solid #ffffff24}
+#rang282{font-size:13px;color:#ebefff;min-width:158px;font-weight:650;font-variant-numeric:tabular-nums;pointer-events:none}
+#rang282 div{display:flex;gap:9px;padding:5px 7px}
+#rang282 span{color:#91a7bb}
+#rang282 b{margin-left:auto;color:#ffdc81}
+#rang282 .jij282{color:#96f8df;background:#ffffff13;border-radius:8px}
+#foto282{width:clamp(168px,21vw,290px);display:flex;flex-direction:column;gap:5px}
+#foto282 button{border-radius:10px;background:#ffffff12;box-shadow:none;width:100%;margin:0;padding:0;min-height:31px;color:#ffe1a0;font-size:12px}
+#foto282 #zoom282{position:relative;overflow:hidden}
+#zoom282 img{width:100%;display:block;aspect-ratio:16/9}
+#zoom282 i{position:absolute;bottom:6px;right:6px;font-size:18px;background:#071124ba;color:white;border-radius:8px;padding:3px 6px;font-style:normal}
+#foto282.groot282{width:min(90vw,960px,134vh);left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;box-shadow:0 0 0 120vmax #020618bf}
+#sein281.uitleg282{max-width:90vw;text-align:center;white-space:normal;top:36%}
+#sein281.uitleg282 strong{font-size:clamp(26px,4.4vw,55px)}
+#sein281.uitleg282 span{font-size:clamp(12px,1.3vw,16px);max-width:46vw;line-height:1.35}
+#uitslag281{max-height:92%;overflow:auto}
+#uitslag281 button{font-size:14px;min-height:39px}
+#terug282,#ander282{display:block;width:100%;margin:8px auto 0;background:#ffffff10;color:#aeffed;box-shadow:none}
+#ander282{background:#ffcf56;color:#102334;margin:0 auto 7px}
+#ander282:not([hidden])+#nog281{background:#ffffff19;color:white}
+@media(max-width:850px){
+ #keuzes13.raceMenu282 button{padding:14px}
+ #keuzes13 .kop282 em{font-size:10px}
+ #keuzes13.raceMenu282 b{top:12px;right:11px}
+ #rang282,#foto282{top:calc(var(--t) + 165px)}
+ #rang282{min-width:125px;font-size:11px}
+ #foto282{width:155px}
+}
+@media(max-width:620px){
+ #keuzes13.raceMenu282{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #keuzes13.raceMenu282 button:nth-child(n){grid-column:span 1;min-height:155px;padding:12px}
+ #keuzes13.raceMenu282 button:last-child{grid-column:span 2;min-height:auto}
+ #keuzes13 .kop282{gap:5px}
+ #keuzes13 .kop282 svg{width:23px;height:23px}
+ #keuzes13 .kop282 em{letter-spacing:.25px;font-size:9px}
+ #keuzes13.raceMenu282 span{font-size:12px}
+ #sein281.uitleg282{top:46%;width:92%}
+ #sein281.uitleg282 span{max-width:90%}
+ #foto282{width:141px;padding:4px}
+ #route281{font-size:12px;white-space:normal;text-align:center}
+}
+@media(max-height:540px){
+ #foto282,#rang282{top:calc(var(--t) + 65px);width:135px}
+ #rang282{min-width:120px}
+ #sein281.uitleg282{top:45%}
+ #sein281.uitleg282 strong{font-size:25px}
+}
+</style>
+<div id="rang282" hidden></div>
+<div id="foto282" hidden><button id="zoom282" aria-label="Foto vergroten of verkleinen"><img id="opname282" alt="Zoek deze locatie in Den Haag"><i aria-hidden="true">⤢</i></button><button id="hint282">Straatnaam +30 s</button></div>
+
+<style>
+#uit283{position:absolute;inset:0;pointer-events:none;z-index:42;font-family:-apple-system,system-ui,sans-serif;--mint:#9ef9e4;--ink:#071725eb;--gold:#ffcf77}
+#uit283 button{pointer-events:auto;font-weight:650;line-height:1.2;font-size:13px;border:1px solid #e6fffa40;background:var(--ink);padding:0 15px;min-height:39px;border-radius:10px;box-shadow:0 4px 16px #01142626;touch-action:none}
+#uit283 button:hover,#uit283 button:focus-visible,#uit283 button.hot{color:#0a2328;background:var(--mint)}
+#uPlaats,#uTools,#uInfo,#uStand,#uBtns,#uLijst{position:absolute}
+#uPlaats{left:var(--l);top:var(--t);background:var(--ink);padding:10px 17px;border-radius:4px 14px 14px 4px;border-left:3px solid var(--mint);max-width:45vw}
+#uPlaats small,#uLijst small{color:var(--mint);font-size:10px;letter-spacing:1.55px}
+#uNaam{display:block;font-size:clamp(15px,1.56vw,22px);letter-spacing:-.025em}
+#uTools{top:var(--t);right:var(--r);display:flex;gap:6px;align-items:center}
+#uStand{top:var(--t);left:50%;transform:translateX(-50%);letter-spacing:.03em;background:var(--ink);color:var(--gold);font:800 17px/1.2 ui-monospace,monospace;padding:11px 15px;border-radius:10px;white-space:pre-line;text-align:center}
+#uInfo{left:50%;bottom:calc(var(--b) + 60px);transform:translateX(-50%);background:var(--ink);padding:8px 14px;font-size:13px;line-height:1.42;font-weight:550;max-width:66vw;width:max-content;text-align:center;border-radius:10px}
+#uBtns{display:flex;flex-wrap:wrap;justify-content:center;bottom:var(--b);left:var(--l);right:var(--r);gap:6px}
+#uLaag{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+#uLijst{top:calc(var(--t) + 52px);right:var(--r);width:min(360px,92vw);max-height:calc(100% - var(--t) - 78px);overflow:auto;background:var(--ink);padding:14px 18px 17px;border-radius:16px;pointer-events:auto;touch-action:pan-y;box-shadow:0 10px 50px #01081752}
+#uLijst small{padding:9px 0}
+#uit283 #uLijst button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#ffffff0b;min-height:37px;border:0;border-bottom:1px solid #ffffff20;border-radius:0;touch-action:pan-y;box-shadow:none}
+#uit283 #uLijst button:hover{background:#215264;color:#fff}
+#uLijst span{font-size:11px;color:#ffda8b}
+#uPunt{position:absolute;inset:50% auto auto 50%;width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 3px 1px #0007}
+body.spel283 #game>#stick,body.spel283 #game>#actie15{display:none!important}
+#uLaag:not([hidden])~#uPlaats{max-width:33vw}
+#uLaag:not([hidden])~#uInfo{bottom:calc(var(--b) + 54px)}
+@media(max-width:820px),(max-height:515px){#uPlaats{top:10px;left:10px;padding:7px 10px}#uTools{top:10px;right:10px}#uit283 button{min-height:34px;font-size:12px;padding:0 10px}#uStand{font-size:13px;top:10px;padding:9px}#uInfo{font-size:11px;max-width:60vw;padding:5px 10px}#uBtns{bottom:10px}#uLaag:not([hidden])~#uInfo{bottom:50px}#uLijst{top:52px;right:10px;max-height:calc(100% - 65px)}}
+@media(max-width:600px){#uStand{top:80px}#uInfo{max-width:90vw;bottom:calc(var(--b) + 138px)}#uPlaats small{font-size:9px}#uLaag:not([hidden])~#uInfo{bottom:97px}#uBtns{left:8px;right:8px}#uLaag:not([hidden])~#uPlaats{max-width:49vw}}
+@media(min-width:900px){#uLaag:not([hidden])~#uStand{left:auto;right:var(--r);top:calc(var(--t) + 52px);transform:none;font-size:15px}#uLaag:not([hidden])~#uInfo{left:var(--l);bottom:var(--b);transform:none;max-width:22vw;text-align:left}}
+@media(max-height:550px) and (min-width:601px){#uLaag:not([hidden])~#uStand{top:60px;right:10px;left:auto;max-width:24vw;transform:none;font-size:12px;white-space:normal}}
+@media(max-width:600px){#uTools{max-width:51vw;justify-content:flex-end;flex-wrap:wrap}#uit283 #uCam{position:absolute;top:44px;right:0}#uLijst{top:94px;max-height:calc(100% - 110px)}}
+</style>
+<div id="uit283" class="k15laag" hidden>
+<div id="uLaag" hidden></div>
+<div id="uPlaats"><small id="uRegio"></small><b id="uNaam"></b></div>
+<div id="uPunt"></div><div id="uStand" hidden></div>
+<div id="uInfo" hidden></div><div id="uBtns"></div>
+<div id="uTools"><button id="uCam" title="Camerastand (V)">Camera</button><button id="uPlan">Locaties</button><button id="uBack">Naar buiten</button></div>
+<img id="foto300" alt="Mijn onderwaterfoto" hidden><div id="uLijst" hidden></div><div id="hud290" hidden></div>
+</div>
+<style>
+#uit283[data-stijl="mode"]{--mint:#ffe2a1;--ink:#221c18f0;--gold:#ffdfaa}
+#uit283[data-stijl="sport"]{--mint:#81ecff;--ink:#0c1e34ed}
+#uit283[data-stijl="mode"] #uNaam{font-family:Georgia,serif;font-size:clamp(18px,2vw,28px);font-weight:400}
+#uit283[data-stijl] #uRegio{display:block;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+#uit283[data-stijl] #uLijst{overscroll-behavior:contain}
+#uit283[data-stijl] #uLijst button{padding:10px 8px;gap:12px;min-height:44px}
+#uit283[data-stijl] #uLijst span{flex-shrink:0}
+#uit283[data-stijl] #uLijst small{display:block}
+#uit283[data-stijl] #uLijst button:hover{background:#ffffff24}
+#uit283 #hud290{position:absolute;left:50%;top:var(--t);transform:translateX(-50%);background:var(--ink);color:var(--mint);border-radius:8px;letter-spacing:.11em;font:650 clamp(11px,1vw,15px)/1.4 system-ui;padding:9px 16px;text-align:center}
+#uit283.pas290 #uBtns{justify-content:center;max-width:680px;margin:auto}
+#uit283.pas290 #uInfo{left:var(--l);transform:none;bottom:calc(var(--b) + 108px);max-width:21vw;text-align:left}
+#uit283 #uLijst input{display:block;width:100%;padding:11px 8px;background:#fff9ed;color:#211912;border:0;border-radius:6px;margin:6px 0}
+#uit283[data-stijl] #uLijst:not([hidden])~#hud290{display:none}
+@media(max-width:900px){#uit283 #hud290{top:68px;max-width:50vw;padding:6px 10px}#uit283.pas290 #uInfo{font-size:11px;bottom:88px}#uit283 #uLaag:not([hidden])~#uStand{left:auto;right:10px;transform:none;top:60px;max-width:25vw}}
+@media(max-width:600px){#uit283 #hud290{top:119px;max-width:95vw;width:max-content}#uit283.pas290 #uInfo{max-width:92vw;left:50%;transform:translateX(-50%);bottom:128px;text-align:center}#uit283 #uLaag:not([hidden])~#uStand{max-width:45vw;top:69px}#uit283 #uLijst{width:calc(100vw - 20px)}#uit283 #uBtns{gap:4px}#uit283 #uBtns button{padding:0 9px}}
+</style>
+<style>
+#uit283[data-stijl="poort"]{--ink:#221c18f0;--mint:#ffd595;--gold:#ffdfaa}
+#uit283[data-stijl="oceaan"]{--ink:#041932ed;--mint:#76fff9;--gold:#ffe5a7}
+#uit283[data-stijl="poort"] #uNaam{font:400 clamp(18px,2.1vw,28px)/1.2 Georgia}
+#uit283 #foto300{position:absolute;left:var(--l);top:22%;width:min(44vw,560px);max-height:53%;object-fit:contain;background:#142533;padding:8px;box-shadow:0 12px 50px #00172966;border:2px solid #e8c381}
+#uit283.actie300 #uInfo{left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 60px);text-align:center;max-width:min(76vw,740px)}
+#uit283.actie300 #uBtns{max-width:920px;margin:auto}
+#uit283 #uLijst button{white-space:normal}
+#uit283 #uLijst button span{text-align:right}
+#uit283 #uLijst{z-index:3}
+#uit283[data-stijl="poort"] #hud290,#uit283[data-stijl="oceaan"] #hud290{max-width:37vw;top:calc(var(--t) + 68px)}
+@media(max-width:870px){#uit283.actie300 #uInfo{bottom:97px;max-width:93vw}#uit283 #foto300{max-height:40%;top:33%;width:45vw}#uit283.actie300 #uBtns{gap:4px}#uit283.actie300 #uBtns button{padding:0 8px;min-height:33px}#uit283[data-stijl="poort"] #hud290,#uit283[data-stijl="oceaan"] #hud290{max-width:58vw;top:68px;font-size:10px}}
+@media(max-width:560px){#uit283.actie300 #uInfo{bottom:132px}#uit283 #foto300{width:85vw}#uit283[data-stijl="poort"] #hud290,#uit283[data-stijl="oceaan"] #hud290{top:126px;max-width:90vw}}
+</style>
 
 <style>
 body.photo #game>#werkKop14:not([hidden]),body.photo #game>#tuneDock14:not([hidden]){
@@ -1741,7 +1873,7 @@ body.drone15 #game>#land16{display:none!important}
   <small>BEGANE GROND</small>
   <button id="lk0">Salon met open haard</button><button id="lk1">Binnenzwembad</button>
   <button id="lk2">Dutch Empire Museum</button><button id="lk8">Mijn galerij</button>
-  <button id="lk3">Zwevende trap</button><button id="lk9">Bij de haard</button>
+  <button id="lk300">Aquarium &amp; vitrine</button><button id="lk290">Mijn inloopkast</button><button id="lk3">Zwevende trap</button><button id="lk9">Bij de haard</button>
   <small>DAKTERRAS</small>
   <button id="lk4">Jacuzzi en lounge</button><button id="lk5">Telescoop</button>
   <button id="lk6">Dakdrone</button><button id="lk7">Helikopterplatform</button>
@@ -3009,7 +3141,7 @@ body.luister017 #game #fps{display:none!important}
 </div>
 
 <div id="nacht13" role="dialog" aria-modal="true" aria-label="After Hours" hidden>
-<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.28.1</small><h2>After <em>Hours</em></h2></div>
+<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.30.0</small><h2>After <em>Hours</em></h2></div>
 <button id="nachtDicht13" aria-label="Sluiten">×</button></header>
 <nav id="nachtTabs13" aria-label="Categorieën"></nav><div id="keuzes13"></div></section></div>
 <style>
@@ -3136,10 +3268,10 @@ body #game #controls #clock:hover,body #game #controls #clock[aria-expanded=true
   <div class="selectie222"><b id="nummer222"></b><div><h2 id="location" aria-live="polite"></h2><small id="regio222"></small></div>
    <div class="actions"><button id="unroute">Wis doel</button><button id="route">Route</button><button id="travel">Ga erheen</button><button id="binnen222" class="gold" hidden>Naar binnen</button></div>
   </div>
-  <div id="voet222"><span id="bezoek222"></span><button id="parken240">Stad &amp; parken</button><button id="open230" style="border-radius:8px;padding:4px 10px;background:#a0f1da;color:#0b2836">Missies</button><button id="wandel20">Rondrit langs 25 plekken <span aria-hidden="true">→</span></button></div>
+  <div id="voet222"><span id="bezoek222"></span><button id="parken240">Stad &amp; parken</button><button id="open230" style="border-radius:8px;padding:4px 10px;background:#a0f1da;color:#0b2836">Missies</button><button id="wandel20">Rondrit langs 27 plekken <span aria-hidden="true">→</span></button></div>
  </div>
  <div id="plekken222">
-  <div id="kop222"><h2 id="teller222" aria-live="polite">25 plekken</h2><button id="filter222" aria-pressed="false" title="Toon alleen plekken waar je naar binnen kunt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h14M5 17V3h10v14M11.5 10h.2"/></svg>Alleen interieurs</button></div>
+  <div id="kop222"><h2 id="teller222" aria-live="polite">27 plekken</h2><button id="filter222" aria-pressed="false" title="Toon alleen plekken waar je naar binnen kunt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h14M5 17V3h10v14M11.5 10h.2"/></svg>Alleen interieurs</button></div>
   <div id="zoekrij20"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6"/><path d="m13 13 4.1 4.1"/></svg><input id="zoek20" type="search" autocomplete="off" placeholder="Zoek een plek, wijk of straat" aria-label="Zoek een plek, wijk of straat"></div>
   <div id="list" aria-label="Bestemmingen"></div>
  </div>
@@ -3185,11 +3317,11 @@ body #game #controls #clock:hover,body #game #controls #clock[aria-expanded=true
 <p id="laaduitleg018">Pak de zip uit en open het <b>HTML-bestand</b> in Safari of Chrome. In een voorbeeldvenster kun je het spel niet besturen.</p>
 <div id="laden018" hidden></div></section></div>
 <div id="oops" hidden role="alert"><section>
-<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.28.1</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
+<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.30.0</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
 <p id="foutInfo213">Probeer het spel opnieuw te openen.</p>
 <p id="error"></p><button id="opnieuw018">Opnieuw proberen</button></section></div>
 <script>
-document.getElementById('laadkop018').textContent='De garage wordt geladen';
+document.getElementById('laadkop018').textContent='Dutch Empire 0.30.0 wordt geladen';
 document.getElementById('laaduitleg018').textContent='Kies straks uit 25 auto’s en druk op Rijd zelf.';
 document.getElementById('laden018').hidden=false;
 document.getElementById('opnieuw018').onclick=function(){window.location.reload()};
@@ -3209,7 +3341,7 @@ window.addEventListener('error',function(e){
 <script>(async function(){
  const title=document.getElementById('laadkop018'),label=document.getElementById('laaduitleg018');
  try{
-  const files=["stad-dc9509c0-01.bin","stad-dc9509c0-02.bin","stad-dc9509c0-03.bin","stad-dc9509c0-04.bin","stad-dc9509c0-05.bin","stad-dc9509c0-06.bin","stad-dc9509c0-07.bin","stad-dc9509c0-08.bin","stad-dc9509c0-09.bin","stad-dc9509c0-10.bin","stad-dc9509c0-11.bin","stad-dc9509c0-12.bin","stad-dc9509c0-13.bin","stad-dc9509c0-14.bin","stad-dc9509c0-15.bin","stad-dc9509c0-16.bin","stad-dc9509c0-17.bin","stad-dc9509c0-18.bin","stad-dc9509c0-19.bin","stad-dc9509c0-20.bin"],blocks=[],total=41525360;let next=0,bytes=0;
+  const files=["stad-1b58e0a1-01.bin","stad-1b58e0a1-02.bin","stad-1b58e0a1-03.bin","stad-1b58e0a1-04.bin","stad-1b58e0a1-05.bin","stad-1b58e0a1-06.bin","stad-1b58e0a1-07.bin","stad-1b58e0a1-08.bin","stad-1b58e0a1-09.bin","stad-1b58e0a1-10.bin","stad-1b58e0a1-11.bin","stad-1b58e0a1-12.bin","stad-1b58e0a1-13.bin","stad-1b58e0a1-14.bin","stad-1b58e0a1-15.bin","stad-1b58e0a1-16.bin","stad-1b58e0a1-17.bin","stad-1b58e0a1-18.bin","stad-1b58e0a1-19.bin","stad-1b58e0a1-20.bin","stad-1b58e0a1-21.bin"],blocks=[],total=44387773;let next=0,bytes=0;
   if(!('DecompressionStream' in window))throw Error('Open dit spel in een actuele versie van Safari of Chrome.');
   async function part(){while(next<files.length){
    const n=next++;
@@ -3226,7 +3358,7 @@ window.addEventListener('error',function(e){
   const unpack=new Blob(blocks).stream().pipeThrough(new DecompressionStream('gzip'));
   const game=await new Response(unpack).arrayBuffer();blocks.length=0;
   const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',game))).map(n=>n.toString(16).padStart(2,'0')).join('');
-  if(sum!=='dc9509c0689463c4d92b52be2cb1a3fc6d2cc16df64eb48a3622840d7a72694a')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
+  if(sum!=='1b58e0a17de0c6a3f272baf047e43eb24fdeeeefc6db6477234ff76d452532fb')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
   const url=URL.createObjectURL(new Blob([game],{type:'text/javascript'})),s=document.createElement('script');
   s.onload=()=>URL.revokeObjectURL(url);
   s.onerror=()=>{URL.revokeObjectURL(url);title.textContent='Opstarten mislukt';label.textContent='Open het spel in Safari of Chrome en laad de pagina opnieuw.'};
