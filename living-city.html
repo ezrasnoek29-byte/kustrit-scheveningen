@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#122533"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Dutch Empire · Den Haag &amp; Scheveningen 0.30.1</title><style>
+<title>Dutch Empire · Den Haag &amp; Scheveningen 0.30.2</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{--l:max(24px,env(safe-area-inset-left));--r:max(24px,env(safe-area-inset-right));--b:max(22px,env(safe-area-inset-bottom));--t:max(22px,env(safe-area-inset-top));--glass:#0b1c2dda;--a:#ffcb41;--c:#9deee3}
 html,body{margin:0;overscroll-behavior:none;height:100%;width:100%;overflow:hidden;background:#112437;color:white;font:16px/1.32 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -1512,6 +1512,8 @@ body #game>#casinoZaal15.zicht18.automaat18:not([hidden]){overflow:auto;pointer-
 #zeeMeting15{display:block;font-variant-numeric:tabular-nums;font-size:16px;margin-top:3px;font-weight:650}
 #zeeBedien15{font-size:12px;margin-top:4px;display:block}
 #rederij15 nav{position:absolute;top:var(--t);right:var(--r);display:grid;grid-template-columns:auto auto;gap:5px}
+body.paused #rederij15{display:none!important}
+#rederij15 #zeekaart302{color:#82f9df;background:#0a3444eb}
 #rederij15 #zeeRicht15{background:#fcce77;color:#0d2333}
 #rederij15 #zeeHoog15{position:absolute;right:var(--r);bottom:var(--b);display:flex;flex-direction:column;gap:8px}
 #rederij15 #zeeHoog15 button{touch-action:none;width:56px;height:54px;font-size:20px}
@@ -1551,7 +1553,7 @@ body.drone15 #rederij15{display:none!important}
  <div id="vluchtWijzer17" hidden><svg id="vluchtPijl17" viewBox="0 0 24 24" role="img" aria-label="Richting ten opzichte van de neus"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" opacity=".5"/><path d="M12 3 19 18 12 15 5 18Z" fill="currentColor"/></svg><span id="vluchtNaam17"></span></div>
  <div id="vluchtWind17" hidden><svg id="windKant17" viewBox="0 0 22 22" role="img" aria-label="Windrichting ten opzichte van de speler"><path d="M5 10 11 4 17 10 M5 17 11 11 17 17"/></svg><span id="windKracht17"></span></div>
  <div id="vluchtBalk17" hidden><i id="vluchtStand17"></i></div></div>
- <nav><button id="zeeRicht15"></button><button id="zeeBaai017" hidden>Eilandgarage</button><button id="zeeSluit15">Terug naar kade</button><button id="zeeRit017" hidden>Terug naar auto</button><button id="zeeGa15"></button><button id="zeeStap15"></button>
+ <nav><button id="zeeRicht15"></button><button id="zeeBaai017" hidden>Eilandgarage</button><button id="zeekaart302" hidden>Zeekaart</button><button id="zeeSluit15">Terug naar kade</button><button id="zeeRit017" hidden>Terug naar auto</button><button id="zeeGa15"></button><button id="zeeStap15"></button>
   <button id="zeeKijk17" hidden>Zijaanzicht</button><button id="zeeFoto17" hidden aria-label="Foto in KustGram"><svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h4l2-3h6l2 3h4v11H2Z"/><circle cx="11" cy="10" r="3.3"/></svg>Foto</button>
   <button id="zeeBrevet17" hidden>Kustbrevet</button></nav>
  <div id="zeeHoog15" hidden><button id="zeeOp15" aria-label="Stijgen">↑</button><button id="zeeNeer15" aria-label="Dalen">↓</button></div>
@@ -3141,7 +3143,7 @@ body.luister017 #game #fps{display:none!important}
 </div>
 
 <div id="nacht13" role="dialog" aria-modal="true" aria-label="After Hours" hidden>
-<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.30.1</small><h2>After <em>Hours</em></h2></div>
+<section><header><div><small>Dutch Empire &nbsp; / &nbsp; Scheveningen &nbsp; · &nbsp; 0.30.2</small><h2>After <em>Hours</em></h2></div>
 <button id="nachtDicht13" aria-label="Sluiten">×</button></header>
 <nav id="nachtTabs13" aria-label="Categorieën"></nav><div id="keuzes13"></div></section></div>
 <style>
@@ -3262,16 +3264,16 @@ body #game #controls #clock:hover,body #game #controls #clock[aria-expanded=true
 <div id="mapspace">
  <div id="links222">
   <nav id="regio20" aria-label="Kaartgebied">
-   <button id="alles20">Overzicht</button><button id="kustproef22">Kust</button><button id="zee20">Haven</button><button id="west20">West</button><button id="boom20">Noord</button><button id="hof20">Centrum</button>
+   <button id="alles20">Overzicht</button><button id="kustproef22">Kust</button><button id="noordzee302">Noordzee</button><button id="zee20">Haven</button><button id="west20">West</button><button id="boom20">Noord</button><button id="hof20">Centrum</button>
   </nav>
   <div id="atlas20"><canvas id="big" width="1100" height="750" aria-label="Spelkaart met genummerde bestemmingen"></canvas></div>
   <div class="selectie222"><b id="nummer222"></b><div><h2 id="location" aria-live="polite"></h2><small id="regio222"></small></div>
    <div class="actions"><button id="unroute">Wis doel</button><button id="route">Route</button><button id="travel">Ga erheen</button><button id="binnen222" class="gold" hidden>Naar binnen</button></div>
   </div>
-  <div id="voet222"><span id="bezoek222"></span><button id="parken240">Stad &amp; parken</button><button id="open230" style="border-radius:8px;padding:4px 10px;background:#a0f1da;color:#0b2836">Missies</button><button id="wandel20">Rondrit langs 27 plekken <span aria-hidden="true">→</span></button></div>
+  <div id="voet222"><span id="bezoek222"></span><button id="parken240">Stad &amp; parken</button><button id="open230" style="border-radius:8px;padding:4px 10px;background:#a0f1da;color:#0b2836">Missies</button><button id="wandel20">Rondrit langs 35 plekken <span aria-hidden="true">→</span></button></div>
  </div>
  <div id="plekken222">
-  <div id="kop222"><h2 id="teller222" aria-live="polite">27 plekken</h2><button id="filter222" aria-pressed="false" title="Toon alleen plekken waar je naar binnen kunt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h14M5 17V3h10v14M11.5 10h.2"/></svg>Alleen interieurs</button></div>
+  <div id="kop222"><h2 id="teller222" aria-live="polite">35 plekken</h2><button id="filter222" aria-pressed="false" title="Toon alleen plekken waar je naar binnen kunt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h14M5 17V3h10v14M11.5 10h.2"/></svg>Alleen interieurs</button></div>
   <div id="zoekrij20"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6"/><path d="m13 13 4.1 4.1"/></svg><input id="zoek20" type="search" autocomplete="off" placeholder="Zoek een plek, wijk of straat" aria-label="Zoek een plek, wijk of straat"></div>
   <div id="list" aria-label="Bestemmingen"></div>
  </div>
@@ -3317,11 +3319,11 @@ body #game #controls #clock:hover,body #game #controls #clock[aria-expanded=true
 <p id="laaduitleg018">Pak de zip uit en open het <b>HTML-bestand</b> in Safari of Chrome. In een voorbeeldvenster kun je het spel niet besturen.</p>
 <div id="laden018" hidden></div></section></div>
 <div id="oops" hidden role="alert"><section>
-<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.30.1</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
+<small>DUTCH EMPIRE &nbsp; / &nbsp; 0.30.2</small><h2 id="foutKop213">Dutch Empire kon niet starten</h2>
 <p id="foutInfo213">Probeer het spel opnieuw te openen.</p>
 <p id="error"></p><button id="opnieuw018">Opnieuw proberen</button></section></div>
 <script>
-document.getElementById('laadkop018').textContent='Dutch Empire 0.30.1 wordt geladen';
+document.getElementById('laadkop018').textContent='Dutch Empire 0.30.2 wordt geladen';
 document.getElementById('laaduitleg018').textContent='Kies straks uit 25 auto’s en druk op Rijd zelf.';
 document.getElementById('laden018').hidden=false;
 document.getElementById('opnieuw018').onclick=function(){window.location.reload()};
@@ -3341,7 +3343,7 @@ window.addEventListener('error',function(e){
 <script>(async function(){
  const title=document.getElementById('laadkop018'),label=document.getElementById('laaduitleg018');
  try{
-  const files=["stad-1b58e0a1-01.bin","stad-1b58e0a1-02.bin","stad-1b58e0a1-03.bin","stad-1b58e0a1-04.bin","stad-1b58e0a1-05.bin","stad-1b58e0a1-06.bin","stad-1b58e0a1-07.bin","stad-1b58e0a1-08.bin","stad-1b58e0a1-09.bin","stad-1b58e0a1-10.bin","stad-1b58e0a1-11.bin","stad-1b58e0a1-12.bin","stad-1b58e0a1-13.bin","stad-1b58e0a1-14.bin","stad-1b58e0a1-15.bin","stad-1b58e0a1-16.bin","stad-27751ca9-17.bin","stad-27751ca9-18.bin","stad-27751ca9-19.bin","stad-27751ca9-20.bin","stad-27751ca9-21.bin"],blocks=[],total=44411784;let next=0,bytes=0;
+  const files=["stad-5e113433-01.bin","stad-5e113433-02.bin","stad-5e113433-03.bin","stad-5e113433-04.bin","stad-5e113433-05.bin","stad-5e113433-06.bin","stad-5e113433-07.bin","stad-5e113433-08.bin","stad-5e113433-09.bin","stad-5e113433-10.bin","stad-5e113433-11.bin","stad-5e113433-12.bin","stad-5e113433-13.bin","stad-5e113433-14.bin","stad-5e113433-15.bin","stad-5e113433-16.bin","stad-5e113433-17.bin","stad-5e113433-18.bin","stad-5e113433-19.bin","stad-5e113433-20.bin","stad-5e113433-21.bin"],blocks=[],total=44417774;let next=0,bytes=0;
   if(!('DecompressionStream' in window))throw Error('Open dit spel in een actuele versie van Safari of Chrome.');
   async function part(){while(next<files.length){
    const n=next++;
@@ -3358,7 +3360,7 @@ window.addEventListener('error',function(e){
   const unpack=new Blob(blocks).stream().pipeThrough(new DecompressionStream('gzip'));
   const game=await new Response(unpack).arrayBuffer();blocks.length=0;
   const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',game))).map(n=>n.toString(16).padStart(2,'0')).join('');
-  if(sum!=='27751ca958021411557047c102b3f360102b1369d6dfd64da2848ff7aaede3e7')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
+  if(sum!=='5e113433d57650ff069070e671a9eae005359e93cf68d86c4eba7c252b96f58a')throw Error('De spelpagina is onvolledig. Herlaad deze pagina.');
   const url=URL.createObjectURL(new Blob([game],{type:'text/javascript'})),s=document.createElement('script');
   s.onload=()=>URL.revokeObjectURL(url);
   s.onerror=()=>{URL.revokeObjectURL(url);title.textContent='Opstarten mislukt';label.textContent='Open het spel in Safari of Chrome en laad de pagina opnieuw.'};
